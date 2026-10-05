@@ -6,14 +6,14 @@ import { useLocation } from "react-router-dom";
    ============================================================ */
 
 const SITE_URL = "https://abtechbridge.com";
-const SITE_NAME = "AB Technologies";
+const SITE_NAME = "AB Tech Bridge";
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
 const DEFAULT_SEO = {
     title:
-        "AB Technologies Nigeria | IT Procurement, Software, AI & Managed IT",
+        "AB Tech Bridge Nigeria | IT Procurement, Software, AI & Managed IT",
     description:
-        "AB Technologies is a Nigeria-based technology company providing IT hardware procurement, custom software development, networking, cloud infrastructure, cybersecurity, AI automation and managed IT services for businesses and organizations.",
+        "AB Tech Bridge is a Nigeria-based technology company providing IT hardware procurement, custom software development, networking, cloud infrastructure, cybersecurity, AI automation and managed IT services for businesses and organizations.",
 };
 
 /* ============================================================
@@ -29,56 +29,56 @@ const SEO_ROUTES = {
 
     "/services/hardware-procurement": {
         title:
-            "IT Hardware Procurement in Nigeria | AB Technologies",
+            "IT Hardware Procurement in Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies provides IT hardware procurement in Nigeria, helping businesses and institutions source computers, servers, networking equipment and enterprise technology.",
+            "AB Tech Bridge provides IT hardware procurement in Nigeria, helping businesses and institutions source computers, servers, networking equipment and enterprise technology.",
     },
 
     "/services/networking": {
         title:
-            "Networking & IT Infrastructure in Nigeria | AB Technologies",
+            "Networking & IT Infrastructure in Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies designs, deploys and supports secure business networks, connectivity infrastructure and enterprise networking solutions for organizations in Nigeria.",
+            "AB Tech Bridge designs, deploys and supports secure business networks, connectivity infrastructure and enterprise networking solutions for organizations in Nigeria.",
     },
 
     "/services/software-solutions": {
         title:
-            "Custom Software Development in Nigeria | AB Technologies",
+            "Custom Software Development in Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies develops custom web applications, business software, digital platforms and technology systems for businesses and organizations in Nigeria.",
+            "AB Tech Bridge develops custom web applications, business software, digital platforms and technology systems for businesses and organizations in Nigeria.",
     },
 
     "/services/security-communications": {
         title:
-            "Security & Communication Solutions Nigeria | AB Technologies",
+            "Security & Communication Solutions Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies provides surveillance, security and business communication technology solutions for companies, institutions and organizations in Nigeria.",
+            "AB Tech Bridge provides surveillance, security and business communication technology solutions for companies, institutions and organizations in Nigeria.",
     },
 
     "/services/corporate-procurement": {
         title:
-            "Corporate IT Procurement in Nigeria | AB Technologies",
+            "Corporate IT Procurement in Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies provides structured corporate IT procurement, technology sourcing and supplier coordination for businesses, institutions and organizations in Nigeria.",
+            "AB Tech Bridge provides structured corporate IT procurement, technology sourcing and supplier coordination for businesses, institutions and organizations in Nigeria.",
     },
 
     "/services/cloud-managed-it": {
         title:
-            "Cloud & Managed IT Services Nigeria | AB Technologies",
+            "Cloud & Managed IT Services Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies provides cloud infrastructure, hosting, managed IT and technology support services for businesses and organizations in Nigeria.",
+            "AB Tech Bridge provides cloud infrastructure, hosting, managed IT and technology support services for businesses and organizations in Nigeria.",
     },
 
     "/services/ai-automation": {
         title:
-            "AI Automation Solutions in Nigeria | AB Technologies",
+            "AI Automation Solutions in Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies delivers AI automation, intelligent workflows and practical artificial intelligence solutions that help businesses streamline operations and improve productivity.",
+            "AB Tech Bridge delivers AI automation, intelligent workflows and practical artificial intelligence solutions that help businesses streamline operations and improve productivity.",
     },
 
     "/services/it-deployment-support": {
         title:
-            "IT Deployment & Technical Support Nigeria | AB Technologies",
+            "IT Deployment & Technical Support Nigeria | AB Tech Bridge",
         description:
             "Professional IT deployment, installation, configuration and technical support services for businesses, institutions and organizations in Nigeria.",
     },
@@ -89,51 +89,51 @@ const SEO_ROUTES = {
 
     "/procurement/institutional": {
         title:
-            "Institutional Technology Procurement Nigeria | AB Technologies",
+            "Institutional Technology Procurement Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies provides structured technology procurement services for institutions, organizations and large-scale IT deployments across Nigeria.",
+            "AB Tech Bridge provides structured technology procurement services for institutions, organizations and large-scale IT deployments across Nigeria.",
     },
 
     "/procurement/suppliers": {
         title:
-            "Technology Supplier Sourcing Nigeria | AB Technologies",
+            "Technology Supplier Sourcing Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies helps organizations identify, evaluate and coordinate reliable technology suppliers for hardware, infrastructure and business IT procurement.",
+            "AB Tech Bridge helps organizations identify, evaluate and coordinate reliable technology suppliers for hardware, infrastructure and business IT procurement.",
     },
 
     "/procurement/verification": {
         title:
-            "IT Procurement Verification Services | AB Technologies",
+            "IT Procurement Verification Services | AB Tech Bridge",
         description:
-            "Improve procurement confidence with technology specification checks, supplier verification and equipment verification services from AB Technologies.",
+            "Improve procurement confidence with technology specification checks, supplier verification and equipment verification services from AB Tech Bridge.",
     },
 
     "/procurement/hardware": {
         title:
-            "Business IT Hardware Sourcing Nigeria | AB Technologies",
+            "Business IT Hardware Sourcing Nigeria | AB Tech Bridge",
         description:
-            "Source computers, laptops, servers, networking equipment and enterprise technology hardware for your organization through AB Technologies.",
+            "Source computers, laptops, servers, networking equipment and enterprise technology hardware for your organization through AB Tech Bridge.",
     },
 
     "/procurement/international": {
         title:
-            "International Technology Sourcing Nigeria | AB Technologies",
+            "International Technology Sourcing Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies supports international sourcing and procurement of technology equipment for Nigerian businesses, institutions and organizations.",
+            "AB Tech Bridge supports international sourcing and procurement of technology equipment for Nigerian businesses, institutions and organizations.",
     },
 
     "/procurement/quotations": {
         title:
-            "IT Procurement Quotations Nigeria | AB Technologies",
+            "IT Procurement Quotations Nigeria | AB Tech Bridge",
         description:
             "Request structured technology procurement quotations for computers, servers, networking equipment, infrastructure and other business IT requirements.",
     },
 
     "/procurement/logistics": {
         title:
-            "Technology Procurement & Logistics Nigeria | AB Technologies",
+            "Technology Procurement & Logistics Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies coordinates technology sourcing, procurement and logistics for business and institutional IT deployments.",
+            "AB Tech Bridge coordinates technology sourcing, procurement and logistics for business and institutional IT deployments.",
     },
 
     // ============================================================
@@ -142,58 +142,58 @@ const SEO_ROUTES = {
 
     "/solutions/software": {
         title:
-            "Business Software Solutions Nigeria | AB Technologies",
+            "Business Software Solutions Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies builds custom business software, web platforms and digital systems designed to improve operations, productivity and organizational growth.",
+            "AB Tech Bridge builds custom business software, web platforms and digital systems designed to improve operations, productivity and organizational growth.",
     },
 
     "/solutions/cloud-infrastructure": {
         title:
-            "Cloud Infrastructure Solutions Nigeria | AB Technologies",
+            "Cloud Infrastructure Solutions Nigeria | AB Tech Bridge",
         description:
-            "Build scalable cloud infrastructure, hosting environments and modern IT systems with AB Technologies.",
+            "Build scalable cloud infrastructure, hosting environments and modern IT systems with AB Tech Bridge.",
     },
 
     "/solutions/ai": {
         title:
-            "Artificial Intelligence Solutions Nigeria | AB Technologies",
+            "Artificial Intelligence Solutions Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies delivers practical AI solutions including intelligent automation, digital assistants, workflow automation and AI-powered business systems.",
+            "AB Tech Bridge delivers practical AI solutions including intelligent automation, digital assistants, workflow automation and AI-powered business systems.",
     },
 
     "/solutions/communications": {
         title:
-            "Business Communication Solutions Nigeria | AB Technologies",
+            "Business Communication Solutions Nigeria | AB Tech Bridge",
         description:
             "Modern business communication technology and connectivity infrastructure for companies, institutions and distributed teams.",
     },
 
     "/solutions/business-systems": {
         title:
-            "Business Systems & Digital Platforms | AB Technologies",
+            "Business Systems & Digital Platforms | AB Tech Bridge",
         description:
-            "AB Technologies develops integrated business systems and digital platforms that simplify operations, connect workflows and improve productivity.",
+            "AB Tech Bridge develops integrated business systems and digital platforms that simplify operations, connect workflows and improve productivity.",
     },
 
     "/solutions/automation": {
         title:
-            "Business Process Automation Nigeria | AB Technologies",
+            "Business Process Automation Nigeria | AB Tech Bridge",
         description:
-            "Automate repetitive business processes, connect workflows and improve operational efficiency with intelligent automation solutions from AB Technologies.",
+            "Automate repetitive business processes, connect workflows and improve operational efficiency with intelligent automation solutions from AB Tech Bridge.",
     },
 
     "/solutions/security": {
         title:
-            "Cybersecurity Solutions in Nigeria | AB Technologies",
+            "Cybersecurity Solutions in Nigeria | AB Tech Bridge",
         description:
             "Protect business systems, networks, infrastructure and digital operations with practical cybersecurity and technology security solutions.",
     },
 
     "/solutions/managed-it": {
         title:
-            "Managed IT Services in Nigeria | AB Technologies",
+            "Managed IT Services in Nigeria | AB Tech Bridge",
         description:
-            "AB Technologies provides managed IT services, technology administration, infrastructure management and technical support for growing organizations.",
+            "AB Tech Bridge provides managed IT services, technology administration, infrastructure management and technical support for growing organizations.",
     },
 
     // ============================================================
@@ -202,56 +202,56 @@ const SEO_ROUTES = {
 
     "/industries/business": {
         title:
-            "Business Technology Solutions Nigeria | AB Technologies",
+            "Business Technology Solutions Nigeria | AB Tech Bridge",
         description:
             "Software, IT infrastructure, procurement, cloud and managed technology solutions designed for businesses operating in Nigeria.",
     },
 
     "/industries/healthcare": {
         title:
-            "Healthcare Technology Solutions Nigeria | AB Technologies",
+            "Healthcare Technology Solutions Nigeria | AB Tech Bridge",
         description:
             "Technology infrastructure, software, procurement and IT solutions designed to support healthcare organizations and modern healthcare operations.",
     },
 
     "/industries/government": {
         title:
-            "Government Technology Solutions Nigeria | AB Technologies",
+            "Government Technology Solutions Nigeria | AB Tech Bridge",
         description:
             "Technology procurement, infrastructure and digital solutions designed for government agencies and public-sector organizations.",
     },
 
     "/industries/retail": {
         title:
-            "Retail Technology Solutions Nigeria | AB Technologies",
+            "Retail Technology Solutions Nigeria | AB Tech Bridge",
         description:
             "Digital systems, infrastructure, business software and technology solutions that help retail organizations operate efficiently and scale.",
     },
 
     "/industries/education": {
         title:
-            "Education Technology Solutions Nigeria | AB Technologies",
+            "Education Technology Solutions Nigeria | AB Tech Bridge",
         description:
             "Software, IT infrastructure, hardware procurement and digital technology solutions for schools, universities and educational institutions.",
     },
 
     "/industries/manufacturing": {
         title:
-            "Manufacturing Technology Solutions | AB Technologies",
+            "Manufacturing Technology Solutions | AB Tech Bridge",
         description:
             "Technology infrastructure, automation, software and digital systems designed for modern manufacturing businesses and industrial operations.",
     },
 
     "/industries/ngos": {
         title:
-            "Technology Solutions for NGOs Nigeria | AB Technologies",
+            "Technology Solutions for NGOs Nigeria | AB Tech Bridge",
         description:
             "Practical software, procurement, cloud infrastructure and IT solutions designed for NGOs, nonprofits and development organizations.",
     },
 
     "/industries/startups": {
         title:
-            "Technology Solutions for Startups Nigeria | AB Technologies",
+            "Technology Solutions for Startups Nigeria | AB Tech Bridge",
         description:
             "Scalable software, cloud infrastructure, IT procurement and technology services designed for startups and growing companies.",
     },
@@ -262,37 +262,37 @@ const SEO_ROUTES = {
 
     "/about/who-we-are": {
         title:
-            "About AB Technologies Nigeria | Who We Are",
+            "About AB Tech Bridge Nigeria | Who We Are",
         description:
-            "Learn about AB Technologies, a Nigeria-based technology company providing IT procurement, software development, infrastructure, cloud, security, AI and managed technology services.",
+            "Learn about AB Tech Bridge, a Nigeria-based technology company providing IT procurement, software development, infrastructure, cloud, security, AI and managed technology services.",
     },
 
     "/about/why-choose-us": {
         title:
-            "Why Choose AB Technologies Nigeria",
+            "Why Choose AB Tech Bridge Nigeria",
         description:
-            "Discover how AB Technologies combines technology expertise, procurement capabilities, software development and practical digital solutions for organizations.",
+            "Discover how AB Tech Bridge combines technology expertise, procurement capabilities, software development and practical digital solutions for organizations.",
     },
 
     "/about/capabilities": {
         title:
-            "Technology Capabilities | AB Technologies Nigeria",
+            "Technology Capabilities | AB Tech Bridge Nigeria",
         description:
-            "Explore AB Technologies capabilities across software development, IT hardware procurement, networking, cloud, cybersecurity, AI automation and managed IT.",
+            "Explore AB Tech Bridge capabilities across software development, IT hardware procurement, networking, cloud, cybersecurity, AI automation and managed IT.",
     },
 
     "/about/partners": {
         title:
-            "Technology Partners & Suppliers | AB Technologies",
+            "Technology Partners & Suppliers | AB Tech Bridge",
         description:
-            "Learn about AB Technologies' technology ecosystem, supplier relationships and approach to sourcing and delivering reliable technology solutions.",
+            "Learn about AB Tech Bridge' technology ecosystem, supplier relationships and approach to sourcing and delivering reliable technology solutions.",
     },
 
     "/about/approach": {
         title:
-            "Our Technology Approach | AB Technologies Nigeria",
+            "Our Technology Approach | AB Tech Bridge Nigeria",
         description:
-            "See how AB Technologies plans, sources, develops, deploys and supports technology solutions for businesses and organizations.",
+            "See how AB Tech Bridge plans, sources, develops, deploys and supports technology solutions for businesses and organizations.",
     },
 
     // ============================================================
@@ -301,49 +301,49 @@ const SEO_ROUTES = {
 
     "/resources/buying-guides": {
         title:
-            "Technology Buying Guides Nigeria | AB Technologies",
+            "Technology Buying Guides Nigeria | AB Tech Bridge",
         description:
             "Practical technology buying guides for evaluating computers, hardware, networking equipment, infrastructure and business technology solutions.",
     },
 
     "/resources/procurement-guides": {
         title:
-            "IT Procurement Guides Nigeria | AB Technologies",
+            "IT Procurement Guides Nigeria | AB Tech Bridge",
         description:
             "Learn how to plan technology procurement, evaluate suppliers, compare equipment and make informed IT purchasing decisions.",
     },
 
     "/resources/case-studies": {
         title:
-            "Technology Case Studies | AB Technologies",
+            "Technology Case Studies | AB Tech Bridge",
         description:
-            "Explore technology projects, implementation approaches, procurement solutions and digital systems delivered by AB Technologies.",
+            "Explore technology projects, implementation approaches, procurement solutions and digital systems delivered by AB Tech Bridge.",
     },
 
     "/resources/technology-insights": {
         title:
-            "Technology Insights Nigeria | AB Technologies",
+            "Technology Insights Nigeria | AB Tech Bridge",
         description:
-            "Insights from AB Technologies covering software, IT procurement, infrastructure, cloud computing, cybersecurity, AI and business technology.",
+            "Insights from AB Tech Bridge covering software, IT procurement, infrastructure, cloud computing, cybersecurity, AI and business technology.",
     },
 
     "/resources/faqs": {
         title:
-            "Technology & IT Services FAQs | AB Technologies",
+            "Technology & IT Services FAQs | AB Tech Bridge",
         description:
-            "Answers to common questions about AB Technologies, IT procurement, software development, cloud infrastructure, networking, AI and managed IT services.",
+            "Answers to common questions about AB Tech Bridge, IT procurement, software development, cloud infrastructure, networking, AI and managed IT services.",
     },
 
     "/resources/blog": {
         title:
-            "Technology Blog Nigeria | AB Technologies",
+            "Technology Blog Nigeria | AB Tech Bridge",
         description:
             "Articles and insights covering business technology, software development, IT procurement, cloud computing, cybersecurity, automation and artificial intelligence.",
     },
 
     "/resources/learning": {
         title:
-            "Technology Learning Resources | AB Technologies",
+            "Technology Learning Resources | AB Tech Bridge",
         description:
             "Practical learning resources covering software development, IT infrastructure, cloud computing, artificial intelligence and modern digital skills.",
     },
@@ -354,23 +354,23 @@ const SEO_ROUTES = {
 
     "/contact": {
         title:
-            "Contact AB Technologies Nigeria | Technology Solutions",
+            "Contact AB Tech Bridge Nigeria | Technology Solutions",
         description:
-            "Contact AB Technologies to discuss IT procurement, software development, networking, cloud infrastructure, cybersecurity, AI automation and other technology requirements.",
+            "Contact AB Tech Bridge to discuss IT procurement, software development, networking, cloud infrastructure, cybersecurity, AI automation and other technology requirements.",
     },
 
     "/support": {
         title:
-            "Technology Support Nigeria | AB Technologies",
+            "Technology Support Nigeria | AB Tech Bridge",
         description:
-            "Get technical assistance and technology support from AB Technologies for your IT systems, infrastructure, software and technology services.",
+            "Get technical assistance and technology support from AB Tech Bridge for your IT systems, infrastructure, software and technology services.",
     },
 
     "/support/ai": {
         title:
-            "AB AI Technology Assistant | AB Technologies",
+            "AB AI Technology Assistant | AB Tech Bridge",
         description:
-            "Talk with AB AI to explore AB Technologies services, technology requirements, procurement options, software projects and business technology solutions.",
+            "Talk with AB AI to explore AB Tech Bridge services, technology requirements, procurement options, software projects and business technology solutions.",
     },
 };
 
@@ -464,7 +464,7 @@ const ORGANIZATION_SCHEMA = {
     "@context": "https://schema.org",
     "@type": "Organization",
 
-    name: "AB Technologies",
+    name: "AB Tech Bridge",
 
     url: SITE_URL,
 
@@ -473,7 +473,7 @@ const ORGANIZATION_SCHEMA = {
     image: DEFAULT_IMAGE,
 
     description:
-        "AB Technologies is a Nigeria-based technology company providing IT procurement, software development, networking, cloud infrastructure, cybersecurity, AI automation and managed technology services.",
+        "AB Tech Bridge is a Nigeria-based technology company providing IT procurement, software development, networking, cloud infrastructure, cybersecurity, AI automation and managed technology services.",
 
     areaServed: {
         "@type": "Country",
@@ -506,7 +506,7 @@ const WEBSITE_SCHEMA = {
     name: SITE_NAME,
 
     alternateName: [
-        "AB Technologies Nigeria",
+        "AB Tech Bridge Nigeria",
         "AB Technology",
     ],
 
@@ -693,7 +693,7 @@ export default function RouteSEO() {
         setMeta(
             'meta[property="og:image:alt"]',
             "content",
-            "AB Technologies - Technology Solutions"
+            "AB Tech Bridge - Technology Solutions"
         );
 
         setMeta(
@@ -733,7 +733,7 @@ export default function RouteSEO() {
         setMeta(
             'meta[name="twitter:image:alt"]',
             "content",
-            "AB Technologies - Technology Solutions"
+            "AB Tech Bridge - Technology Solutions"
         );
 
         /* ------------------------------------------------------------

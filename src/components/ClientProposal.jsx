@@ -307,8 +307,8 @@ function FeatureCard({
                     disabled={busy}
                     onClick={() => onToggle(feature)}
                     className={`mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-black transition disabled:cursor-not-allowed disabled:opacity-50 ${kind === "optional"
-                            ? "bg-blue-600 text-white hover:bg-blue-700"
-                            : "bg-slate-950 text-white hover:bg-slate-800"
+                        ? "bg-blue-600 text-white hover:bg-blue-700"
+                        : "bg-slate-950 text-white hover:bg-slate-800"
                         }`}
                 >
                     {busy ? (
@@ -1389,8 +1389,8 @@ export default function ClientProposal() {
                                                         item.id
                                                     }
                                                     className={`rounded-3xl border p-5 transition ${item.included
-                                                            ? "border-slate-200 bg-white"
-                                                            : "border-slate-200 bg-slate-50 opacity-70"
+                                                        ? "border-slate-200 bg-white"
+                                                        : "border-slate-200 bg-slate-50 opacity-70"
                                                         }`}
                                                 >
                                                     <div className="flex flex-col justify-between gap-4 sm:flex-row">
@@ -1571,8 +1571,8 @@ export default function ClientProposal() {
                                                                 )
                                                             }
                                                             className={`mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-black ${item.included
-                                                                    ? "bg-red-50 text-red-700 hover:bg-red-100"
-                                                                    : "bg-blue-600 text-white hover:bg-blue-700"
+                                                                ? "bg-red-50 text-red-700 hover:bg-red-100"
+                                                                : "bg-blue-600 text-white hover:bg-blue-700"
                                                                 }`}
                                                         >
                                                             {item.included ? (

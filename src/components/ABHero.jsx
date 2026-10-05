@@ -830,8 +830,8 @@ function InnerOrbitText() {
         >
             <Text3D
                 font="https://threejs.org/examples/fonts/helvetiker_bold.typeface.json"
-                size={0.16}
-                height={0.018}
+                size={0.20}
+                height={0.020}
                 curveSegments={8}
                 position={[
                     -0.82,
@@ -848,7 +848,7 @@ function InnerOrbitText() {
                 bevelSize={0.002}
                 bevelSegments={2}
             >
-                TECHNOLOGIES
+                TECH BRIDGE
 
                 <meshStandardMaterial
                     color={isDark ? "#062a63" : "#0ea5e9"}

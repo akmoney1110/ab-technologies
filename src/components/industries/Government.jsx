@@ -367,7 +367,7 @@ export default function GovernmentPublicSector() {
 
     const faqs = [
         {
-            question: "Can AB TECHNOLOGIES support government procurement from the beginning?",
+            question: "Can AB TECH BRIDGE support government procurement from the beginning?",
             answer:
                 "Yes. Our approach can start from the requirement stage. We can help clarify technology needs, develop specifications where appropriate, source products or vendors, compare quotations, coordinate verification, arrange delivery and provide deployment or support services where required.",
         },
@@ -453,7 +453,7 @@ export default function GovernmentPublicSector() {
                             <p className="mt-7 max-w-3xl text-lg sm:text-xl leading-8 text-slate-600 dark:text-slate-300">
                                 From the first requirement to procurement, deployment,
                                 digital systems, infrastructure and ongoing support,
-                                AB TECHNOLOGIES helps government organizations build
+                                AB TECH BRIDGE helps government organizations build
                                 practical technology environments that work.
                             </p>
 
@@ -2625,7 +2625,7 @@ export default function GovernmentPublicSector() {
 
                         <div>
                             <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
-                                AB TECHNOLOGIES
+                                AB TECH BRIDGE
                             </p>
 
                             <h3 className="mt-2 text-xl font-semibold">

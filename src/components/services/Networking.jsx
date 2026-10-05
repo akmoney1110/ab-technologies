@@ -78,7 +78,7 @@ import SEO from "../SEO";
 const cn = (...classes) => classes.filter(Boolean).join(" ");
 <SEO
     title="Business Networking & IT Infrastructure Services"
-    description="Professional network design, installation, configuration and IT infrastructure services from AB Technologies."
+    description="Professional network design, installation, configuration and IT infrastructure services from AB Tech Bridge."
     path="/services/networking"
     schema={{
         "@context": "https://schema.org",
@@ -86,7 +86,7 @@ const cn = (...classes) => classes.filter(Boolean).join(" ");
         "name": "Network Infrastructure Services",
         "provider": {
             "@type": "Organization",
-            "name": "AB Technologies"
+            "name": "AB Tech Bridge"
         }
     }}
 />

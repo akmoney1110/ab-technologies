@@ -375,7 +375,7 @@ export default function ProcurementTracking() {
 
                             <p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base">
                                 Enter the tracking reference provided
-                                by AB Technologies to view the current
+                                by AB Tech Bridge to view the current
                                 status and procurement history.
                             </p>
 

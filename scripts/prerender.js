@@ -285,7 +285,7 @@ async function prerender() {
         "============================================================"
     );
     console.log(
-        " AB Technologies - Production Static Prerender"
+        " AB Tech Bridge - Production Static Prerender"
     );
     console.log(
         "============================================================"
@@ -504,7 +504,7 @@ async function prerender() {
         | Reduced motion
         |--------------------------------------------------------------------------
         |
-        | AB Technologies uses animated/Three.js interfaces.
+        | AB Tech Bridge uses animated/Three.js interfaces.
         |
         | Asking the page to reduce motion helps prevent unnecessary
         | animation work during prerendering.

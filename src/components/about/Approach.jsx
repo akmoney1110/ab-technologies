@@ -477,7 +477,7 @@ export default function OurApproach() {
                 "We can recommend products and technology ecosystems where appropriate, but recommendations should be based on the requirement, compatibility, security, lifecycle, availability, budget and other relevant factors.",
         },
         {
-            question: "Can AB Technologies work with our existing systems?",
+            question: "Can AB Tech Bridge work with our existing systems?",
             answer:
                 "Yes. Existing systems are often an important part of the starting point. We can assess what should be retained, improved, integrated, replaced or gradually modernized.",
         },
@@ -683,7 +683,7 @@ export default function OurApproach() {
 
                         <div>
                             <p className="text-sm font-black uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
-                                The AB Technologies approach
+                                The AB Tech Bridge approach
                             </p>
 
                             <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-5xl">

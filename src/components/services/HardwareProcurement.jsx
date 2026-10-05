@@ -57,7 +57,7 @@ import { queueSupportRequest } from "../AI";
 const SUPPORT_SOURCE = "Hardware & Device Procurement";
 <SEO
     title="IT Hardware Procurement & Technology Supply"
-    description="AB Technologies provides professional IT hardware procurement, technology sourcing, equipment supply and deployment solutions for businesses and organizations."
+    description="AB Tech Bridge provides professional IT hardware procurement, technology sourcing, equipment supply and deployment solutions for businesses and organizations."
     path="/services/hardware-procurement"
     schema={{
         "@context": "https://schema.org",
@@ -65,7 +65,7 @@ const SUPPORT_SOURCE = "Hardware & Device Procurement";
         "name": "IT Hardware Procurement",
         "provider": {
             "@type": "Organization",
-            "name": "AB Technologies"
+            "name": "AB Tech Bridge"
         },
         "url": "https://abtechbridge.com/services/hardware-procurement",
         "description": "IT hardware procurement, technology sourcing, equipment supply and deployment services."
@@ -484,7 +484,7 @@ function Hero({ onRequest }) {
                     </h1>
 
                     <p className="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-300">
-                        From a single laptop to hundreds of devices, AB Technologies
+                        From a single laptop to hundreds of devices, AB Tech Bridge
                         helps businesses, institutions and organizations identify,
                         source and deploy the hardware they need — with procurement
                         guidance built around the actual requirement.
@@ -935,7 +935,7 @@ function HardwareCategories({ onRequest }) {
                                         type="button"
                                         onClick={() =>
                                             onRequest(
-                                                `I'd like to request ${item.title.toLowerCase()} through AB Technologies procurement.`,
+                                                `I'd like to request ${item.title.toLowerCase()} through AB Tech Bridge procurement.`,
                                                 {
                                                     Source: SUPPORT_SOURCE,
                                                     "Request type":
@@ -1583,7 +1583,7 @@ function RequestTypes({ onRequest }) {
                     <PrimaryButton
                         onClick={() =>
                             onRequest(
-                                "I want to tell AB Technologies what hardware I need and get help defining the procurement requirement.",
+                                "I want to tell AB Tech Bridge what hardware I need and get help defining the procurement requirement.",
                                 {
                                     Source: SUPPORT_SOURCE,
                                     "Request type": "General procurement request",
@@ -1916,7 +1916,7 @@ function QuoteModal({
                         <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500 dark:text-slate-400">
                             Give us the information you have. When you submit,
                             your request will be transferred directly into the
-                            AB Technologies support workflow.
+                            AB Tech Bridge support workflow.
                         </p>
                     </div>
 
@@ -2222,7 +2222,7 @@ function QuoteModal({
 
                                 <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
                                     Your procurement information will be passed
-                                    into the AB Technologies support workflow
+                                    into the AB Tech Bridge support workflow
                                     together with the request context.
                                 </p>
                             </div>
@@ -2407,7 +2407,7 @@ function FinalCTA({ onRequest }) {
                     <PrimaryButton
                         onClick={() =>
                             onRequest(
-                                "I'd like to start a hardware procurement request with AB Technologies. Please help me define the requirement and next steps.",
+                                "I'd like to start a hardware procurement request with AB Tech Bridge. Please help me define the requirement and next steps.",
                                 {
                                     Source: SUPPORT_SOURCE,
                                     "Request type":
@@ -2462,7 +2462,7 @@ function ProcurementFooter({ onRequest }) {
 
                             <div>
                                 <div className="text-sm font-black text-slate-950 dark:text-white">
-                                    AB TECHNOLOGIES
+                                    AB TECH BRIDGE
                                 </div>
 
                                 <div className="text-[10px] font-bold uppercase tracking-[0.17em] text-slate-500 dark:text-slate-400">
@@ -2481,7 +2481,7 @@ function ProcurementFooter({ onRequest }) {
                             type="button"
                             onClick={() =>
                                 onRequest(
-                                    "I'd like to request a hardware procurement quote from AB Technologies.",
+                                    "I'd like to request a hardware procurement quote from AB Tech Bridge.",
                                     {
                                         Source: SUPPORT_SOURCE,
                                         "Request type": "Footer quote request",
@@ -2572,7 +2572,7 @@ function ProcurementFooter({ onRequest }) {
 
                     <div>
                         <h3 className="text-sm font-black text-slate-950 dark:text-white">
-                            AB Technologies
+                            AB Tech Bridge
                         </h3>
 
                         <div className="mt-5 space-y-3 text-sm text-slate-500 dark:text-slate-400">
@@ -2605,7 +2605,7 @@ function ProcurementFooter({ onRequest }) {
 
                 <div className="mt-12 flex flex-col justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row dark:border-white/[0.07] dark:text-slate-400">
                     <p>
-                        © {new Date().getFullYear()} AB Technologies. All rights
+                        © {new Date().getFullYear()} AB Tech Bridge. All rights
                         reserved.
                     </p>
 

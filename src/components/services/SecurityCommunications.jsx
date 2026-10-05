@@ -39,7 +39,7 @@ import SEO from "../SEO";
 import { queueSupportRequest } from "../AI";
 <SEO
     title="Security, CCTV & Communication Solutions"
-    description="AB Technologies provides CCTV, surveillance, security infrastructure and business communication technology solutions."
+    description="AB Tech Bridge provides CCTV, surveillance, security infrastructure and business communication technology solutions."
     path="/services/security-communications"
     schema={{
         "@context": "https://schema.org",
@@ -47,7 +47,7 @@ import { queueSupportRequest } from "../AI";
         "name": "Security and Communication Solutions",
         "provider": {
             "@type": "Organization",
-            "name": "AB Technologies"
+            "name": "AB Tech Bridge"
         }
     }}
 />

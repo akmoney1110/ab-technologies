@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const SITE_NAME = "AB Technologies";
+const SITE_NAME = "AB Tech Bridge";
 
 const SITE_URL = "https://abtechbridge.com";
 

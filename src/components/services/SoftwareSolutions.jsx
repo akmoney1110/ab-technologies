@@ -56,7 +56,7 @@ import { queueSupportRequest } from "../AI";
    ========================================================= */
 <SEO
     title="Custom Software Development & Business Solutions"
-    description="AB Technologies designs and develops custom software, web applications, business platforms, automation systems and enterprise technology solutions."
+    description="AB Tech Bridge designs and develops custom software, web applications, business platforms, automation systems and enterprise technology solutions."
     path="/services/software-solutions"
     schema={{
         "@context": "https://schema.org",
@@ -64,7 +64,7 @@ import { queueSupportRequest } from "../AI";
         "name": "Custom Software Development",
         "provider": {
             "@type": "Organization",
-            "name": "AB Technologies"
+            "name": "AB Tech Bridge"
         },
         "url": "https://abtechbridge.com/services/software-solutions",
         "description": "Custom software development, web applications, business systems and enterprise technology solutions."

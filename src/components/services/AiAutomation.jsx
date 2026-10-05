@@ -62,7 +62,7 @@ import SEO from "../SEO";
 import { queueSupportRequest } from "../AI";
 <SEO
     title="AI Automation & Business Process Automation"
-    description="Automate business processes with AI-powered workflows, intelligent systems and custom automation solutions from AB Technologies."
+    description="Automate business processes with AI-powered workflows, intelligent systems and custom automation solutions from AB Tech Bridge."
     path="/services/ai-automation"
     schema={{
         "@context": "https://schema.org",
@@ -70,7 +70,7 @@ import { queueSupportRequest } from "../AI";
         "name": "AI Automation",
         "provider": {
             "@type": "Organization",
-            "name": "AB Technologies"
+            "name": "AB Tech Bridge"
         }
     }}
 />

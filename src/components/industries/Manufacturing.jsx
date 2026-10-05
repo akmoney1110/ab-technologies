@@ -396,7 +396,7 @@ const industries = [
 
 const faqs = [
     {
-        q: "Can AB TECHNOLOGIES help us from scratch?",
+        q: "Can AB TECH BRIDGE help us from scratch?",
         a: "Yes. You do not need to already have a complete technology plan. We can start from your business objective or problem, understand the environment and help determine what hardware, software, infrastructure, security, automation and support may be appropriate.",
     },
     {
@@ -656,7 +656,7 @@ export default function ManufacturingIndustrial() {
 
                             <p className="mt-7 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-400 sm:text-lg">
                                 From the first computer and network connection to
-                                complete digital operations, AB TECHNOLOGIES helps
+                                complete digital operations, AB TECH BRIDGE helps
                                 manufacturing and industrial organizations source,
                                 deploy, connect, automate, secure and support the
                                 technology they depend on.
@@ -2004,7 +2004,7 @@ export default function ManufacturingIndustrial() {
 
                                 <div>
                                     <div className="font-black text-slate-950 dark:text-white">
-                                        AB TECHNOLOGIES
+                                        AB TECH BRIDGE
                                     </div>
 
                                     <div className="text-xs text-slate-500">

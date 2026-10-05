@@ -85,11 +85,11 @@ const STARTER_SUGGESTIONS = [
     {
         id: "specialist",
         icon: UserRound,
-        title: "Talk to AB Technologies",
+        title: "Talk to AB Tech Bridge",
         description:
             "I have a project or request I would like to discuss.",
         text:
-            "I would like to speak with someone from AB Technologies.",
+            "I would like to speak with someone from AB Tech Bridge.",
     },
 ];
 
@@ -137,7 +137,7 @@ const createWelcomeMessage = () => ({
     id: generateId(),
     role: "assistant",
     content:
-        "Welcome to AB Technologies Support. I'm AB AI, your first point of contact. I can help you explore our services, software solutions, technology procurement, cloud & IT services, training, or help you get your request to the right team. What can I help you with today?",
+        "Welcome to AB Tech Bridge Support. I'm AB AI, your first point of contact. I can help you explore our services, software solutions, technology procurement, cloud & IT services, training, or help you get your request to the right team. What can I help you with today?",
     createdAt: new Date(),
     options: [],
     selectionMode: "none",
@@ -266,7 +266,7 @@ const getConnectionError = () => {
         type: "connection",
         title: "Connection Problem",
         message:
-            "We couldn't reach AB Technologies Support. Please check your internet connection and try again.",
+            "We couldn't reach AB Tech Bridge Support. Please check your internet connection and try again.",
     });
 };
 
@@ -417,7 +417,7 @@ const SupportRepresentative = ({
             <div className="min-w-0">
                 <div className="flex items-center gap-2">
                     <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
-                        AB Technologies
+                        AB Tech Bridge
                     </p>
 
                     <CheckCircle2
@@ -719,7 +719,7 @@ const MessageBubble = ({
                             </div>
 
                             <span className="text-[10px] text-slate-400">
-                                AB Technologies Support
+                                AB Tech Bridge Support
                             </span>
                         </div>
                     </div>
@@ -1787,7 +1787,7 @@ export default function AI() {
                                         <div className="min-w-0">
                                             <div className="flex items-center gap-2">
                                                 <h1 className="truncate text-sm font-bold tracking-tight text-slate-950 dark:text-white sm:text-base">
-                                                    AB Technologies Support
+                                                    AB Tech Bridge Support
                                                 </h1>
 
                                                 <CheckCircle2
@@ -2103,7 +2103,7 @@ export default function AI() {
                                                 }
                                             />
 
-                                            Your support conversation is handled through AB Technologies.
+                                            Your support conversation is handled through AB Tech Bridge.
                                         </p>
 
                                         <p className="hidden text-[10px] text-slate-400 dark:text-slate-600 sm:block">

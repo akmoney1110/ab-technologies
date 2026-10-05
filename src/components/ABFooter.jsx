@@ -71,7 +71,7 @@ export default function Footer() {
                             </div>
 
                             <div className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                                AB TECHNOLOGIES
+                                AB TECH BRIDGE
                             </div>
                         </div>
 

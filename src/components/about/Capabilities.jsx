@@ -537,12 +537,12 @@ const capabilityMatrix = [
 
 const faqs = [
     {
-        question: "Do we need to know exactly what we need before contacting AB TECHNOLOGIES?",
+        question: "Do we need to know exactly what we need before contacting AB TECH BRIDGE?",
         answer:
             "No. In fact, one of the most important capabilities we provide is helping organizations clarify what they need. You can begin with a business problem, expansion plan, operational challenge or simple idea. We can help translate that into technology requirements.",
     },
     {
-        question: "Can AB TECHNOLOGIES help us from scratch?",
+        question: "Can AB TECH BRIDGE help us from scratch?",
         answer:
             "Yes. The capability model is intentionally designed to support organizations at different stages. If you are starting a new office, launching a business, establishing an institution or building a new digital operation, the conversation can begin before the technology decisions have been made.",
     },
@@ -733,7 +733,7 @@ export default function Capabilities() {
         queueSupportRequest({
             message:
                 message ||
-                "I'd like to discuss a technology requirement with AB TECHNOLOGIES.",
+                "I'd like to discuss a technology requirement with AB TECH BRIDGE.",
             metadata: {
                 Source: "Capabilities",
                 ...metadata,
@@ -783,7 +783,7 @@ export default function Capabilities() {
                             </h1>
 
                             <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-                                AB TECHNOLOGIES brings together technology
+                                AB TECH BRIDGE brings together technology
                                 planning, procurement, software, infrastructure,
                                 cloud, security, automation, AI and support to
                                 help organizations build and operate better.

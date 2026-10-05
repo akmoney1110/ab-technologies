@@ -168,7 +168,7 @@ export default function ABAboutSection() {
     return (
         <>
             {/* =========================================================
-                WHY AB TECHNOLOGIES
+                WHY AB TECH BRIDGE
             ========================================================== */}
 
             <section

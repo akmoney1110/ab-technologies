@@ -2282,7 +2282,7 @@ export default function RetailHospitality() {
                     <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-400">
                         Whether you need one device, a complete retail environment,
                         a hotel infrastructure, multiple branches or a custom
-                        digital solution, AB TECHNOLOGIES can help you plan the
+                        digital solution, AB TECH BRIDGE can help you plan the
                         right next step.
                     </p>
 

@@ -428,7 +428,7 @@ export default function WhoWeAre() {
                             </h1>
 
                             <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-                                AB TECHNOLOGIES helps organizations understand,
+                                AB TECH BRIDGE helps organizations understand,
                                 source, build, deploy, secure and improve the
                                 technology they depend on. Whether you are
                                 starting from scratch or improving an existing
@@ -487,7 +487,7 @@ export default function WhoWeAre() {
                                     <div className="flex items-center justify-between">
                                         <div>
                                             <div className="text-xs font-bold uppercase tracking-[0.2em] text-blue-400">
-                                                AB TECHNOLOGIES
+                                                AB TECH BRIDGE
                                             </div>
                                             <div className="mt-2 text-lg font-bold">
                                                 Your technology journey
@@ -621,7 +621,7 @@ export default function WhoWeAre() {
                             </p>
 
                             <p>
-                                AB TECHNOLOGIES exists to bring these pieces
+                                AB TECH BRIDGE exists to bring these pieces
                                 together in a more deliberate way.
                             </p>
 
@@ -1354,13 +1354,13 @@ export default function WhoWeAre() {
                                     type="button"
                                     onClick={() =>
                                         startSupportChat(
-                                            "I'd like to talk to AB TECHNOLOGIES about our technology needs.",
+                                            "I'd like to talk to AB TECH BRIDGE about our technology needs.",
                                             { Intent: "Talk to team" }
                                         )
                                     }
                                     className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/[0.05] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
                                 >
-                                    Talk to AB TECHNOLOGIES
+                                    Talk to AB TECH BRIDGE
                                     <ArrowUpRight size={17} />
                                 </button>
                             </div>

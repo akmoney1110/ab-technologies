@@ -201,7 +201,7 @@ export default function PortalLogin({ darkMode }) {
                                 }
                             `}
                         >
-                            Sign in to access your AB Technologies
+                            Sign in to access your AB Tech Bridge
                             account.
                         </p>
                     </div>
@@ -438,7 +438,7 @@ export default function PortalLogin({ darkMode }) {
                     >
                         <p>
                             Client accounts are created by
-                            AB Technologies.
+                            AB Tech Bridge.
                         </p>
                     </div>
                 </div>

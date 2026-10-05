@@ -434,7 +434,7 @@ export default function Navbar() {
                         items-center
                         gap-3
                     "
-                    aria-label="AB Technologies Home"
+                    aria-label="AB Tech Bridge Home"
                 >
                     <div
                         className={`
@@ -456,7 +456,7 @@ export default function Navbar() {
                     >
                         <img
                             src="/images/ab-logo.svg"
-                            alt="AB Technologies"
+                            alt="AB Tech Bridge"
                             className="h-full w-full object-contain"
                         />
                     </div>
@@ -474,7 +474,7 @@ export default function Navbar() {
                                 }
                             `}
                         >
-                            AB TECHNOLOGIES
+                            AB TECH BRIDGE
                         </div>
 
                         <div

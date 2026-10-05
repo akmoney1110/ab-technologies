@@ -73,7 +73,7 @@ import { queueSupportRequest } from "../AI";
         "name": "Cloud and Managed IT Services",
         "provider": {
             "@type": "Organization",
-            "name": "AB Technologies"
+            "name": "AB Tech Bridge"
         }
     }}
 />
