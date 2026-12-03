@@ -1,0 +1,416 @@
+.t2-shell {
+    color: #e5edf8;
+    background: #0b1425;
+    border: 1px solid #263c56;
+    border-radius: 18px;
+    padding: clamp(12px, 2vw, 24px);
+    font-family: system-ui, sans-serif;
+    min-width: 0;
+    container-type: inline-size
+}
+
+.t2-shell * {
+    box-sizing: border-box
+}
+
+.t2-shell h2 {
+    font-size: clamp(1.25rem, 3vw, 1.9rem);
+    margin: 8px 0
+}
+
+.t2-shell h3 {
+    font-size: 1.05rem;
+    margin: 8px 0
+}
+
+.t2-shell p {
+    margin: 8px 0;
+    line-height: 1.5
+}
+
+.t2-shell small,
+.t2-muted {
+    color: #a8bdd4
+}
+
+.t2-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+.t2-progress {
+    display: grid;
+    gap: 4px;
+    min-width: 130px
+}
+
+.t2-progress strong {
+    font-size: 1.6rem;
+    color: #7dd3fc
+}
+
+.t2-shell progress {
+    width: 100%;
+    accent-color: #38bdf8
+}
+
+.t2-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0;
+    flex-wrap: wrap
+}
+
+.t2-shell button {
+    border: 1px solid #3b5777;
+    border-radius: 8px;
+    background: #18324c;
+    color: #eaf5ff;
+    padding: 9px 12px;
+    cursor: pointer;
+    font: inherit;
+    font-size: .85rem
+}
+
+.t2-shell button:hover:not(:disabled),
+.t2-shell button[aria-pressed=true] {
+    background: #075985;
+    border-color: #38bdf8
+}
+
+.t2-shell button:disabled {
+    opacity: .45;
+    cursor: not-allowed
+}
+
+.t2-shell button:focus-visible,
+.t2-shell input:focus-visible,
+.t2-shell select:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 2px
+}
+
+.t2-preview {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0
+}
+
+.t2-desktop {
+    background: radial-gradient(ellipse at 70% 30%, #2369b2, #10294e 55%, #071b37);
+    border: 1px solid #45698b;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column
+}
+
+.t2-mac {
+    background: linear-gradient(135deg, #763f93, #db7c8d, #284c92)
+}
+
+.t2-linux {
+    background: linear-gradient(135deg, #50234e, #a84a36, #251d3f)
+}
+
+.t2-osbar,
+.t2-taskbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #101b30e8;
+    padding: 10px 14px;
+    font-size: .75rem
+}
+
+.t2-desktop-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 22px;
+    min-height: 250px;
+    flex-wrap: wrap
+}
+
+.t2-window {
+    width: min(100%, 540px);
+    background: #f0f5fb;
+    color: #14243a;
+    border: 1px solid #a8bed5;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px #0005
+}
+
+.t2-windowbar {
+    background: #dbe8f5;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: .8rem
+}
+
+.t2-windowbody {
+    padding: 16px;
+    min-height: 100px
+}
+
+.t2-windowbody textarea {
+    width: 100%;
+    min-height: 90px;
+    color: #14243a;
+    background: white;
+    border: 1px solid #9fb5cd;
+    padding: 8px
+}
+
+.t2-os-icons {
+    line-height: 2.5;
+    font-size: .85rem
+}
+
+.t2-monitor {
+    border: 8px solid #34465b;
+    border-radius: 14px;
+    background: #0b1425;
+    overflow: hidden
+}
+
+.t2-screen {
+    min-height: 280px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    background: #173d68;
+    padding: 15px
+}
+
+.t2-off .t2-screen {
+    background: #02060d;
+    color: #718096
+}
+
+.t2-monitorfoot {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    font-size: .8rem
+}
+
+.t2-big {
+    font-size: 3rem
+}
+
+.t2-hotspots,
+.t2-apps {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%
+}
+
+.t2-apps .t2-window {
+    flex: 1 1 230px
+}
+
+.t2-files {
+    display: grid;
+    gap: 6px
+}
+
+.t2-files>div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #e0ebf6;
+    padding: 10px;
+    border-radius: 6px;
+    flex-wrap: wrap
+}
+
+.t2-files small {
+    color: #486078;
+    margin-left: auto
+}
+
+.t2-path {
+    background: #dbe8f5;
+    padding: 8px;
+    border-radius: 6px;
+    overflow-wrap: anywhere
+}
+
+.t2-workgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(200px, 1fr);
+    gap: 18px;
+    margin-top: 20px
+}
+
+.t2-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px
+}
+
+.t2-action,
+.t2-workgrid aside,
+.t2-questions fieldset {
+    background: #111f33;
+    border: 1px solid #30445d;
+    border-radius: 10px;
+    padding: 12px
+}
+
+.t2-action {
+    display: grid;
+    gap: 8px;
+    align-content: start
+}
+
+.t2-action strong {
+    font-size: .85rem
+}
+
+.t2-action label {
+    display: grid;
+    gap: 5px;
+    font-size: .8rem;
+    color: #b8cbe0
+}
+
+.t2-shell input:not([type=radio]),
+.t2-shell select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #49647f;
+    border-radius: 6px;
+    background: #0b1728;
+    color: #eaf5ff;
+    padding: 8px;
+    font: inherit
+}
+
+.t2-shell input[type=range] {
+    accent-color: #38bdf8;
+    padding: 0
+}
+
+.t2-unavailable {
+    opacity: .65
+}
+
+.t2-done,
+.t2-check span {
+    color: #86efac
+}
+
+.t2-check {
+    display: flex;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #293a50;
+    font-size: .85rem
+}
+
+.t2-workgrid aside button {
+    margin: 5px 5px 0 0
+}
+
+.t2-questions {
+    display: grid;
+    gap: 12px
+}
+
+.t2-questions legend {
+    font-weight: 600;
+    padding: 0 6px
+}
+
+.t2-questions label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px
+}
+
+.t2-questions input {
+    accent-color: #38bdf8
+}
+
+.t2-message {
+    min-height: 24px;
+    color: #7dd3fc
+}
+
+.t2-statusgrid {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr))
+}
+
+.t2-statusgrid>div,
+.t2-statusgrid>span {
+    background: #dbe8f5;
+    padding: 10px;
+    border-radius: 8px
+}
+
+.t2-settingpreview {
+    background: linear-gradient(135deg, #2563eb, #7dd3fc);
+    color: white;
+    padding: 25px;
+    border-radius: 8px
+}
+
+.t2-calculator {
+    max-width: 240px;
+    margin: 8px auto
+}
+
+.t2-calculator output,
+.t2-calcdisplay {
+    display: block;
+    background: #0d2036;
+    color: #fff;
+    padding: 10px;
+    text-align: right;
+    font-size: 1.3rem;
+    overflow-wrap: anywhere
+}
+
+.t2-calculator>div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-top: 4px
+}
+
+@container(max-width:650px) {
+    .t2-workgrid {
+        grid-template-columns: 1fr
+    }
+
+    .t2-desktop-body {
+        padding: 12px
+    }
+
+    .t2-osbar,
+    .t2-taskbar {
+        font-size: .7rem
+    }
+
+    .t2-windowbody {
+        padding: 10px
+    }
+}

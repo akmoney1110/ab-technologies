@@ -1,0 +1,2217 @@
+import Form6CNetwork from './Form6CNetwork';
+import Form6BHardware from './Form6BHardware';
+import Form6AExam from './Form6AExam';
+import Form5CNetwork from './Form5CNetwork';
+import Form5BV5 from './Form5BV5';
+import Form5BV4 from './Form5BV4';
+import Form5BV3 from './Form5BV3';
+import Form5BHardwareExam from './Form5BHardwareExam';
+
+import React, {
+    useEffect,
+    useRef,
+    useState,
+} from 'react';
+
+import { Link } from 'react-router-dom';
+
+import Form5ASoftwareExam from './Form5ASoftwareExam';
+import Form4ASoftwareExam from './Form4ASoftwareExam';
+import Form4BHardwareExam from './Form4BHardwareExam';
+import Form4CNetworkingExam from './Form4CNetworkingExam';
+import Form3DigitalExam from './Form3DigitalExam';
+import Form2LiteracyExam from './Form2LiteracyExam';
+import Form2EntranceSimulator from './Form2EntranceSimulator';
+
+import './StudentEnrollment.css';
+
+// ============================================================
+// CONFIGURATION
+// ============================================================
+
+const ROOT =
+    (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000')
+        .replace(/\/$/, '') + '/api/learning/';
+
+const PRACTICAL_ENGINES = [
+    'state_machine_v1',
+    'form2_literacy_v3',
+    'form3_digital_v2',
+    'form6a_software_v1',
+    'form5a_software_v2',
+    'form5b_hardware_v4',
+    'form6b_hardware_v1',
+    'form6c_network_v1',
+    'form5c_network_v1',
+    'form5b_hardware_v5',
+    'form5b_hardware_v3',
+    'form5b_hardware_v2',
+    'form4a_software_v2',
+    'form4b_hardware_v2',
+    'form4c_networking_v2',
+];
+
+const EXAM_STATUSES = [
+    'EXAM_REQUIRED',
+    'EXAM_FAILED',
+];
+
+const PAYMENT_STATUSES = [
+    'QUALIFIED',
+    'PAYMENT_REQUIRED',
+];
+
+const FINAL_EXAM_STATUSES = [
+    'PASSED',
+    'FAILED',
+    'EXPIRED',
+];
+
+const REQUIRED_PROFILE_FIELDS = [
+    'country',
+    'nationality',
+    'date_of_birth',
+    'address_line',
+    'city',
+    'state_province',
+];
+
+const PROFILE_FIELDS = [
+    ['country', 'Country of residence (two-letter code)', 'text', 2],
+    ['nationality', 'Nationality (two-letter code)', 'text', 2],
+    ['date_of_birth', 'Date of birth', 'date'],
+    ['gender', 'Gender', 'text', 40],
+    ['address_line', 'Residential address', 'text', 200],
+    ['city', 'City', 'text', 100],
+    ['state_province', 'State / Province', 'text', 100],
+    ['postal_code', 'Postal code', 'text', 20],
+    ['education', 'Educational background', 'text', 150],
+    ['technology_experience', 'Technology experience', 'text', 500],
+    ['emergency_name', 'Emergency contact name', 'text', 150],
+    ['emergency_relationship', 'Emergency contact relationship', 'text', 80],
+    ['emergency_phone', 'Emergency contact phone', 'tel', 40],
+];
+
+// ============================================================
+// API ERROR HANDLING
+// ============================================================
+
+function errorMessage(data, fallback = 'Request failed.') {
+    if (typeof data === 'string') {
+        return data;
+    }
+
+    if (Array.isArray(data)) {
+        return data
+            .map(item => errorMessage(item, fallback))
+            .join(' ');
+    }
+
+    if (data && typeof data === 'object') {
+        if (data.detail) {
+            return errorMessage(data.detail, fallback);
+        }
+
+        return Object.entries(data)
+            .map(([key, value]) => {
+                const message = errorMessage(value, fallback);
+
+                return key === 'non_field_errors'
+                    ? message
+                    : `${key.replaceAll('_', ' ')}: ${message}`;
+            })
+            .join(' ');
+    }
+
+    return fallback;
+}
+
+async function api(path, method = 'GET', data) {
+    const token = localStorage.getItem('access_token');
+
+    if (!token) {
+        const error = new Error('Please sign in first.');
+        error.status = 401;
+        throw error;
+    }
+
+    let response;
+
+    try {
+        response = await fetch(ROOT + path, {
+            method,
+            headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+            },
+            ...(data === undefined
+                ? {}
+                : { body: JSON.stringify(data) }),
+        });
+    } catch {
+        throw new Error(
+            'Unable to connect to the server. Check your connection.'
+        );
+    }
+
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok) {
+        const error = new Error(
+            errorMessage(
+                result,
+                `Request failed (${response.status}).`
+            )
+        );
+
+        error.status = response.status;
+        error.data = result;
+
+        throw error;
+    }
+
+    return result;
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+
+function isPracticalExam(exam) {
+    return PRACTICAL_ENGINES.includes(exam?.engine);
+}
+
+function isFinishedExam(exam) {
+    return Boolean(
+        exam?.finished_at ||
+        FINAL_EXAM_STATUSES.includes(exam?.status)
+    );
+}
+
+function isOpenApplication(app) {
+    return (
+        app &&
+        !['CANCELLED', 'ENROLLED'].includes(app.status)
+    );
+}
+
+function applicationLevel(app) {
+    return Number(
+        app?.level_id ??
+        app?.level?.id ??
+        app?.level
+    );
+}
+
+function applicationPolicy(app) {
+    return Number(
+        app?.policy_id ??
+        app?.policy?.id ??
+        app?.policy
+    );
+}
+
+function programmeId(item, division) {
+    return Number(
+        division === 'ACADEMY'
+            ? item?.id ?? item?.level_id
+            : item?.policy_id ?? item?.id
+    );
+}
+
+function matchesProgramme(app, item, division) {
+    if (!app || !item || app.division !== division) {
+        return false;
+    }
+
+    const selectedId = programmeId(item, division);
+
+    const existingId =
+        division === 'ACADEMY'
+            ? applicationLevel(app)
+            : applicationPolicy(app);
+
+    // Prefer stable database identifiers.
+    if (
+        Number.isInteger(existingId) &&
+        existingId > 0
+    ) {
+        return existingId === selectedId;
+    }
+
+    // Compatibility fallback for older API payloads
+    // that expose a programme title but not its ID.
+    const existingTitle = String(
+        app.title || app.name || ''
+    ).trim().toLowerCase();
+
+    const selectedTitle = String(
+        item.name || item.title || ''
+    ).trim().toLowerCase();
+
+    return Boolean(
+        existingTitle &&
+        selectedTitle &&
+        existingTitle === selectedTitle
+    );
+}
+
+function profileIsComplete(profile) {
+    return REQUIRED_PROFILE_FIELDS.every(
+        field => String(profile?.[field] ?? '').trim()
+    );
+}
+
+function statusLabel(status) {
+    return String(status || '').replaceAll('_', ' ');
+}
+
+function parseAnswer(value) {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+
+    if (
+        /^-?(0|[1-9]\d*)$/.test(value) &&
+        Number.isSafeInteger(Number(value))
+    ) {
+        return Number(value);
+    }
+
+    return value;
+}
+
+function formatTime(seconds) {
+    const safe = Math.max(
+        0,
+        Number.isFinite(seconds) ? seconds : 0
+    );
+
+    const hours = Math.floor(safe / 3600);
+    const minutes = Math.floor((safe % 3600) / 60);
+    const remainder = Math.floor(safe % 60);
+
+    return [hours, minutes, remainder]
+        .map(value => String(value).padStart(2, '0'))
+        .join(':');
+}
+
+function normalizeInvoices(result) {
+    return Array.isArray(result)
+        ? result
+        : result?.results || [];
+}
+
+function calculateRemaining(exam, offset = 0) {
+    if (!exam?.expires_at || isFinishedExam(exam)) {
+        return 0;
+    }
+
+    const deadline = new Date(exam.expires_at).getTime();
+
+    if (!Number.isFinite(deadline)) {
+        return 0;
+    }
+
+    return Math.max(
+        0,
+        Math.ceil(
+            (deadline - Date.now() - offset) / 1000
+        )
+    );
+}
+
+// ============================================================
+// MAIN COMPONENT
+// ============================================================
+
+export default function StudentEnrollment() {
+    const [state, setState] = useState(null);
+
+    const [division, setDivision] = useState('ACADEMY');
+    const [catalog, setCatalog] = useState(null);
+
+    const [profile, setProfile] = useState({});
+    const [level, setLevel] = useState('');
+    const [mode, setMode] = useState('SELF_PACED');
+
+    // Never infer promotion from membership.
+    const [admissionRoute, setAdmissionRoute] =
+        useState('DIRECT');
+
+    const [reference, setReference] = useState('');
+
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState('');
+    const [authError, setAuthError] = useState(false);
+
+    const [exam, setExam] = useState(null);
+    const [answers, setAnswers] = useState({});
+    const [remaining, setRemaining] = useState(0);
+
+    const [quote, setQuote] = useState(null);
+    const [tuitionPlan, setTuitionPlan] = useState("FULL");
+    const [invoices, setInvoices] = useState([]);
+
+    const [confirmSubmit, setConfirmSubmit] =
+        useState(false);
+
+    const requestLock = useRef(false);
+    const serverOffset = useRef(0);
+    const latestExam = useRef(null);
+
+    const base =
+        division === 'ACADEMY'
+            ? 'academic/admission/'
+            : 'professional/admission/';
+
+    const applications = state?.applications || [];
+
+    const app = applications.find(
+        item =>
+            item.reference === reference &&
+            item.division === division
+    );
+
+    const path =
+        base + 'applications/' + reference + '/';
+
+    const practical = isPracticalExam(exam);
+    const finished = isFinishedExam(exam);
+
+    const gradingPending = Boolean(
+        ['form5a_software_v2','form6a_software_v1'].includes(exam?.engine) &&
+        !finished &&
+        ['SUBMITTED', 'GRADING'].includes(exam?.grading_status)
+    );
+
+    const activeExam = Boolean(
+        exam && !finished && !gradingPending
+    );
+
+    const profileComplete =
+        profileIsComplete(state?.profile);
+
+    const failedForm = division === 'ACADEMY' ? state?.failed_form_order : null;
+    function formOrder(item) {
+        const match = String(item?.code || item?.name || item?.title || '').match(/form[ _-]*([1-6])/i);
+        return match ? Number(match[1]) : null;
+    }
+    const programmes = (catalog?.levels || catalog?.courses || []).filter(item =>
+        failedForm == null || (formOrder(item) !== null && formOrder(item) < failedForm)
+    );
+
+    const selectedProgramme = programmes.find(
+        item =>
+            programmeId(item, division) === Number(level)
+    );
+
+    // ========================================================
+    // REQUEST MANAGEMENT
+    // ========================================================
+
+    async function run(callback, options = {}) {
+        if (requestLock.current) {
+            return null;
+        }
+
+        requestLock.current = true;
+
+        setBusy(true);
+
+        if (!options.preserveError) {
+            setError('');
+        }
+
+        try {
+            return await callback();
+        } catch (err) {
+            setError(
+                err.message || 'An unexpected error occurred.'
+            );
+
+            setAuthError(err.status === 401);
+
+            return null;
+        } finally {
+            requestLock.current = false;
+            setBusy(false);
+        }
+    }
+
+    async function refresh() {
+        const result = await api('enrollment/');
+
+        setState(result);
+        setAuthError(false);
+
+        return result;
+    }
+
+    function resetExam() {
+        latestExam.current = null;
+        serverOffset.current = 0;
+
+        setExam(null);
+        setAnswers({});
+        setRemaining(0);
+        setConfirmSubmit(false);
+    }
+
+    function receiveExam(result) {
+        if (!result || typeof result !== 'object') {
+            throw new Error(
+                'The server returned an invalid examination response.'
+            );
+        }
+
+        if (result.server_time) {
+            const serverTime =
+                new Date(result.server_time).getTime();
+
+            if (Number.isFinite(serverTime)) {
+                serverOffset.current =
+                    serverTime - Date.now();
+            }
+        }
+
+        latestExam.current = result;
+
+        setExam(result);
+
+        setRemaining(
+            calculateRemaining(
+                result,
+                serverOffset.current
+            )
+        );
+    }
+
+    // ========================================================
+    // INITIALIZATION
+    // ========================================================
+
+    async function initialize() {
+        return run(async () => {
+            const result = await refresh();
+
+            setProfile(result.profile || {});
+
+            const saved = result.applications || [];
+
+            const preferredDivision =
+                result.division === 'PROFESSIONAL'
+                    ? 'PROFESSIONAL'
+                    : 'ACADEMY';
+
+            const selected =
+                saved.find(
+                    item =>
+                        item.division === preferredDivision &&
+                        isOpenApplication(item)
+                ) ||
+                saved.find(isOpenApplication) ||
+                saved.find(
+                    item =>
+                        item.division === preferredDivision &&
+                        item.status === 'ENROLLED'
+                );
+
+            setDivision(
+                selected?.division || preferredDivision
+            );
+
+            setReference(selected?.reference || '');
+            setAdmissionRoute('DIRECT');
+            setLevel('');
+
+            resetExam();
+        });
+    }
+
+    useEffect(() => {
+        initialize();
+    }, []);
+
+    // ========================================================
+    // PROGRAMME CATALOG
+    // ========================================================
+
+    useEffect(() => {
+        let active = true;
+
+        setCatalog(null);
+        setLevel('');
+        setAdmissionRoute('DIRECT');
+
+        api(base + 'catalog/')
+            .then(result => {
+                if (active) {
+                    setCatalog(result);
+                }
+            })
+            .catch(err => {
+                if (active) {
+                    setError(err.message);
+                    setAuthError(err.status === 401);
+                }
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [base]);
+
+    // ========================================================
+    // APPLICATION SELECTION
+    // ========================================================
+
+    function choose(nextDivision, nextReference = '') {
+        if (requestLock.current || activeExam) {
+            return;
+        }
+
+        setDivision(nextDivision);
+        setReference(nextReference);
+
+        setAdmissionRoute('DIRECT');
+        setLevel('');
+        setError('');
+
+        resetExam();
+
+        setQuote(null);
+        setInvoices([]);
+    }
+
+    function changeProgramme(event) {
+        setLevel(event.target.value);
+
+        // Critical: a new programme always starts
+        // with direct admission selected.
+        setAdmissionRoute('DIRECT');
+
+        setError('');
+    }
+
+    // ========================================================
+    // PROFILE MANAGEMENT
+    // ========================================================
+
+    function updateProfile(field, value) {
+        setProfile(previous => ({
+            ...previous,
+            [field]: value,
+        }));
+    }
+
+    async function saveProfile() {
+        return run(async () => {
+            const payload = {};
+
+            PROFILE_FIELDS.forEach(([field]) => {
+                payload[field] = profile[field] ?? '';
+            });
+
+            payload.country = String(
+                payload.country
+            ).trim().toUpperCase();
+
+            payload.nationality = String(
+                payload.nationality
+            ).trim().toUpperCase();
+
+            if (!/^[A-Z]{2}$/.test(payload.country)) {
+                throw new Error(
+                    'Enter a valid country code.'
+                );
+            }
+
+            if (!/^[A-Z]{2}$/.test(payload.nationality)) {
+                throw new Error(
+                    'Enter a valid nationality code.'
+                );
+            }
+
+            if (!payload.date_of_birth) {
+                payload.date_of_birth = null;
+            }
+
+            await api(
+                base + 'profile/',
+                'PUT',
+                payload
+            );
+
+            const result = await refresh();
+
+            setProfile(result.profile || {});
+        });
+    }
+
+    // ========================================================
+    // CREATE OR RESUME APPLICATION
+    // ========================================================
+
+    async function apply() {
+        return run(async () => {
+            const selectedId = Number(level);
+
+            if (
+                !Number.isInteger(selectedId) ||
+                selectedId <= 0 ||
+                !selectedProgramme
+            ) {
+                throw new Error(
+                    'Please select a valid programme.'
+                );
+            }
+
+            // Always retrieve current applications
+            // before attempting to create another.
+            const current = await refresh();
+
+            if (division === 'ACADEMY' && current.failed_form_order != null &&
+                (formOrder(selectedProgramme) === null || formOrder(selectedProgramme) >= current.failed_form_order)) {
+                setLevel('');
+                throw new Error('Please choose a lower Form based on your entrance examination result.');
+            }
+
+            const existingApplications =
+                current.applications || [];
+
+            const matchingApplications =
+                existingApplications.filter(
+                    item =>
+                        item.status !== 'CANCELLED' &&
+                        matchesProgramme(
+                            item,
+                            selectedProgramme,
+                            division
+                        )
+                );
+
+            const existing =
+                matchingApplications.find(
+                    isOpenApplication
+                ) ||
+                matchingApplications.find(
+                    item => item.status === 'ENROLLED'
+                );
+
+            // Resume existing applications without
+            // calling the promotion service again.
+            if (existing) {
+                resetExam();
+
+                setReference(existing.reference);
+                setAdmissionRoute('DIRECT');
+                setQuote(null);
+                setInvoices([]);
+
+                return existing;
+            }
+
+            if (!profileIsComplete(current.profile)) {
+                throw new Error(
+                    'Complete and save your applicant profile first.'
+                );
+            }
+
+            if (!selectedProgramme.is_open) {
+                throw new Error(
+                    'Admissions are closed for this programme.'
+                );
+            }
+
+            const promotionRequested =
+                division === 'ACADEMY' &&
+                admissionRoute === 'PROMOTION';
+
+            if (
+                promotionRequested &&
+                !current.existing_member
+            ) {
+                throw new Error(
+                    'Internal promotion is only available to existing Academy students.'
+                );
+            }
+
+            const payload =
+                division === 'ACADEMY'
+                    ? {
+                        division: 'ACADEMY',
+                        level_id: selectedId,
+                        learning_mode: mode,
+
+                        // Explicit boolean.
+                        // DIRECT always sends false.
+                        promotion: promotionRequested,
+                    }
+                    : {
+                        division: 'PROFESSIONAL',
+                        policy_id: selectedId,
+                    };
+
+            let created;
+
+            try {
+                created = await api(
+                    'enrollment/',
+                    'POST',
+                    payload
+                );
+            } catch (err) {
+                const promotionError =
+                    /unpaid eligible promotion/i.test(
+                        err.message
+                    );
+
+                if (promotionError) {
+                    setAdmissionRoute('DIRECT');
+
+                    if (promotionRequested) {
+                        throw new Error(
+                            'No eligible unpaid internal promotion was found. ' +
+                            'Direct admission has been selected. ' +
+                            'Continue only if you intend to apply through the entrance examination route.'
+                        );
+                    }
+
+                    throw new Error(
+                        'The server attempted to process an internal promotion ' +
+                        'although direct admission was requested. ' +
+                        'Check EnrollmentInput and enrollment API routing.'
+                    );
+                }
+
+                throw err;
+            }
+
+            if (!created?.reference) {
+                throw new Error(
+                    'The server did not return an application reference.'
+                );
+            }
+
+            resetExam();
+
+            setReference(created.reference);
+            setAdmissionRoute('DIRECT');
+            setQuote(null);
+            setInvoices([]);
+
+            await refresh();
+
+            return created;
+        });
+    }
+
+    // ========================================================
+    // EXAMINATION API
+    // ========================================================
+
+    async function examAction(action, operation) {
+        return run(async () => {
+            if (!reference || !app) {
+                throw new Error(
+                    'No application selected.'
+                );
+            }
+
+            const currentExam = latestExam.current;
+
+            if (
+                action !== 'start' &&
+                action !== 'status' &&
+                isFinishedExam(currentExam)
+            ) {
+                throw new Error(
+                    'This examination has already been submitted.'
+                );
+            }
+
+            let endpoint;
+            let payload;
+
+            if (division === 'ACADEMY') {
+                endpoint =
+                    path + `entrance/${action}/`;
+
+                switch (action) {
+                    case 'start':
+                    case 'status':
+                        payload = {};
+                        break;
+
+                    case 'run':
+                        if (!['form4a_software_v2','form5a_software_v2','form6a_software_v1'].includes(currentExam?.engine)) throw new Error('Execution unavailable.');
+                        payload = operation;
+                        break;
+                    case 'action':
+                        if (
+                            !isPracticalExam(currentExam)
+                        ) {
+                            throw new Error(
+                                'No practical examination is active.'
+                            );
+                        }
+
+                        if (
+                            !operation ||
+                            typeof operation !== 'object' ||
+                            Array.isArray(operation)
+                        ) {
+                            throw new Error(
+                                'Invalid examination operation.'
+                            );
+                        }
+
+                        // Forward the exact operation supplied
+                        // by the practical examination component.
+                        payload = operation;
+                        break;
+
+                    case 'save':
+                        if (
+                            isPracticalExam(currentExam)
+                        ) {
+                            throw new Error(
+                                'Practical work is saved through individual operations.'
+                            );
+                        }
+
+                        payload = { answers };
+                        break;
+
+                    case 'submit':
+                        payload =
+                            isPracticalExam(currentExam)
+                                ? {}
+                                : { answers };
+                        break;
+
+                    default:
+                        throw new Error(
+                            'Unsupported examination action.'
+                        );
+                }
+            } else {
+                if (action === 'start') {
+                    endpoint = path + 'entrance/';
+                    payload = {};
+                } else if (action === 'submit') {
+                    if (!currentExam?.reference) {
+                        throw new Error(
+                            'No professional examination is active.'
+                        );
+                    }
+
+                    endpoint =
+                        path +
+                        `entrance/${currentExam.reference}/submit/`;
+
+                    payload = { answers };
+                } else {
+                    throw new Error(
+                        'Unsupported professional examination action.'
+                    );
+                }
+            }
+
+            const result = await api(
+                endpoint,
+                'POST',
+                payload
+            );
+
+            receiveExam(result);
+
+            if (action === 'start') {
+                setAnswers(result.answers || {});
+            }
+
+            if (isFinishedExam(result)) {
+                setConfirmSubmit(false);
+
+                await refresh();
+            }
+
+            return result;
+        });
+    }
+
+    // ========================================================
+    // SERVER-SYNCHRONIZED TIMER
+    // ========================================================
+
+    useEffect(() => {
+        if (
+            !exam?.expires_at ||
+            isFinishedExam(exam)
+        ) {
+            setRemaining(0);
+            return;
+        }
+
+        function tick() {
+            setRemaining(
+                calculateRemaining(
+                    latestExam.current,
+                    serverOffset.current
+                )
+            );
+        }
+
+        tick();
+
+        const timer = setInterval(tick, 1000);
+
+        return () => clearInterval(timer);
+    }, [
+        exam?.attempt_id,
+        exam?.reference,
+        exam?.expires_at,
+        exam?.finished_at,
+        exam?.status,
+    ]);
+
+    // ========================================================
+    // AUTOMATIC DEADLINE STATUS CHECK
+    // ========================================================
+
+    useEffect(() => {
+        if (
+            division !== 'ACADEMY' ||
+            (!activeExam && !gradingPending) ||
+            (remaining > 0 && !['SUBMITTED', 'GRADING'].includes(exam?.grading_status))
+        ) {
+            return;
+        }
+
+        let active = true;
+
+        async function checkDeadline() {
+            if (
+                !active ||
+                requestLock.current ||
+                !latestExam.current ||
+                isFinishedExam(latestExam.current)
+            ) {
+                return;
+            }
+
+            if (
+                calculateRemaining(
+                    latestExam.current,
+                    serverOffset.current
+                ) > 0 && !['SUBMITTED', 'GRADING'].includes(latestExam.current?.grading_status)
+            ) {
+                return;
+            }
+
+            // The server owns final grading and expiry.
+            await examAction('status');
+        }
+
+        checkDeadline();
+
+        const timer = setInterval(
+            checkDeadline,
+            3000
+        );
+
+        return () => {
+            active = false;
+            clearInterval(timer);
+        };
+    }, [
+        division,
+        reference,
+        activeExam,
+        gradingPending,
+        remaining,
+        exam?.attempt_id,
+        exam?.grading_status,
+    ]);
+
+    // ========================================================
+    // LEGACY STRUCTURED ANSWERS
+    // ========================================================
+
+    function updateAnswer(task, field, value) {
+        if (
+            busy ||
+            finished ||
+            remaining === 0
+        ) {
+            return;
+        }
+
+        const parsed = parseAnswer(value);
+
+        setAnswers(previous => ({
+            ...previous,
+            [task.id]: task.fields
+                ? {
+                    ...(previous[task.id] || {}),
+                    [field]: parsed,
+                }
+                : parsed,
+        }));
+    }
+
+    // ========================================================
+    // FINAL SUBMISSION
+    // ========================================================
+
+    async function submitExamination() {
+        if (
+            requestLock.current ||
+            !latestExam.current ||
+            isFinishedExam(latestExam.current)
+        ) {
+            return;
+        }
+
+        if (
+            division === 'ACADEMY' &&
+            calculateRemaining(
+                latestExam.current,
+                serverOffset.current
+            ) === 0
+        ) {
+            setConfirmSubmit(false);
+
+            await examAction('status');
+
+            return;
+        }
+
+        const result = await examAction('submit');
+
+        if (result) {
+            setConfirmSubmit(false);
+        }
+    }
+
+    // ========================================================
+    // INVOICES
+    // ========================================================
+
+    useEffect(() => {
+        let active = true;
+
+        setInvoices([]);
+
+        if (
+            app &&
+            (PAYMENT_STATUSES.includes(app.status) || (division === "ACADEMY" && app.status === "ENROLLED")) &&
+            !app.free_enrollment
+        ) {
+            api(path + 'invoices/')
+                .then(result => {
+                    if (active) {
+                        setInvoices(
+                            normalizeInvoices(result)
+                        );
+                    }
+                })
+                .catch(err => {
+                    if (active) {
+                        setError(err.message);
+                        setAuthError(err.status === 401);
+                    }
+                });
+        }
+
+        return () => {
+            active = false;
+        };
+    }, [
+        reference,
+        division,
+        app?.status,
+        app?.free_enrollment,
+    ]);
+
+    async function getQuote() {
+        return run(async () => {
+            const result = await api(
+                path + 'quote/',
+                'POST',
+                {}
+            );
+
+            setQuote(result);
+        });
+    }
+
+    async function createInvoice() {
+        return run(async () => {
+            if (!quote?.reference) {
+                throw new Error(
+                    'Request an official price first.'
+                );
+            }
+
+            await api(
+                path + 'invoices/',
+                'POST',
+                {
+                    quote_reference: quote.reference,
+                    ...(division === "ACADEMY" ? {plan: tuitionPlan} : {}),
+                }
+            );
+
+            setQuote(null);
+
+            await refresh();
+
+            const result = await api(
+                path + 'invoices/'
+            );
+
+            setInvoices(
+                normalizeInvoices(result)
+            );
+        });
+    }
+
+    // ========================================================
+    // FREE ENROLLMENT
+    // ========================================================
+
+    async function activateFree() {
+        return run(async () => {
+            if (
+                division !== 'ACADEMY' ||
+                app?.status !== 'QUALIFIED' ||
+                !app?.free_enrollment
+            ) {
+                throw new Error(
+                    'Free enrollment is unavailable.'
+                );
+            }
+
+            await api(
+                'enrollment/applications/' +
+                reference +
+                '/activate-free/',
+                'POST',
+                {}
+            );
+
+            await refresh();
+        });
+    }
+
+    // ========================================================
+    // PROFILE INPUT
+    // ========================================================
+
+    function renderProfileInput([
+        field,
+        label,
+        type,
+        maxLength,
+    ]) {
+        return (
+            <label key={field}>
+                <span>{label}{REQUIRED_PROFILE_FIELDS.includes(field) && <span className="fta-required"> *</span>}</span>
+
+                <input
+                    type={type || 'text'}
+                    maxLength={maxLength}
+                    disabled={busy || activeExam}
+                    value={profile[field] ?? ''}
+                    onChange={event => {
+                        let value = event.target.value;
+
+                        if (
+                            field === 'country' ||
+                            field === 'nationality'
+                        ) {
+                            value = value.toUpperCase();
+                        }
+
+                        updateProfile(field, value);
+                    }}
+                />
+            </label>
+        );
+    }
+
+    // ========================================================
+    // OFFICIAL RESULT
+    // ========================================================
+
+    function renderResult() {
+        if (!exam || !finished) {
+            return null;
+        }
+
+        const passed =
+            exam.passed === true ||
+            exam.status === 'PASSED';
+
+        return (
+            <section
+                className="fta-exam-result"
+                aria-live="polite"
+            >
+                <small>
+                    OFFICIAL EXAMINATION RESULT
+                </small>
+
+                <h2>Examination completed</h2>
+
+                <p>
+                    Your examination has been submitted
+                    and processed.
+                </p>
+
+                {exam.score !== null &&
+                    exam.score !== undefined && (
+                        <h1>{exam.score}/100</h1>
+                    )}
+
+                <p>
+                    Result:{' '}
+                    <strong>
+                        {passed ? 'PASSED' : 'NOT PASSED'}
+                    </strong>
+                </p>
+
+                {passed ? (
+                    <p>
+                        You have qualified to continue
+                        your admission.
+                    </p>
+                ) : (
+                    <p>
+                        We recommend applying for a lower Form to strengthen your foundation. You may also retake this examination after the applicable waiting period.
+                    </p>
+                )}
+
+                <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => run(refresh)}
+                >
+                    Refresh admission status
+                </button>
+            </section>
+        );
+    }
+
+    // ========================================================
+    // EXAMINATION RENDERER
+    // ========================================================
+
+    function renderExamination() {
+        if (!activeExam) {
+            return null;
+        }
+
+        const locked =
+            busy || remaining === 0;
+
+        if (exam.engine === 'form4c_networking_v2') {
+            return <Form4CNetworkingExam key={exam.attempt_id} exam={exam} busy={busy} remaining={remaining} onAction={examAction} />;
+        }
+        if (exam.engine === 'form4b_hardware_v2') {
+            return <Form4BHardwareExam key={exam.attempt_id} exam={exam} busy={busy}
+                remaining={remaining} onAction={examAction} />;
+        }
+        if (exam.engine === 'form5b_hardware_v4') return <Form5BV4 key={exam.attempt_id} exam={exam} busy={busy} remaining={remaining} onAction={examAction} />;
+        if (exam.engine === 'form6b_hardware_v1') return <Form6BHardware key={exam.attempt_id} exam={exam} busy={busy} remaining={remaining} onAction={examAction} />;
+        if (exam.engine === 'form6c_network_v1') return <Form6CNetwork key={exam.attempt_id} exam={exam} busy={busy} remaining={remaining} onAction={examAction} />;
+        if (exam.engine === 'form5c_network_v1') return <Form5CNetwork key={exam.attempt_id} exam={exam} busy={busy} remaining={remaining} onAction={examAction} />;
+        if (exam.engine === 'form5b_hardware_v5') return <Form5BV5 key={exam.attempt_id} exam={exam} busy={busy} remaining={remaining} onAction={examAction} />;
+        if (exam.engine === 'form5b_hardware_v3') return <Form5BV3 key={exam.attempt_id} exam={exam} busy={busy} remaining={remaining} onAction={examAction} />;
+        if (exam.engine === 'form5b_hardware_v2') {
+        return (
+            <Form5BHardwareExam
+                key={exam.attempt_id}
+                exam={exam}
+                busy={busy}
+                remaining={remaining}
+                onAction={examAction}
+            />
+        );
+    }
+
+    if (exam.engine === 'form6a_software_v1') return <Form6AExam key={exam.attempt_id} exam={exam} busy={busy} remaining={remaining} onAction={examAction} />;
+    if (exam.engine === 'form5a_software_v2') return <Form5ASoftwareExam key={exam.attempt_id} exam={exam} busy={busy} remaining={remaining} onAction={examAction} />;
+        if (exam.engine === 'form4a_software_v2') {
+            return <Form4ASoftwareExam key={exam.attempt_id} exam={exam} busy={busy}
+                remaining={remaining} onAction={examAction} />;
+        }
+        const supportedExam =
+            practical
+                ? Boolean(exam.workspace)
+                : Array.isArray(exam.tasks);
+
+        return (
+            <section className="fta-examination">
+                <header>
+                    <small>
+                        OFFICIAL ENTRANCE EXAMINATION
+                    </small>
+
+                    <h2>{app?.title}</h2>
+
+                    <p>
+                        Time remaining:{' '}
+                        <strong>
+                            {formatTime(remaining)}
+                        </strong>
+                    </p>
+
+                    {exam.expires_at && (
+                        <p>
+                            Deadline:{' '}
+                            {new Date(
+                                exam.expires_at
+                            ).toLocaleString()}
+                        </p>
+                    )}
+                </header>
+
+                {remaining === 0 && (
+                    <p role="status">
+                        The examination time has elapsed.
+                        {division === 'ACADEMY'
+                            ? ' Checking final submission status…'
+                            : ' Submit to retrieve your final result.'}
+                    </p>
+                )}
+
+                {!supportedExam && (
+                    <div
+                        role="alert"
+                        className="fta-error"
+                    >
+                        The examination workspace could
+                        not be loaded.
+
+                        <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() =>
+                                examAction('start')
+                            }
+                        >
+                            Reload examination
+                        </button>
+                    </div>
+                )}
+
+                {exam.engine === 'form3_digital_v2' && exam.workspace && (
+                    <Form3DigitalExam key={exam.attempt_id} exam={exam}
+                        busy={locked} remaining={remaining}
+                        onAction={operation => examAction('action', operation)} />
+                )}
+
+                {/* VERSION 3 — PHOTOGRAPHIC EXAM */}
+
+                {exam.engine === 'form2_literacy_v3' &&
+                    exam.workspace && (
+                        <Form2LiteracyExam
+                            key={exam.attempt_id}
+                            exam={exam}
+                            busy={locked}
+                            remaining={remaining}
+                            onAction={operation =>
+                                examAction(
+                                    'action',
+                                    operation
+                                )
+                            }
+                        />
+                    )}
+
+                {/* VERSION 2 — HISTORICAL PRACTICAL */}
+
+                {exam.engine === 'state_machine_v1' &&
+                    exam.workspace && (
+                        <Form2EntranceSimulator
+                            key={exam.attempt_id}
+                            exam={exam}
+                            busy={locked}
+                            remaining={remaining}
+                            onAction={operation =>
+                                examAction(
+                                    'action',
+                                    operation
+                                )
+                            }
+                        />
+                    )}
+
+                {/* LEGACY STRUCTURED EXAMINATIONS */}
+
+                {!practical &&
+                    Array.isArray(exam.tasks) &&
+                    exam.tasks.map(task => (
+                        <fieldset key={task.id}>
+                            <legend>
+                                {task.prompt}
+                                {' '}({task.marks} marks)
+                            </legend>
+
+                            {(task.fields || ['Answer'])
+                                .map(field => (
+                                    <label key={field}>
+                                        {field}
+
+                                        <input
+                                            disabled={locked}
+                                            value={String(
+                                                task.fields
+                                                    ? answers[task.id]?.[field] ?? ''
+                                                    : answers[task.id] ?? ''
+                                            )}
+                                            onChange={event =>
+                                                updateAnswer(
+                                                    task,
+                                                    field,
+                                                    event.target.value
+                                                )
+                                            }
+                                        />
+                                    </label>
+                                ))}
+                        </fieldset>
+                    ))}
+
+                {supportedExam &&
+                    !practical &&
+                    division === 'ACADEMY' && (
+                        <button
+                            type="button"
+                            disabled={locked}
+                            onClick={() =>
+                                examAction('save')
+                            }
+                        >
+                            Save answers
+                        </button>
+                    )}
+
+                {supportedExam && (
+                    <footer className="fta-exam-footer">
+                        {!confirmSubmit ? (
+                            <button
+                                type="button"
+                                disabled={
+                                    busy ||
+                                    (
+                                        division === 'ACADEMY' &&
+                                        remaining === 0
+                                    )
+                                }
+                                onClick={() =>
+                                    setConfirmSubmit(true)
+                                }
+                            >
+                                Submit examination
+                            </button>
+                        ) : (
+                            <section
+                                className="fta-notice"
+                                role="alertdialog"
+                                aria-label="Confirm examination submission"
+                            >
+                                <h3>
+                                    Confirm final submission
+                                </h3>
+
+                                <p>
+                                    Your work will be submitted
+                                    for official grading.
+                                    You cannot change your
+                                    answers after submission.
+                                </p>
+
+                                <div className="fta-row">
+                                    <button
+                                        type="button"
+                                        disabled={busy}
+                                        onClick={() =>
+                                            setConfirmSubmit(false)
+                                        }
+                                    >
+                                        Continue examination
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        disabled={busy}
+                                        onClick={
+                                            submitExamination
+                                        }
+                                    >
+                                        Confirm submission
+                                    </button>
+                                </div>
+                            </section>
+                        )}
+                    </footer>
+                )}
+            </section>
+        );
+    }
+
+    // ========================================================
+    // ERROR DISPLAY
+    // ========================================================
+
+    function renderError() {
+        if (!error) {
+            return null;
+        }
+
+        return (
+            <div
+                role="alert"
+                className="fta-error"
+            >
+                <p>{error}</p>
+
+                {authError && (
+                    <p>
+                        Your session is unavailable.
+                        Please sign in again.
+                    </p>
+                )}
+
+                <button
+                    type="button"
+                    onClick={() => setError('')}
+                >
+                    Dismiss
+                </button>
+            </div>
+        );
+    }
+
+    // ========================================================
+    // ACTIVE EXAMINATION MODE
+    //
+    // Hide admissions, profile and payment controls
+    // while the student is taking an examination.
+    // ========================================================
+
+    if (activeExam) {
+        return (
+            <main
+                className="fta-enroll fta-exam-active"
+                aria-busy={busy}
+            >
+                {renderError()}
+
+                {renderExamination()}
+
+                {busy && (
+                    <p role="status">
+                        Processing examination operation…
+                    </p>
+                )}
+            </main>
+        );
+    }
+
+    // ========================================================
+    // MAIN ENROLLMENT PAGE
+    // ========================================================
+
+    return (
+        <main
+            className="fta-enroll"
+            aria-busy={busy}
+        >
+            <header className="fta-institution">
+                <small>
+                    FIRST TECH ACADEMY / ADMISSIONS
+                </small>
+
+                <h1>Admissions &amp; Enrollment</h1>
+
+                <p>
+                    Choose your programme or continue
+                    your saved application.
+                </p>
+
+                {state?.academic_year && (
+                    <p>
+                        Academic year:{' '}
+                        <strong>
+                            {state.academic_year.name ||
+                                state.academic_year.year}
+                        </strong>
+                    </p>
+                )}
+
+                {state?.student_number && (
+                    <strong>
+                        Student number:{' '}
+                        {state.student_number}
+                    </strong>
+                )}
+            </header>
+
+            <nav className="fta-stagebar" aria-label="Admission progress">
+                {['Applicant profile', 'Programme selection', 'Entrance examination', 'Tuition & enrollment', 'Confirmation'].map((label, index) => {
+                    const current = app?.status === 'ENROLLED' ? 4 : PAYMENT_STATUSES.includes(app?.status) ? 3 : EXAM_STATUSES.includes(app?.status) ? 2 : profileComplete ? 1 : 0;
+                    return <div key={label} className={index === current ? 'current' : ''} aria-current={index === current ? 'step' : undefined}><span>{String(index + 1).padStart(2, '0')}</span>{label}</div>;
+                })}
+            </nav>
+            {renderError()}
+
+            {!state ? (
+                <section>
+                    <p>
+                        {busy
+                            ? 'Loading enrollment…'
+                            : 'Enrollment information unavailable.'}
+                    </p>
+
+                    <button
+                        type="button"
+                        disabled={busy}
+                        onClick={initialize}
+                    >
+                        Reload enrollment
+                    </button>
+                </section>
+            ) : (
+                <>
+                    {/* LEARNING DIVISION */}
+
+                    <section className="fta-division">
+                        <h2>Learning division</h2>
+
+                        <div className="fta-row">
+                            {[
+                                'ACADEMY',
+                                'PROFESSIONAL',
+                            ].map(item => (
+                                <button
+                                    type="button"
+                                    key={item}
+                                    disabled={busy}
+                                    className={
+                                        item === division
+                                            ? 'selected'
+                                            : ''
+                                    }
+                                    onClick={() => {
+                                        const existing =
+                                            applications.find(
+                                                candidate =>
+                                                    candidate.division === item &&
+                                                    isOpenApplication(candidate)
+                                            );
+
+                                        choose(
+                                            item,
+                                            existing?.reference || ''
+                                        );
+                                    }}
+                                >
+                                    {item === 'ACADEMY'
+                                        ? 'Academy · Forms 1–6'
+                                        : 'Professional Courses'}
+                                </button>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* APPLICANT PROFILE */}
+
+                    <section className="fta-profile">
+                        <h2>Applicant information</h2>
+
+                        <p>
+                            {profileComplete
+                                ? 'Your required profile information is complete.'
+                                : 'Complete and save your required profile information.'}
+                        </p>
+
+                        {[
+                            ['Personal information', ['country', 'nationality', 'date_of_birth', 'gender']],
+                            ['Residential information', ['address_line', 'city', 'state_province', 'postal_code']],
+                            ['Educational background', ['education', 'technology_experience']],
+                            ['Emergency contact', ['emergency_name', 'emergency_relationship', 'emergency_phone']],
+                        ].map(([heading, fields]) => (
+                            <div className="fta-profile-group" key={heading}>
+                                <h3>{heading}</h3>
+                                <div className="fta-profile-grid">{PROFILE_FIELDS.filter(([field]) => fields.includes(field)).map(renderProfileInput)}</div>
+                            </div>
+                        ))}
+
+                        <button
+                            type="button"
+                            disabled={
+                                busy ||
+                                !/^[A-Z]{2}$/.test(
+                                    profile.country || ''
+                                ) ||
+                                !/^[A-Z]{2}$/.test(
+                                    profile.nationality || ''
+                                )
+                            }
+                            onClick={saveProfile}
+                        >
+                            Save profile
+                        </button>
+                    </section>
+
+                    {/* SAVED APPLICATIONS */}
+
+                    <section className="fta-applications">
+                        <h2>Application records</h2>
+
+                        {applications
+                            .filter(
+                                item =>
+                                    item.division === division &&
+                                    item.status !== 'CANCELLED'
+                            )
+                            .map(item => (
+                                <button
+                                    type="button"
+                                    key={item.reference}
+                                    disabled={busy}
+                                    className={
+                                        reference === item.reference
+                                            ? 'selected'
+                                            : ''
+                                    }
+                                    onClick={() =>
+                                        choose(
+                                            item.division,
+                                            item.reference
+                                        )
+                                    }
+                                >
+                                    <strong>{item.title || item.name}</strong>
+                                    <span>{statusLabel(item.status)}</span>
+                                </button>
+                            ))}
+
+                        <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() =>
+                                choose(division)
+                            }
+                        >
+                            New application
+                        </button>
+                    </section>
+
+                    {/* NEW APPLICATION */}
+
+                    {!app ? (
+                        <section className="fta-programme">
+                            <h2>Programme application</h2>
+                            {failedForm != null && <section className="fta-notice" role="status">
+                                <h3>Recommended academic placement</h3>
+                                <p>You have not passed the Form {failedForm} entrance examination. We recommend {failedForm > 1 ? `Form ${failedForm - 1}` : 'contacting Admissions'} to strengthen your foundation. Higher Forms are unavailable until you pass the outstanding examination.</p>
+                                <p>You may return to your existing application to retake the examination when eligible.</p>
+                            </section>}
+
+                            <label>
+                                Programme
+
+                                <select
+                                    disabled={
+                                        busy || !catalog
+                                    }
+                                    value={level}
+                                    onChange={
+                                        changeProgramme
+                                    }
+                                >
+                                    <option value="">
+                                        Choose programme
+                                    </option>
+
+                                    {programmes.map(item => {
+                                        const id =
+                                            programmeId(
+                                                item,
+                                                division
+                                            );
+
+                                        return (
+                                            <option
+                                                key={id}
+                                                value={id}
+                                                disabled={
+                                                    !item.is_open
+                                                }
+                                            >
+                                                {item.name ||
+                                                    item.title}
+
+                                                {!item.is_open
+                                                    ? ' — closed'
+                                                    : ''}
+                                            </option>
+                                        );
+                                    })}
+                                </select>
+                            </label>
+
+                            {division === 'ACADEMY' && (
+                                <>
+                                    <label>
+                                        Learning mode
+
+                                        <select
+                                            disabled={busy}
+                                            value={mode}
+                                            onChange={event => {
+                                                setMode(
+                                                    event.target.value
+                                                );
+
+                                                setAdmissionRoute(
+                                                    'DIRECT'
+                                                );
+                                            }}
+                                        >
+                                            <option value="SELF_PACED">
+                                                Self-paced
+                                            </option>
+
+                                            <option value="LIVE_TEACHER">
+                                                Live teacher
+                                            </option>
+                                        </select>
+                                    </label>
+
+                                    <fieldset>
+                                        <legend>
+                                            Admission route
+                                        </legend>
+
+                                        <label>
+                                            <input
+                                                type="radio"
+                                                name="admission-route"
+                                                value="DIRECT"
+                                                checked={
+                                                    admissionRoute === 'DIRECT'
+                                                }
+                                                disabled={busy}
+                                                onChange={() => {
+                                                    setAdmissionRoute(
+                                                        'DIRECT'
+                                                    );
+
+                                                    setError('');
+                                                }}
+                                            />
+
+                                            Direct admission
+                                        </label>
+
+                                        <p>
+                                            Apply directly to
+                                            the selected Form.
+                                            An entrance examination
+                                            may be required.
+                                        </p>
+
+                                        <label>
+                                            <input
+                                                type="radio"
+                                                name="admission-route"
+                                                value="PROMOTION"
+                                                checked={
+                                                    admissionRoute === 'PROMOTION'
+                                                }
+                                                disabled={
+                                                    busy ||
+                                                    !state.existing_member ||
+                                                    !level
+                                                }
+                                                onChange={() => {
+                                                    setAdmissionRoute(
+                                                        'PROMOTION'
+                                                    );
+
+                                                    setError('');
+                                                }}
+                                            />
+
+                                            Internal Form promotion
+                                        </label>
+
+                                        <p>
+                                            Only for Academy
+                                            students with an
+                                            eligible promotion
+                                            from a previous Form.
+                                        </p>
+
+                                        {!state.existing_member && (
+                                            <small>
+                                                Internal promotion
+                                                is unavailable for
+                                                new applicants.
+                                            </small>
+                                        )}
+                                    </fieldset>
+                                </>
+                            )}
+
+                            <button
+                                type="button"
+                                disabled={
+                                    busy ||
+                                    !level ||
+                                    !profileComplete ||
+                                    !selectedProgramme
+                                }
+                                onClick={apply}
+                            >
+                                {busy
+                                    ? 'Processing…'
+                                    : admissionRoute === 'PROMOTION' &&
+                                        division === 'ACADEMY'
+                                        ? 'Continue internal promotion'
+                                        : 'Continue application'}
+                            </button>
+                        </section>
+                    ) : (
+                        <section className="fta-programme">
+                            <h2>{app.title}</h2>
+
+                            <p>
+                                Application status:{' '}
+                                <strong>
+                                    {statusLabel(app.status)}
+                                </strong>
+                            </p>
+
+                            {app.learning_mode && (
+                                <p>
+                                    Learning mode:{' '}
+                                    {statusLabel(
+                                        app.learning_mode
+                                    )}
+                                </p>
+                            )}
+
+                            {/* OFFICIAL EXAM RESULT */}
+
+                            {renderResult()}
+
+                            {/* START / RESUME EXAM */}
+
+                            {gradingPending && (
+                                <section
+                                    className="fta-exam-result"
+                                    role="status"
+                                    aria-live="polite"
+                                >
+                                    <h3>Examination submitted successfully</h3>
+
+                                    <p>
+                                        Your practical examination has been
+                                        received and is awaiting official grading.
+                                    </p>
+
+                                    <p>
+                                        Your result will appear here once
+                                        grading is completed.
+                                    </p>
+
+                                    <button
+                                        type="button"
+                                        disabled={busy}
+                                        onClick={() => examAction('status')}
+                                    >
+                                        Refresh examination result
+                                    </button>
+                                </section>
+                            )}
+
+                            {!gradingPending && EXAM_STATUSES.includes(
+                                app.status
+                            ) && (
+                                    <section>
+                                        <h3>
+                                            Entrance examination
+                                        </h3>
+
+                                        <p>
+                                            Complete the required
+                                            examination to qualify
+                                            for admission.
+                                        </p>
+
+                                        <button
+                                            type="button"
+                                            disabled={busy}
+                                            onClick={() =>
+                                                examAction('start')
+                                            }
+                                        >
+                                            Start / resume
+                                            entrance examination
+                                        </button>
+                                    </section>
+                                )}
+
+                            {/* FREE FORM 1 */}
+
+                            {division === 'ACADEMY' &&
+                                app.status === 'QUALIFIED' &&
+                                app.free_enrollment && (
+                                    <section>
+                                        <h3>
+                                            Free enrollment
+                                        </h3>
+
+                                        <p>
+                                            You are eligible to
+                                            activate your free
+                                            learning programme.
+                                        </p>
+
+                                        <button
+                                            type="button"
+                                            disabled={busy}
+                                            onClick={activateFree}
+                                        >
+                                            Activate free enrollment
+                                        </button>
+                                    </section>
+                                )}
+
+                            {/* TUITION AND INVOICES */}
+
+                            {(PAYMENT_STATUSES.includes(app.status) || (division === "ACADEMY" && app.status === "ENROLLED")) &&
+                                !app.free_enrollment && (
+                                    <section>
+                                        <h3>
+                                            Tuition and enrollment
+                                        </h3>
+
+                                        <button
+                                            type="button"
+                                            disabled={busy || app.status === "ENROLLED"}
+                                            onClick={getQuote}
+                                        >
+                                            Get official price
+                                        </button>
+
+                                        {quote && (
+                                            <div>
+                                                <h2>
+                                                    {quote.currency}
+                                                    {' '}
+                                                    {quote.amount}
+                                                </h2>
+
+                                                {division === "ACADEMY" && <fieldset><legend>Tuition payment plan</legend>{[["FULL","Full payment — 100%"],["FLEXIBLE","Flexible payment — 70% now, 30% before overall examination"]].map(([value,label]) => <label key={value}><input type="radio" name="tuition-plan" checked={tuitionPlan===value} onChange={()=>setTuitionPlan(value)} />{label}</label>)}<p>Payable now: {quote.currency} {(Math.round(Number(quote.amount)*100*(tuitionPlan==="FULL"?1:0.7))/100).toFixed(2)}</p><p>Remaining: {quote.currency} {((Math.round(Number(quote.amount)*100)-Math.round(Number(quote.amount)*100*(tuitionPlan==="FULL"?1:0.7)))/100).toFixed(2)}</p></fieldset>}
+                                                {quote.expires_at && (
+                                                    <p>
+                                                        Price valid until:
+                                                        {' '}
+                                                        {new Date(
+                                                            quote.expires_at
+                                                        ).toLocaleString()}
+                                                    </p>
+                                                )}
+
+                                                <button
+                                                    type="button"
+                                                    disabled={busy}
+                                                    onClick={
+                                                        createInvoice
+                                                    }
+                                                >
+                                                    Create invoice
+                                                </button>
+                                            </div>
+                                        )}
+
+                                        {invoices.length > 0 && (
+                                            <div>
+                                                <h3>
+                                                    Your invoices
+                                                </h3>
+
+                                                {invoices.map(
+                                                    invoice => (
+                                                        <p
+                                                            key={
+                                                                invoice.reference
+                                                            }
+                                                        >
+                                                            {invoice.plan && <strong>{invoice.installment===2?"Outstanding 30%: ":invoice.plan==="FLEXIBLE"?"Initial 70%: ":"Full tuition: "}</strong>}
+                                                        {invoice.currency}
+                                                            {' '}
+                                                            {invoice.amount}
+                                                            {' · '}
+                                                            {statusLabel(
+                                                                invoice.status
+                                                            )}
+                                                        </p>
+                                                    )
+                                                )}
+                                            </div>
+                                        )}
+
+                                        <p className="fta-notice">
+                                            Live payment is not yet
+                                            enabled. No payment will
+                                            be collected on this
+                                            screen.
+                                        </p>
+                                    </section>
+                                )}
+
+                            {/* ENROLLED STUDENT */}
+
+                            {app.status === 'ENROLLED' && (
+                                <section>
+                                    <h3>
+                                        Enrollment confirmed
+                                    </h3>
+
+                                    {division === 'ACADEMY' ? (
+                                        <Link to="/portal/academy">
+                                            Open Academy dashboard
+                                        </Link>
+                                    ) : (
+                                        <p>
+                                            Professional enrollment
+                                            confirmed. Course dashboard
+                                            integration is pending.
+                                        </p>
+                                    )}
+                                </section>
+                            )}
+                        </section>
+                    )}
+                </>
+            )}
+
+            <footer className="fta-institution-footer"><strong>First Tech Academy</strong><span>Admissions &amp; Academic Records</span></footer>
+            {busy && (
+                <p role="status">
+                    Processing…
+                </p>
+            )}
+        </main>
+    );
+}

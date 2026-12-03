@@ -1,0 +1,378 @@
+/* FIRST TECH ACADEMY — MINIMAL LOCK SCREEN V3 */
+
+.fta-secure-screen {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100vh;
+    height: 100dvh;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    z-index: 2147483647;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+
+    isolation: isolate;
+
+    margin: 0;
+    padding: 30px 20px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #ffffff;
+    color: #10254c;
+
+    border: 0;
+    border-radius: 0;
+
+    font-family: Inter, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+.fta-secure-screen * {
+    box-sizing: border-box;
+}
+
+/* Large centered crest watermark */
+
+.fta-lock-background {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.fta-lock-background img {
+    width: min(75vw, 760px);
+    height: auto;
+    max-height: 90vh;
+
+    object-fit: contain;
+    opacity: .10;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Primary logo on white background */
+
+.fta-minimal-logo {
+    width: 220px;
+    height: 135px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 8px;
+    margin-bottom: 16px;
+
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.fta-minimal-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    background: #ffffff;
+}
+
+/* No floating card, borders or heavy shadows */
+
+.fta-secure-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 310px;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    color: #10254c;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* Remove unnecessary decorations */
+
+.fta-secure-symbol,
+.fta-secure-card label,
+.fta-secure-screen > footer {
+    display: none;
+}
+
+.fta-secure-card h1 {
+    color: #10254c;
+
+    font-size: 27px;
+    font-weight: 650;
+    letter-spacing: -.7px;
+
+    margin: 0 0 8px;
+}
+
+.fta-secure-card p {
+    color: #64748b;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    margin: 0 0 24px;
+}
+
+/* PIN input */
+
+.fta-secure-card input {
+    display: block;
+
+    width: 100%;
+    height: 52px;
+
+    padding: 8px 10px 8px 24px;
+
+    border: 1px solid #d9e0e8;
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, .85);
+    color: #10254c;
+
+    font-family: inherit;
+    font-size: 25px;
+    font-weight: 600;
+
+    text-align: center;
+    letter-spacing: 15px;
+
+    outline: none;
+}
+
+.fta-secure-card input:focus {
+    border-color: #c4a265;
+    box-shadow: 0 0 0 3px #c4a26518;
+}
+
+/* Simple rounded numeric keypad */
+
+.fta-secure-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    justify-items: center;
+
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.fta-secure-keypad button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+
+    padding: 0;
+
+    border: 1px solid #e5e9ef;
+    border-radius: 50%;
+
+    background: rgba(243, 245, 248, .92);
+    color: #10254c;
+
+    font-family: inherit;
+    font-size: 25px;
+    font-weight: 450;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        transform .15s ease,
+        border-color .15s ease;
+}
+
+.fta-secure-keypad button:hover:not(:disabled) {
+    background: #e9edf3;
+    border-color: #c4a265;
+}
+
+.fta-secure-keypad button:active:not(:disabled) {
+    transform: scale(.94);
+}
+
+/* Unlock button */
+
+.fta-secure-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 47px;
+
+    padding: 12px 18px;
+
+    border: 0;
+    border-radius: 12px;
+
+    background: #10254c;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.fta-secure-primary:hover:not(:disabled) {
+    background: #091831;
+}
+
+.fta-secure-screen button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.fta-secure-screen button:focus-visible {
+    outline: 2px solid #c4a265;
+    outline-offset: 3px;
+}
+
+/* Discreet sign-out action */
+
+.fta-secure-signout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    width: 100%;
+    margin-top: 18px;
+    padding: 10px;
+
+    border: 0;
+    background: transparent;
+
+    color: #64748b;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.fta-secure-signout:hover:not(:disabled) {
+    color: #991b1b;
+}
+
+/* Incorrect PIN and connection feedback */
+
+.fta-secure-error {
+    padding: 10px 12px;
+    margin-bottom: 14px;
+
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+
+    background: #fef2f2;
+    color: #991b1b;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Compact layout for shorter laptop screens */
+
+@media (max-height: 800px) {
+    .fta-minimal-logo {
+        width: 190px;
+        height: 100px;
+        margin-bottom: 12px;
+    }
+
+    .fta-secure-card h1 {
+        font-size: 24px;
+    }
+
+    .fta-secure-card p {
+        margin-bottom: 16px;
+    }
+
+    .fta-secure-keypad {
+        gap: 9px;
+        margin: 16px 0;
+    }
+
+    .fta-secure-keypad button {
+        width: 56px;
+        height: 56px;
+        font-size: 22px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .fta-secure-screen {
+        padding: 24px;
+    }
+
+    .fta-lock-background img {
+        width: 96vw;
+        opacity: .10;
+    }
+
+    .fta-minimal-logo {
+        width: 180px;
+        height: 105px;
+    }
+
+    .fta-secure-card {
+        max-width: 290px;
+    }
+
+    .fta-secure-keypad button {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fta-secure-screen * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Trusted-device control is not a PIN input. */
+.fta-secure-card label.fta-security-trust { display:flex; align-items:center; gap:9px; text-align:left; font-size:12px; line-height:1.5; margin:0 0 14px; color:#475569; }
+.fta-secure-card .fta-security-trust input[type=checkbox] { appearance:auto; width:16px; height:16px; padding:0; margin:0; flex-shrink:0; accent-color:#10254c; }
+.fta-secure-card .fta-secure-signout + .fta-secure-signout { margin-top:2px; }

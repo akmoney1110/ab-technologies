@@ -1,0 +1,267 @@
+.lar-review {
+    background: #0f1c2d;
+    border: 1px solid #30445a;
+    border-radius: 17px;
+    overflow: hidden;
+    color: #e2e8f0;
+    margin: 20px 0;
+}
+
+.lar-review * {
+    box-sizing: border-box;
+}
+
+.lar-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 22px;
+    text-align: left;
+    background: #14263b;
+    border: 0;
+    color: #e2e8f0;
+    cursor: pointer;
+}
+
+.lar-heading-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: #153c57;
+    color: #7dd3fc;
+    border-radius: 13px;
+    flex-shrink: 0;
+}
+
+.lar-heading-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.lar-heading h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.lar-heading p {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.lar-content {
+    padding: 20px;
+}
+
+.lar-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.lar-summary>div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    background: #172a40;
+    border: 1px solid #30465e;
+    border-radius: 12px;
+    padding: 18px 8px;
+    text-align: center;
+}
+
+.lar-summary strong {
+    font-size: 27px;
+}
+
+.lar-summary span {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.lar-summary-correct {
+    color: #4ade80;
+}
+
+.lar-summary-incorrect {
+    color: #f87171;
+}
+
+.lar-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.lar-filters button {
+    border: 1px solid #33485f;
+    background: #172a40;
+    color: #94a3b8;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lar-filters button.active {
+    color: #7dd3fc;
+    border-color: #38bdf8;
+    background: #10304a;
+}
+
+.lar-question-card {
+    border: 1px solid #30445a;
+    border-radius: 13px;
+    background: #101e30;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.lar-question-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.lar-question-header>div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.lar-correct {
+    color: #4ade80;
+}
+
+.lar-incorrect {
+    color: #f87171;
+}
+
+.lar-question-card h4 {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 16px 0;
+    color: #f1f5f9;
+}
+
+.lar-answer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.lar-answer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid;
+    min-width: 0;
+}
+
+.lar-answer.correct {
+    background: #102d27;
+    border-color: #285f46;
+    color: #86efac;
+}
+
+.lar-answer.incorrect {
+    background: #321e26;
+    border-color: #733747;
+    color: #fca5a5;
+}
+
+.lar-answer small {
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.lar-answer>div {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.lar-answer svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.lar-explanation {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #3c4d62;
+    border-radius: 10px;
+    background: #192b40;
+    color: #fbbf24;
+}
+
+.lar-explanation svg {
+    flex-shrink: 0;
+}
+
+.lar-explanation strong {
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+.lar-explanation p {
+    color: #b6c4d5;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 6px 0 0;
+}
+
+.lar-empty {
+    padding: 30px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+
+    .lar-heading,
+    .lar-content,
+    .lar-question-card {
+        padding: 15px;
+    }
+
+    .lar-answer-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lar-heading-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .lar-heading h3 {
+        font-size: 15px;
+    }
+
+    .lar-summary span {
+        font-size: 10px;
+    }
+
+    .lar-summary strong {
+        font-size: 22px;
+    }
+}

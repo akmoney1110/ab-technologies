@@ -1,0 +1,469 @@
+.osd {
+    --line: #334155;
+    --panel: #142237;
+    --muted: #b7c9e0;
+    color: #e8f0ff;
+    background: #0b1424;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: clamp(12px, 2vw, 24px);
+    font: inherit;
+    line-height: 1.55
+}
+
+.osd * {
+    box-sizing: border-box
+}
+
+.osd h2,
+.osd h3,
+.osd h4 {
+    margin: .4em 0;
+    color: #f1f5ff
+}
+
+.osd p {
+    margin: .65em 0
+}
+
+.osd small {
+    display: block;
+    color: var(--muted)
+}
+
+.osd button {
+    font: inherit;
+    color: #e8f0ff;
+    background: #243751;
+    border: 1px solid #45617f;
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    overflow-wrap: anywhere
+}
+
+.osd button:hover:not(:disabled) {
+    background: #35547b
+}
+
+.osd button[aria-pressed=true] {
+    background: #1d4ed8;
+    border-color: #93c5fd
+}
+
+.osd button:disabled {
+    opacity: .48;
+    cursor: not-allowed
+}
+
+.osd button:focus-visible,
+.osd input:focus-visible,
+.osd select:focus-visible,
+.osd textarea:focus-visible {
+    outline: 3px solid #7dd3fc;
+    outline-offset: 2px
+}
+
+.osd-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+.osd-head h2 {
+    font-size: clamp(22px, 3vw, 32px)
+}
+
+.osd-head>div:first-child {
+    flex: 1;
+    min-width: 220px
+}
+
+.osd-head>div:last-child {
+    min-width: 170px
+}
+
+.osd-nav,
+.osd-inline,
+.osd-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0
+}
+
+.osd-choices>button {
+    flex: 1;
+    min-width: 110px;
+    text-align: left;
+    padding: 14px
+}
+
+.osd-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+    gap: 16px
+}
+
+.osd-field {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0
+}
+
+.osd-panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0
+}
+
+.osd-info {
+    background: #172c46;
+    padding: 12px;
+    border-radius: 8px
+}
+
+.osd-screen {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #536a89;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--os-color), #14233d);
+    min-height: 440px
+}
+
+.osd-bar,
+.osd-dock,
+.osd-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    background: #0b1425e8;
+    flex-wrap: wrap
+}
+
+.osd-bar {
+    font-size: 12px
+}
+
+.osd-desktop {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    min-height: 350px;
+    gap: 10px;
+    padding: 12px
+}
+
+.osd-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+
+.osd-icons button {
+    background: #14233d99;
+    border-color: transparent;
+    font-size: 12px;
+    padding: 8px 4px
+}
+
+.osd-icons button span {
+    display: block;
+    font-size: 26px
+}
+
+.osd-windowarea {
+    min-width: 0;
+    align-self: center
+}
+
+.osd-window {
+    background: #f5f8fd;
+    color: #18283d;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px #0005
+}
+
+.osd-title {
+    color: white
+}
+
+.osd-title button {
+    padding: 3px 10px
+}
+
+.osd-title>div {
+    display: flex;
+    gap: 4px
+}
+
+.osd-content {
+    padding: 14px;
+    min-height: 220px;
+    overflow: auto
+}
+
+.osd-content h3 {
+    color: #18283d
+}
+
+.osd-content button {
+    background: #e0eafa;
+    color: #18365e;
+    border-color: #b0c5e2
+}
+
+.osd-content button:hover:not(:disabled) {
+    background: #c8dcfa
+}
+
+.osd-content button[aria-pressed=true] {
+    background: #1d4ed8;
+    color: white
+}
+
+.osd-content small {
+    color: #475569
+}
+
+.osd-content input:not([type=radio]),
+.osd-content textarea {
+    color: #18283d;
+    background: white;
+    border-color: #b0c5e2
+}
+
+.osd input:not([type=radio]):not([type=checkbox]),
+.osd textarea,
+.osd select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #536a89;
+    border-radius: 7px;
+    background: #0d192c;
+    color: #e8f0ff;
+    font: inherit;
+    margin: 6px 0 12px
+}
+
+.osd input[type=radio],
+.osd input[type=checkbox] {
+    accent-color: #2563eb;
+    margin-right: 8px
+}
+
+.osd-welcome {
+    padding: 24px;
+    text-align: center;
+    background: #10213caa;
+    border-radius: 12px
+}
+
+.osd-dock {
+    justify-content: flex-start
+}
+
+.osd-dock button {
+    font-size: 12px
+}
+
+.osd-menu {
+    position: absolute;
+    bottom: 60px;
+    left: 10px;
+    background: #142237;
+    border: 1px solid #536a89;
+    padding: 10px;
+    border-radius: 10px;
+    display: grid;
+    gap: 6px;
+    z-index: 2
+}
+
+.osd-file {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 7px 0
+}
+
+.osd-calc {
+    display: block;
+    background: #172c46;
+    color: white;
+    padding: 14px;
+    text-align: right;
+    font-size: 25px;
+    border-radius: 7px;
+    overflow-wrap: anywhere
+}
+
+.osd-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 10px
+}
+
+.osd-meter {
+    margin: 10px 0
+}
+
+.osd-meter span {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px
+}
+
+.osd progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    accent-color: #38bdf8;
+    margin: 6px 0
+}
+
+.osd table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 12px 0
+}
+
+.osd th,
+.osd td {
+    text-align: left;
+    padding: 8px 4px;
+    border-bottom: 1px solid #b0c5e2
+}
+
+.osd-mission {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0
+}
+
+.osd-mission span:first-child {
+    color: #7dd3fc;
+    font-weight: bold
+}
+
+.osd-stack {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0
+}
+
+.osd-stack>div {
+    border: 1px solid #536a89;
+    border-radius: 8px;
+    padding: 14px;
+    background: #0d192c
+}
+
+.osd-stack>.current {
+    border: 2px solid #38bdf8;
+    background: #16406b
+}
+
+.osd-stack>.past {
+    border-color: #34d399
+}
+
+.osd-device,
+.osd-question {
+    border: 1px solid #536a89;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 12px 0;
+    min-width: 0
+}
+
+.osd-question legend {
+    padding: 0 6px;
+    font-weight: 700
+}
+
+.osd-question label,
+.osd-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 0
+}
+
+.osd-boot {
+    background: #020617;
+    padding: 28px 18px;
+    border: 2px solid #536a89;
+    border-radius: 10px;
+    min-height: 160px;
+    font-family: monospace
+}
+
+.osd-notice {
+    min-height: 24px;
+    color: #bae6fd
+}
+
+.osd hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 16px 0
+}
+
+.osd dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+.osd dd {
+    margin: 0;
+    color: #bae6fd
+}
+
+@media(max-width:900px) {
+    .osd-layout {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(max-width:520px) {
+    .osd-desktop {
+        grid-template-columns: 1fr
+    }
+
+    .osd-icons {
+        flex-direction: row;
+        flex-wrap: wrap
+    }
+
+    .osd-icons button {
+        flex: 1;
+        min-width: 65px
+    }
+
+    .osd-bar {
+        font-size: 11px
+    }
+
+    .osd-content {
+        padding: 10px
+    }
+
+    .osd-panel {
+        padding: 12px
+    }
+}

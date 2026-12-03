@@ -1,0 +1,2057 @@
+/* ============================================================
+   AB TECH BRIDGE
+   DESKTOP COMPUTER ASSEMBLY LABORATORY
+============================================================ */
+
+.hal-lab {
+    --hal-bg: #07111f;
+    --hal-panel: #101c30;
+    --hal-panel-light: #16243a;
+    --hal-border: rgba(148, 163, 184, 0.16);
+    --hal-text: #f1f5f9;
+    --hal-muted: #94a3b8;
+    --hal-primary: #38bdf8;
+    --hal-success: #34d399;
+    --hal-warning: #fbbf24;
+    --hal-danger: #f87171;
+
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 20px;
+    border: 1px solid var(--hal-border);
+    border-radius: 20px;
+    background: var(--hal-bg);
+    color: var(--hal-text);
+    container-type: inline-size;
+    font-family: inherit;
+}
+
+.hal-lab *,
+.hal-lab *::before,
+.hal-lab *::after {
+    box-sizing: border-box;
+}
+
+.hal-lab button {
+    font: inherit;
+}
+
+.hal-lab button:focus-visible {
+    outline: 2px solid var(--hal-primary);
+    outline-offset: 3px;
+}
+
+.hal-lab button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+}
+
+.hal-lab h1,
+.hal-lab h2,
+.hal-lab h3,
+.hal-lab p {
+    margin: 0;
+}
+
+.hal-lab p {
+    color: var(--hal-muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.hal-lab svg {
+    flex-shrink: 0;
+}
+
+.hal-success {
+    color: var(--hal-success);
+}
+
+.hal-warning {
+    color: var(--hal-warning);
+}
+
+.hal-muted {
+    color: var(--hal-muted);
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.hal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.hal-header-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    flex: 1;
+}
+
+.hal-brand-icon,
+.hal-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    color: var(--hal-primary);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.hal-brand-icon {
+    width: 62px;
+    height: 62px;
+    background: linear-gradient(145deg,
+            rgba(56, 189, 248, 0.18),
+            rgba(37, 99, 235, 0.08));
+}
+
+.hal-eyebrow {
+    display: block;
+    color: var(--hal-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.hal-header h1 {
+    margin: 7px 0 8px;
+    font-size: clamp(19px, 3cqw, 30px);
+    font-weight: 850;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.hal-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hal-small-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border: 1px solid var(--hal-border);
+    border-radius: 9px;
+    background: rgba(148, 163, 184, 0.06);
+    color: var(--hal-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.hal-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    cursor: pointer;
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease;
+}
+
+.hal-button:not(:disabled):active {
+    transform: translateY(1px);
+}
+
+.hal-button-primary {
+    background: #0284c7;
+    color: white;
+}
+
+.hal-button-primary:not(:disabled):hover {
+    background: #0ea5e9;
+}
+
+.hal-button-secondary {
+    color: var(--hal-text);
+    background: var(--hal-panel-light);
+    border-color: var(--hal-border);
+}
+
+.hal-button-secondary:not(:disabled):hover {
+    border-color: var(--hal-primary);
+}
+
+.hal-button-success {
+    color: var(--hal-success);
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.hal-button-danger {
+    color: white;
+    background: #dc2626;
+}
+
+.hal-button-danger:not(:disabled):hover {
+    background: #ef4444;
+}
+
+/* ============================================================
+   PROGRESS
+============================================================ */
+
+.hal-progress-panel {
+    padding: 18px;
+    border: 1px solid var(--hal-border);
+    border-radius: 14px;
+    background: var(--hal-panel);
+    margin-bottom: 18px;
+}
+
+.hal-progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.hal-progress-top>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hal-progress-top strong {
+    font-size: 14px;
+}
+
+.hal-progress-top span {
+    color: var(--hal-muted);
+    font-size: 11px;
+}
+
+.hal-progress-value {
+    color: var(--hal-primary);
+    font-size: 24px !important;
+}
+
+.hal-progress-track {
+    height: 9px;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #26364d;
+    margin-top: 14px;
+}
+
+.hal-progress-track>div {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg,
+            #2563eb,
+            #38bdf8,
+            #34d399);
+    transition: width 0.35s ease;
+}
+
+.hal-progress-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 12px;
+    color: var(--hal-muted);
+    font-size: 11px;
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+
+.hal-tabs {
+    display: grid;
+    grid-template-columns: repeat(6,
+            minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.hal-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--hal-border);
+    background: var(--hal-panel);
+    color: var(--hal-muted);
+    cursor: pointer;
+    text-align: left;
+}
+
+.hal-tab:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+.hal-tab.is-active {
+    background: rgba(14, 165, 233, 0.12);
+    border-color: #0ea5e9;
+    color: var(--hal-primary);
+}
+
+.hal-tab-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hal-tab-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.hal-tab-text small {
+    font-size: 9px;
+    opacity: 0.8;
+}
+
+.hal-tab-text strong {
+    font-size: 11px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   PANELS
+============================================================ */
+
+.hal-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    background: var(--hal-panel);
+    border: 1px solid var(--hal-border);
+    border-radius: 16px;
+    margin-bottom: 18px;
+}
+
+.hal-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 24px;
+}
+
+.hal-section-heading h2 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.hal-section-heading p {
+    font-size: 12px;
+}
+
+.hal-section-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hal-border);
+}
+
+.hal-subheading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.hal-subheading h3 {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.hal-subheading>span {
+    color: var(--hal-muted);
+    font-size: 10px;
+}
+
+/* ============================================================
+   MESSAGES
+============================================================ */
+
+.hal-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 11px;
+    border: 1px solid var(--hal-border);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hal-message>span {
+    flex: 1;
+    min-width: 0;
+}
+
+.hal-message>button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.hal-message-info {
+    color: #7dd3fc;
+    background: rgba(14, 165, 233, 0.08);
+}
+
+.hal-message-success {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.hal-message-error {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.hal-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    margin-top: 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    background: rgba(56, 189, 248, 0.06);
+    color: var(--hal-primary);
+}
+
+.hal-information strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+
+.hal-information p {
+    font-size: 12px;
+}
+
+.hal-empty-circle {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 1.5px solid #64748b;
+}
+
+.hal-success-line {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--hal-success);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.hal-completion {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    background: rgba(16, 185, 129, 0.08);
+    border-radius: 12px;
+    color: var(--hal-success);
+    margin-top: 18px;
+}
+
+.hal-completion strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+/* ============================================================
+   SAFETY PREPARATION
+============================================================ */
+
+.hal-safety-grid {
+    display: grid;
+    grid-template-columns: repeat(3,
+            minmax(0, 1fr));
+    gap: 14px;
+}
+
+.hal-safety-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid var(--hal-border);
+    border-radius: 14px;
+    background: var(--hal-panel-light);
+}
+
+.hal-safety-card.is-complete {
+    border-color: rgba(52, 211, 153, 0.35);
+}
+
+.hal-safety-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.hal-safety-card h3 {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.hal-safety-card p {
+    flex: 1;
+    font-size: 12px;
+}
+
+.hal-safety-card .hal-button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* ============================================================
+   ASSEMBLY WORKBENCH
+============================================================ */
+
+.hal-assembly-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(170px, 0.8fr) minmax(340px, 1.8fr) minmax(190px, 0.9fr);
+    align-items: start;
+    gap: 14px;
+}
+
+.hal-inventory,
+.hal-component-details,
+.hal-cable-inventory,
+.hal-peripheral-status {
+    min-width: 0;
+    padding: 14px;
+    border-radius: 13px;
+    background: var(--hal-bg);
+    border: 1px solid var(--hal-border);
+}
+
+.hal-inventory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hal-inventory-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid var(--hal-border);
+    border-radius: 10px;
+    background: var(--hal-panel-light);
+    color: var(--hal-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.hal-inventory-item[draggable="true"] {
+    cursor: grab;
+}
+
+.hal-inventory-item[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+.hal-inventory-item.is-selected,
+.hal-cable-item.is-selected,
+.hal-peripheral-card.is-selected {
+    border-color: var(--hal-primary);
+    background: rgba(56, 189, 248, 0.1);
+}
+
+.hal-inventory-image {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    background: #0b1525;
+    border-radius: 8px;
+}
+
+.hal-inventory-image svg {
+    width: 100%;
+    height: 100%;
+}
+
+.hal-inventory-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.hal-inventory-text strong {
+    display: block;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.hal-inventory-text span {
+    display: block;
+    color: var(--hal-muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.hal-case-workbench {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--hal-border);
+    border-radius: 14px;
+    background:
+        radial-gradient(ellipse at center,
+            rgba(56, 189, 248, 0.08),
+            transparent 70%),
+        #091321;
+}
+
+.hal-workbench-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.hal-workbench-header h3 {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* ============================================================
+   COMPUTER CASE
+============================================================ */
+
+.hal-case {
+    width: 100%;
+    max-width: 660px;
+    margin: 0 auto;
+    border: 4px solid #475569;
+    border-radius: 13px;
+    background: #1e293b;
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        inset 0 0 0 2px #0f172a;
+}
+
+.hal-case-top {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 13px;
+    border-bottom: 2px solid #475569;
+}
+
+.hal-case-vents {
+    display: flex;
+    gap: 5px;
+}
+
+.hal-case-vents span {
+    width: 3px;
+    height: 15px;
+    border-radius: 2px;
+    background: #07111f;
+}
+
+.hal-case-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8;
+}
+
+.hal-case-interior {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.05;
+    min-height: 290px;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(90deg,
+            transparent 0,
+            transparent 30px,
+            rgba(148, 163, 184, 0.035) 30px,
+            rgba(148, 163, 184, 0.035) 31px),
+        #0c1625;
+}
+
+.hal-rear-ports {
+    position: absolute;
+    top: 7%;
+    left: 2%;
+    width: 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hal-rear-ports span {
+    height: 18px;
+    background: #64748b;
+    border: 2px solid #94a3b8;
+    border-radius: 2px;
+}
+
+.hal-motherboard-area {
+    position: absolute;
+    top: 6%;
+    left: 9%;
+    width: 64%;
+    height: 65%;
+}
+
+.hal-case-slot {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 5px;
+    overflow: hidden;
+    border: 1px dashed #64748b;
+    border-radius: 7px;
+    background: rgba(51, 65, 85, 0.25);
+    color: #94a3b8;
+    font-size: 10px !important;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.hal-case-slot:hover,
+.hal-case-slot.is-target {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.13);
+    color: #7dd3fc;
+}
+
+.hal-case-slot.is-target {
+    box-shadow:
+        0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.hal-case-slot.is-installed {
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.hal-slot-plus {
+    font-size: 23px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.hal-slot-graphic {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.hal-slot-installed {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #059669;
+    color: white;
+}
+
+.hal-board-slot {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hal-board-slot.is-installed {
+    padding: 0;
+}
+
+.hal-board-slot.is-installed svg {
+    opacity: 0.8;
+}
+
+.hal-cpu-area {
+    position: absolute;
+    left: 30%;
+    top: 19%;
+    width: 37%;
+    height: 42%;
+    z-index: 3;
+}
+
+.hal-cpu-slot,
+.hal-cooler-slot {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hal-cpu-actions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    gap: 4px;
+    z-index: 4;
+}
+
+.hal-paste-slot,
+.hal-cooler-small {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    font-size: 8px !important;
+    background: #16243a;
+}
+
+.hal-paste-slot .hal-slot-plus,
+.hal-cooler-small .hal-slot-plus {
+    font-size: 15px;
+}
+
+.hal-ram-slot {
+    top: 12%;
+    right: 5%;
+    width: 17%;
+    height: 58%;
+    z-index: 2;
+}
+
+.hal-ram-slot.is-installed svg {
+    width: 130px;
+    max-width: none;
+    height: 55px;
+    transform: rotate(-90deg);
+}
+
+.hal-pcie-slots {
+    position: absolute;
+    bottom: 8%;
+    left: 12%;
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    pointer-events: none;
+}
+
+.hal-pcie-slots span {
+    height: 6px;
+    border-radius: 3px;
+    background: #0f172a;
+    border: 1px solid #64748b;
+}
+
+.hal-drive-area {
+    position: absolute;
+    right: 4%;
+    top: 7%;
+    width: 19%;
+    height: 64%;
+}
+
+.hal-drive-slot {
+    width: 100%;
+    height: 43%;
+    top: 0;
+}
+
+.hal-case-fan {
+    position: absolute;
+    bottom: 5%;
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #475569;
+    border-radius: 50%;
+    color: #64748b;
+    background: #07111f;
+}
+
+.hal-case-fan svg {
+    width: 80%;
+    height: 80%;
+}
+
+.hal-psu-slot {
+    left: 6%;
+    bottom: 5%;
+    width: 44%;
+    height: 21%;
+}
+
+.hal-case-bottom {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-top: 2px solid #475569;
+}
+
+.hal-case-bottom span {
+    width: 45px;
+    height: 7px;
+    border-radius: 3px;
+    background: #07111f;
+}
+
+.hal-workbench-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 17px;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--hal-muted);
+}
+
+.hal-workbench-hint svg {
+    color: var(--hal-primary);
+}
+
+/* ============================================================
+   COMPONENT DETAILS
+============================================================ */
+
+.hal-component-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hal-detail-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    padding: 15px;
+    border-radius: 12px;
+    background: radial-gradient(ellipse at center,
+            #22344c,
+            #0c1625);
+}
+
+.hal-detail-image svg {
+    width: 100%;
+    height: 100%;
+}
+
+.hal-component-details h3 {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.hal-component-details p {
+    font-size: 12px;
+}
+
+.hal-detail-instruction {
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid var(--hal-border);
+    background: var(--hal-panel);
+}
+
+.hal-detail-instruction strong,
+.hal-requirements>strong {
+    display: block;
+    font-size: 11px;
+    color: var(--hal-primary);
+    margin-bottom: 7px;
+}
+
+.hal-requirements {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.hal-requirements>div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--hal-muted);
+    font-size: 11px;
+}
+
+.hal-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 10px;
+    text-align: center;
+}
+
+.hal-empty-state>svg {
+    color: var(--hal-primary);
+}
+
+/* ============================================================
+   CABLE CONNECTION WORKBENCH
+============================================================ */
+
+.hal-cable-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 0.85fr) minmax(300px, 1.6fr) minmax(180px, 0.85fr);
+    gap: 14px;
+    align-items: start;
+}
+
+.hal-cable-inventory {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.hal-cable-inventory h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.hal-cable-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--hal-border);
+    border-radius: 10px;
+    background: var(--hal-panel-light);
+    color: var(--hal-text);
+    cursor: pointer;
+    text-align: left;
+}
+
+.hal-cable-item>div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.hal-cable-item strong {
+    display: block;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.hal-cable-item span {
+    display: block;
+    margin-top: 4px;
+    color: var(--hal-muted);
+    font-size: 10px;
+}
+
+.hal-cable-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    border-radius: 9px;
+    background: var(--hal-bg);
+}
+
+.hal-connector-board {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--hal-border);
+    border-radius: 13px;
+    background: var(--hal-bg);
+}
+
+.hal-connector-diagram {
+    display: grid;
+    grid-template-columns: repeat(3,
+            minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.hal-diagram-device {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 5px;
+    background: var(--hal-panel);
+    border: 1px solid var(--hal-border);
+    border-radius: 9px;
+}
+
+.hal-diagram-device svg {
+    width: 100%;
+    height: 80px;
+}
+
+.hal-diagram-device strong {
+    font-size: 10px;
+    text-align: center;
+}
+
+.hal-port-grid {
+    display: grid;
+    grid-template-columns: repeat(2,
+            minmax(0, 1fr));
+    gap: 10px;
+}
+
+.hal-port {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 130px;
+    padding: 12px 8px;
+    border: 1px solid var(--hal-border);
+    border-radius: 11px;
+    background: var(--hal-panel-light);
+    color: var(--hal-text);
+    cursor: pointer;
+    text-align: center;
+}
+
+.hal-port:hover {
+    border-color: var(--hal-primary);
+}
+
+.hal-port.is-connected {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(16, 185, 129, 0.07);
+}
+
+.hal-port-shape {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 7px;
+    border: 2px solid var(--port-color);
+    border-radius: 5px;
+    background: #07111f;
+}
+
+.hal-port-shape span {
+    width: 6px;
+    height: 6px;
+    border: 1px solid #64748b;
+    background: #1e293b;
+    border-radius: 1px;
+}
+
+.hal-port strong {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.hal-port>span {
+    color: var(--hal-muted);
+    font-size: 10px;
+}
+
+.hal-large-cable-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 140px;
+    background: var(--hal-panel);
+    border-radius: 12px;
+}
+
+.hal-cable-route {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: var(--hal-panel);
+    border: 1px solid var(--hal-border);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.hal-cable-route strong {
+    font-size: 12px;
+}
+
+.hal-cable-route svg {
+    color: var(--hal-primary);
+    transform: rotate(90deg);
+}
+
+/* ============================================================
+   PERIPHERALS
+============================================================ */
+
+.hal-peripheral-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 1fr) minmax(220px, 1.1fr) minmax(180px, 0.8fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.hal-peripheral-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hal-peripheral-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid var(--hal-border);
+    border-radius: 12px;
+    background: var(--hal-bg);
+}
+
+.hal-peripheral-select {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--hal-text);
+    cursor: pointer;
+    text-align: left;
+}
+
+.hal-peripheral-select>svg:first-child {
+    color: var(--hal-primary);
+}
+
+.hal-peripheral-select strong {
+    flex: 1;
+    font-size: 13px;
+}
+
+.hal-peripheral-card p {
+    font-size: 11px;
+}
+
+.hal-rear-workbench {
+    padding: 16px;
+    border: 1px solid var(--hal-border);
+    border-radius: 13px;
+    background: var(--hal-bg);
+}
+
+.hal-rear-workbench h3,
+.hal-peripheral-status h3 {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.hal-rear-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    max-width: 260px;
+    margin: 0 auto;
+    padding: 18px;
+    border: 4px solid #475569;
+    border-radius: 12px;
+    background: #1e293b;
+}
+
+.hal-rear-fan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    color: #64748b;
+    border: 2px solid #475569;
+    border-radius: 8px;
+    background: #0f172a;
+}
+
+.hal-rear-port {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px;
+    border: 1px solid #64748b;
+    border-radius: 7px;
+    background: #0f172a;
+    color: var(--hal-muted);
+    font-size: 10px !important;
+    cursor: pointer;
+}
+
+.hal-rear-port:hover {
+    border-color: var(--hal-primary);
+}
+
+.hal-rear-port.is-connected {
+    color: var(--hal-success);
+    border-color: var(--hal-success);
+}
+
+.hal-rear-port-shape {
+    display: block;
+    width: 33px;
+    height: 14px;
+    flex-shrink: 0;
+    background: #020617;
+    border: 2px solid #94a3b8;
+}
+
+.hal-rear-port-shape.display {
+    clip-path: polygon(0 0,
+            100% 0,
+            90% 100%,
+            10% 100%);
+}
+
+.hal-rear-port-shape.usb {
+    border-radius: 2px;
+    box-shadow:
+        inset 0 -4px 0 #2563eb;
+}
+
+.hal-rear-power {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--hal-muted);
+    font-size: 10px;
+    padding: 12px 5px 0;
+    border-top: 1px solid #475569;
+}
+
+/* ============================================================
+   POWER TEST
+============================================================ */
+
+.hal-test-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(300px, 1.4fr) minmax(250px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.hal-monitor {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--hal-border);
+    border-radius: 14px;
+    background: var(--hal-bg);
+}
+
+.hal-monitor-frame {
+    padding: 12px;
+    border: 2px solid #475569;
+    border-radius: 12px;
+    background: #1e293b;
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hal-monitor-screen {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 5px;
+    background: #020617;
+    overflow: hidden;
+}
+
+.hal-monitor-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 5px 2px;
+    color: #64748b;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.hal-monitor-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ef4444;
+}
+
+.hal-monitor-led.is-on {
+    background: #22c55e;
+    box-shadow: 0 0 9px #22c55e;
+}
+
+.hal-monitor-stand {
+    width: 90px;
+    height: 45px;
+    margin: 0 auto 20px;
+    border-bottom: 8px solid #475569;
+    background: linear-gradient(90deg,
+            transparent 25%,
+            #334155 25%,
+            #334155 75%,
+            transparent 75%);
+}
+
+.hal-monitor-off {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.hal-bios {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    color: #86efac;
+    font-family: monospace;
+}
+
+.hal-bios-logo {
+    font-size: 37px;
+    font-weight: 900;
+    color: #38bdf8;
+    letter-spacing: -3px;
+}
+
+.hal-bios h3 {
+    font-size: 16px;
+}
+
+.hal-bios p {
+    font-family: monospace;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.hal-bios-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    font-size: 12px;
+}
+
+.hal-bios-success {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 8px;
+    color: #34d399;
+    font-weight: 800;
+}
+
+.hal-bios-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    color: #f87171;
+    text-align: center;
+}
+
+.hal-power-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+}
+
+.hal-diagnostics {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border-radius: 13px;
+    background: var(--hal-bg);
+    border: 1px solid var(--hal-border);
+}
+
+.hal-diagnostics h3 {
+    font-size: 16px;
+}
+
+.hal-diagnostics>p {
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.hal-diagnostic-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 12px 9px;
+    border: 1px solid var(--hal-border);
+    border-radius: 9px;
+    background: var(--hal-panel);
+    font-size: 11px;
+}
+
+.hal-diagnostic-row>span:nth-child(2) {
+    flex: 1;
+}
+
+.hal-diagnostic-row>span:last-child {
+    font-weight: 700;
+    font-size: 10px;
+}
+
+/* ============================================================
+   ASSESSMENT
+============================================================ */
+
+.hal-assessment-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(150px, 0.5fr) minmax(0, 1.8fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.hal-question-sidebar,
+.hal-question-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--hal-border);
+    border-radius: 13px;
+    background: var(--hal-bg);
+}
+
+.hal-question-sidebar h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.hal-question-sidebar p {
+    font-size: 11px;
+}
+
+.hal-question-grid {
+    display: grid;
+    grid-template-columns: repeat(4,
+            minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 17px;
+}
+
+.hal-question-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 37px;
+    border: 1px solid var(--hal-border);
+    border-radius: 8px;
+    background: var(--hal-panel-light);
+    color: var(--hal-muted);
+    font-size: 12px !important;
+    cursor: pointer;
+}
+
+.hal-question-number.is-answered {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--hal-success);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.hal-question-number.is-active {
+    outline: 2px solid var(--hal-primary);
+    outline-offset: 1px;
+    color: var(--hal-primary);
+}
+
+.hal-question-card h3 {
+    font-size: 19px;
+    line-height: 1.6;
+    margin: 12px 0 20px;
+}
+
+.hal-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hal-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--hal-border);
+    border-radius: 11px;
+    background: var(--hal-panel-light);
+    color: var(--hal-text);
+    font-size: 13px !important;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+}
+
+.hal-option:not(:disabled):hover {
+    border-color: var(--hal-primary);
+}
+
+.hal-option.is-selected {
+    background: rgba(14, 165, 233, 0.1);
+    border-color: var(--hal-primary);
+    color: #7dd3fc;
+}
+
+.hal-option-letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--hal-border);
+    border-radius: 8px;
+    background: var(--hal-bg);
+    font-weight: 800;
+}
+
+.hal-option>span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.hal-question-navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* ============================================================
+   CHECKLIST
+============================================================ */
+
+.hal-checklist {
+    padding: 0;
+    overflow: hidden;
+}
+
+.hal-checklist-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 17px;
+    background: transparent;
+    border: none;
+    color: var(--hal-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.hal-checklist-toggle>div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hal-checklist-toggle>div>svg {
+    color: var(--hal-primary);
+}
+
+.hal-checklist-toggle strong {
+    display: block;
+    font-size: 13px;
+}
+
+.hal-checklist-toggle span {
+    display: block;
+    color: var(--hal-muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.hal-checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(3,
+            minmax(0, 1fr));
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid var(--hal-border);
+}
+
+.hal-check-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid var(--hal-border);
+    border-radius: 9px;
+    background: var(--hal-panel-light);
+    color: var(--hal-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.hal-peripheral-status .hal-check-row {
+    margin-bottom: 9px;
+}
+
+/* ============================================================
+   RESET CONFIRMATION
+============================================================ */
+
+.hal-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 30px 15px;
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(6px);
+    border-radius: inherit;
+}
+
+.hal-modal {
+    position: sticky;
+    top: 20px;
+    width: 100%;
+    max-width: 430px;
+    padding: 24px;
+    border: 1px solid var(--hal-border);
+    border-radius: 17px;
+    background: var(--hal-panel);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.hal-modal h2 {
+    margin: 16px 0 12px;
+    font-size: 21px;
+}
+
+.hal-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* ============================================================
+   FULLSCREEN SUPPORT
+============================================================ */
+
+.labfs-dialog--fullscreen .hal-lab {
+    border-radius: 0;
+    border: none;
+}
+
+.labfs-dialog--fullscreen .hal-case-workbench {
+    min-height: 520px;
+}
+
+.labfs-dialog--fullscreen .hal-monitor-screen {
+    min-height: 420px;
+}
+
+/* ============================================================
+   RESPONSIVE CONTAINER QUERIES
+============================================================ */
+
+@container (max-width: 1100px) {
+    .hal-tabs {
+        grid-template-columns: repeat(3,
+                minmax(0, 1fr));
+    }
+
+    .hal-assembly-layout,
+    .hal-cable-layout {
+        grid-template-columns:
+            minmax(170px, 0.8fr) minmax(300px, 1.5fr);
+    }
+
+    .hal-component-details {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns:
+            minmax(120px, 0.5fr) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .hal-detail-image,
+    .hal-large-cable-icon {
+        grid-row: span 4;
+        height: 180px;
+    }
+
+    .hal-component-details .hal-detail-instruction,
+    .hal-component-details .hal-requirements,
+    .hal-component-details .hal-cable-route,
+    .hal-component-details .hal-button {
+        grid-column: 1 / -1;
+    }
+}
+
+@container (max-width: 800px) {
+    .hal-safety-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hal-peripheral-layout {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .hal-peripheral-status {
+        grid-column: 1 / -1;
+    }
+
+    .hal-test-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hal-checklist-grid {
+        grid-template-columns: repeat(2,
+                minmax(0, 1fr));
+    }
+
+    .hal-assessment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hal-question-grid {
+        grid-template-columns: repeat(8,
+                minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 600px) {
+    .hal-panel {
+        padding: 13px;
+    }
+
+    .hal-tabs {
+        grid-template-columns: repeat(2,
+                minmax(0, 1fr));
+    }
+
+    .hal-assembly-layout,
+    .hal-cable-layout,
+    .hal-peripheral-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hal-inventory-list {
+        display: grid;
+        grid-template-columns: repeat(2,
+                minmax(0, 1fr));
+    }
+
+    .hal-inventory-item {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .hal-inventory-image {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hal-inventory-text strong {
+        font-size: 10px;
+    }
+
+    .hal-inventory-item>svg {
+        width: 14px;
+    }
+
+    .hal-component-details {
+        display: flex;
+    }
+
+    .hal-detail-image,
+    .hal-large-cable-icon {
+        height: 150px;
+    }
+
+    .hal-case-workbench {
+        padding: 10px;
+    }
+
+    .hal-case-interior {
+        min-height: 300px;
+    }
+
+    .hal-checklist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hal-header-main {
+        flex-basis: 100%;
+    }
+
+    .hal-brand-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .hal-header-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .hal-question-card {
+        padding: 14px;
+    }
+
+    .hal-question-card h3 {
+        font-size: 16px;
+    }
+
+    .hal-question-grid {
+        grid-template-columns: repeat(4,
+                minmax(0, 1fr));
+    }
+
+    .hal-option {
+        padding: 11px;
+        font-size: 12px !important;
+    }
+
+    .hal-option-letter {
+        width: 28px;
+        height: 28px;
+    }
+
+    .hal-section-footer .hal-button {
+        width: 100%;
+    }
+
+    .hal-monitor-screen {
+        min-height: 260px;
+        padding: 14px;
+    }
+
+    .hal-power-controls .hal-button {
+        flex: 1;
+    }
+
+    .hal-modal-backdrop {
+        padding: 15px 10px;
+    }
+
+    .hal-checklist {
+        padding: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .hal-lab {
+        padding: 10px;
+        border-radius: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hal-lab *,
+    .hal-lab *::before,
+    .hal-lab *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

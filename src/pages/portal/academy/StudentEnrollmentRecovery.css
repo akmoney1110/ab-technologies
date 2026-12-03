@@ -1,0 +1,1309 @@
+/* =========================================================
+   FIRST TECH ACADEMY — ADMISSIONS PORTAL
+   Refined institutional design system v2
+   ========================================================= */
+
+.fta-enroll {
+    --navy: #0F2547;
+    --navy-deep: #071426;
+    --navy-soft: #1C3A63;
+    --navy-mist: #E8EEF6;
+    --gold: #C4A265;
+    --gold-deep: #A8894E;
+    --gold-light: #FBF6EC;
+    --gold-glow: rgba(196, 162, 101, .22);
+    --ink: #16233A;
+    --muted: #5C6B80;
+    --paper: #FFFFFF;
+    --soft: #F5F7FA;
+    --soft-warm: #FAF8F3;
+    --line: #DCE2EB;
+    --line-strong: #C5CEDA;
+    --danger: #A52C35;
+    --danger-bg: #FFF4F4;
+    --danger-line: #E7B9B9;
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --shadow-sm: 0 1px 2px rgba(15, 37, 71, .04), 0 1px 3px rgba(15, 37, 71, .06);
+    --shadow: 0 2px 4px rgba(15, 37, 71, .04), 0 12px 28px -10px rgba(15, 37, 71, .12);
+    --shadow-lg: 0 4px 10px rgba(15, 37, 71, .06), 0 28px 60px -22px rgba(15, 37, 71, .22);
+    --ring: 0 0 0 4px rgba(196, 162, 101, .3);
+
+    box-sizing: border-box;
+    min-height: 100vh;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    background: #EEF1F5;
+    background-image:
+        radial-gradient(1200px 600px at 0% -10%, rgba(196, 162, 101, .07), transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, rgba(15, 37, 71, .06), transparent 55%);
+    color: var(--ink);
+    font: 14px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.fta-enroll *,
+.fta-enroll *::before,
+.fta-enroll *::after {
+    box-sizing: border-box;
+}
+
+.fta-enroll:not(.fta-exam-active) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+    gap: 24px;
+    align-items: start;
+    align-content: start;
+    grid-auto-flow: row;
+    padding: 32px max(20px, calc((100% - 1340px) / 2)) 56px;
+}
+
+.fta-institution,
+.fta-stagebar,
+.fta-division,
+.fta-institution-footer,
+.fta-enroll>.fta-error,
+.fta-enroll:not(.fta-exam-active)>section:not([class]) {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   INSTITUTION HEADER
+   ========================================================= */
+.fta-institution {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--navy);
+    border-bottom: 2px solid var(--gold);
+    border-radius: var(--radius-xl);
+    padding: clamp(24px, 3.6vw, 44px) clamp(24px, 3.6vw, 46px);
+    box-shadow: var(--shadow);
+}
+
+.fta-institution::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold) 82%, transparent);
+    opacity: .55;
+}
+
+.fta-institution>small {
+    display: block;
+    color: var(--navy);
+    font-size: 10.5px;
+    font-weight: 750;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+}
+
+.fta-institution h1 {
+    font: 700 clamp(28px, 3.4vw, 42px)/1.12 "Inter", system-ui, sans-serif;
+    letter-spacing: -.045em;
+    color: var(--navy);
+    margin: 12px 0 12px;
+}
+
+.fta-institution p {
+    margin: 6px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.fta-institution>strong {
+    display: inline-block;
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--soft);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .03em;
+}
+
+.fta-brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+}
+
+.fta-brand-logo {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(15, 37, 71, .1));
+}
+
+.fta-brand-lockup strong {
+    display: block;
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+}
+
+.fta-brand-lockup small,
+.fta-section-kicker {
+    display: block;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.fta-watermark {
+    position: absolute;
+    right: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(34%, 320px);
+    max-height: 94%;
+    object-fit: contain;
+    opacity: .055;
+    pointer-events: none;
+    z-index: -1;
+    filter: grayscale(15%);
+}
+
+.fta-header-content {
+    position: relative;
+    margin-top: 28px;
+}
+
+.fta-header-content>strong {
+    display: inline-block;
+    background: var(--gold-light);
+    border: 1px solid rgba(196, 162, 101, .4);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    color: var(--navy);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .03em;
+}
+
+/* =========================================================
+   STAGE BAR
+   ========================================================= */
+.fta-stagebar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.fta-stagebar>div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 16px;
+    border-right: 1px solid var(--line);
+    border-bottom: 3px solid transparent;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: .01em;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.fta-stagebar>div:last-child {
+    border-right: 0;
+}
+
+.fta-stagebar span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    font: 700 12px/1 "Inter", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    transition: all .25s ease;
+}
+
+.fta-stagebar .current {
+    border-bottom-color: var(--gold);
+    background: var(--gold-light);
+    color: var(--navy);
+}
+
+.fta-stagebar .current span {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px var(--gold-glow);
+}
+
+.fta-stagebar .previous span {
+    color: var(--navy);
+    border-color: var(--gold);
+    background: var(--gold-light);
+}
+
+/* =========================================================
+   CARDS / SECTIONS
+   ========================================================= */
+.fta-enroll:not(.fta-exam-active)>section,
+.fta-enroll:not(.fta-exam-active) section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 26px 28px;
+    min-width: 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.fta-enroll:not(.fta-exam-active) section>h2 {
+    font: 700 21px/1.3 "Inter", system-ui, sans-serif;
+    letter-spacing: -.025em;
+    color: var(--navy);
+    margin: 6px 0 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.fta-enroll:not(.fta-exam-active) h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 14px;
+    letter-spacing: -.005em;
+}
+
+.fta-enroll:not(.fta-exam-active) p {
+    color: var(--muted);
+    margin: 8px 0 16px;
+    font-size: 13.5px;
+}
+
+.fta-enroll:not(.fta-exam-active) section section,
+.fta-enroll:not(.fta-exam-active) fieldset {
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    margin: 16px 0;
+}
+
+.fta-enroll:not(.fta-exam-active) section section button {
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* =========================================================
+   PROFILE — crest watermark as form background
+   ========================================================= */
+.fta-enroll:not(.fta-exam-active) .fta-profile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--paper);
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-profile::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -80px;
+    width: 460px;
+    height: 460px;
+    transform: translateY(-50%);
+    background-image: var(--fta-crest, none);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: .055;
+    pointer-events: none;
+    z-index: -1;
+    filter: grayscale(20%);
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-profile-group {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(250, 248, 243, .55);
+    backdrop-filter: blur(2px);
+    padding: 20px 22px;
+    margin: 14px 0;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-profile-group:hover {
+    border-color: var(--line-strong);
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-profile-group h3 {
+    font-size: 13px !important;
+    letter-spacing: -.005em;
+    text-transform: none;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line-strong);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-profile-group h3::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: var(--gold);
+    border-radius: 2px;
+}
+
+.fta-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 22px;
+}
+
+.fta-enroll:not(.fta-exam-active) label {
+    display: grid;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 650;
+    margin: 0 0 14px;
+    min-width: 0;
+    color: var(--ink);
+}
+
+.fta-required {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+/* ---------- Inputs — luxurious feel ---------- */
+.fta-enroll:not(.fta-exam-active) :is(input:not([type=radio]):not([type=checkbox]), select, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: .005em;
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.fta-enroll:not(.fta-exam-active) :is(input:not([type=radio]):not([type=checkbox]), select, textarea)::placeholder {
+    color: #9AA6B8;
+    font-weight: 400;
+}
+
+.fta-enroll:not(.fta-exam-active) :is(input:not([type=radio]):not([type=checkbox]), select, textarea):hover:not(:disabled) {
+    border-color: var(--navy-soft);
+}
+
+.fta-enroll:not(.fta-exam-active) :is(input:not([type=radio]):not([type=checkbox]), select, textarea):focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: var(--ring);
+    background: #fff;
+}
+
+.fta-enroll:not(.fta-exam-active) :is(input:not([type=radio]):not([type=checkbox]), select, textarea):disabled {
+    background: var(--soft);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.fta-enroll:not(.fta-exam-active) :is(input, select, textarea, button, a):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* Date picker indicator */
+.fta-enroll:not(.fta-exam-active) input[type="date"] {
+    padding-right: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fta-enroll:not(.fta-exam-active) input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: .6;
+    transition: opacity .15s ease;
+}
+
+.fta-enroll:not(.fta-exam-active) input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Custom select arrow + luxury styling */
+.fta-enroll:not(.fta-exam-active) select {
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--navy) 50%),
+        linear-gradient(135deg, var(--navy) 50%, transparent 50%);
+    background-position:
+        calc(100% - 20px) 50%,
+        calc(100% - 14px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 42px;
+    cursor: pointer;
+    font-weight: 550;
+    color: var(--navy);
+}
+
+.fta-enroll:not(.fta-exam-active) select:hover:not(:disabled) {
+    background-color: var(--soft-warm);
+}
+
+.fta-enroll:not(.fta-exam-active) select:disabled {
+    cursor: not-allowed;
+}
+
+/* Radios */
+.fta-enroll:not(.fta-exam-active) input[type=radio] {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    margin: 0;
+    accent-color: var(--navy);
+    cursor: pointer;
+    transition: transform .15s ease;
+}
+
+.fta-enroll:not(.fta-exam-active) input[type=radio]:hover:not(:disabled) {
+    transform: scale(1.08);
+}
+
+/* =========================================================
+   FIELD HINT / HELP TEXT
+   ========================================================= */
+.fta-field-hint {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: -2px;
+    letter-spacing: .01em;
+}
+
+/* =========================================================
+   DIVISION SELECTOR
+   ========================================================= */
+.fta-division .fta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-division button {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    min-height: 96px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--navy);
+    text-align: left;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    transition: all .25s cubic-bezier(.4, 0, .2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-division button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(196, 162, 101, .06), transparent 60%);
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none;
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-division button:hover:not(:disabled) {
+    background: var(--soft-warm);
+    border-color: var(--gold);
+    color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-division button:hover:not(:disabled)::before {
+    opacity: 1;
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-division button.selected {
+    border-color: var(--navy);
+    border-left: 5px solid var(--gold);
+    background: var(--soft);
+    box-shadow: var(--shadow);
+}
+
+.fta-division-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(15, 37, 71, .08));
+}
+
+.fta-division-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.fta-division-copy strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.3;
+}
+
+.fta-division-copy small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.fta-choice-dot {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--paper);
+    transition: all .25s ease;
+    position: relative;
+}
+
+.fta-choice-dot::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background .25s ease;
+}
+
+.fta-division button.selected .fta-choice-dot {
+    border: 1.5px solid var(--navy);
+    background: var(--paper);
+}
+
+.fta-division button.selected .fta-choice-dot::after {
+    background: var(--navy);
+}
+
+/* =========================================================
+   APPLICATIONS (side column)
+   ========================================================= */
+.fta-enroll:not(.fta-exam-active) .fta-applications {
+    grid-column: 2;
+    grid-row: span 2;
+    background: var(--soft);
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-applications>button {
+    display: grid;
+    gap: 8px;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 16px 18px;
+    background: var(--paper);
+    color: var(--navy);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow-wrap: anywhere;
+    transition: all .22s ease;
+    position: relative;
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-applications>button:hover:not(:disabled) {
+    background: var(--soft-warm);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.fta-applications>button strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -.005em;
+    line-height: 1.3;
+}
+
+.fta-applications>button span {
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-applications>button.selected {
+    border-color: var(--navy);
+    border-left: 4px solid var(--gold);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-applications>button:last-child {
+    text-align: center;
+    border-style: dashed;
+    background: transparent;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+/* =========================================================
+   PROFILE / PROGRAMME COLUMN
+   ========================================================= */
+.fta-enroll:not(.fta-exam-active) .fta-profile,
+.fta-enroll:not(.fta-exam-active) .fta-programme {
+    grid-column: 1;
+    grid-row: auto;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.fta-enroll:not(.fta-exam-active) button {
+    line-height: 1.4;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .015em;
+    min-height: 46px;
+    padding: 12px 22px;
+    border: 1px solid var(--navy);
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.fta-enroll:not(.fta-exam-active) button:hover:not(:disabled) {
+    background: var(--navy-soft);
+    border-color: var(--navy-soft);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+}
+
+.fta-enroll:not(.fta-exam-active) button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.fta-enroll:not(.fta-exam-active) button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.fta-programme>button {
+    width: 100%;
+    min-height: 50px;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* =========================================================
+   EXAM RESULT / NOTICES
+   ========================================================= */
+.fta-enroll:not(.fta-exam-active) .fta-exam-result {
+    text-align: center;
+    border-top: 3px solid var(--gold);
+    padding: 36px 26px;
+}
+
+.fta-exam-result h1 {
+    font: 700 56px/1.05 "Inter", system-ui, sans-serif;
+    color: var(--navy);
+    margin: 18px 0;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+}
+
+.fta-exam-result h2 {
+    font-size: 22px;
+    color: var(--navy);
+    margin: 8px 0 14px;
+    letter-spacing: -.02em;
+}
+
+.fta-enroll:not(.fta-exam-active) .fta-notice {
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    background: var(--gold-light);
+    padding: 16px 18px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 18px 0;
+}
+
+/* =========================================================
+   ERRORS
+   ========================================================= */
+.fta-enroll>.fta-error,
+.fta-examination>.fta-error {
+    padding: 16px 18px;
+    border: 1px solid var(--danger-line);
+    border-radius: var(--radius);
+    background: var(--danger-bg);
+    color: var(--danger);
+    box-shadow: var(--shadow-sm);
+}
+
+.fta-enroll>.fta-error p {
+    color: inherit;
+    margin: 0 0 8px;
+    font-size: 13px;
+}
+
+.fta-enroll>.fta-error button,
+.fta-examination>.fta-error button {
+    background: var(--navy);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* =========================================================
+   LINKS + FOOTER
+   ========================================================= */
+.fta-enroll:not(.fta-exam-active) a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .18s ease;
+}
+
+.fta-enroll:not(.fta-exam-active) a:hover {
+    border-bottom-color: var(--gold);
+}
+
+.fta-institution-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding: 22px 0;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .03em;
+}
+
+.fta-enroll:not(.fta-exam-active)>p[role=status] {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--navy);
+    color: #fff;
+    padding: 13px 22px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 100;
+}
+
+/* =========================================================
+   ACTIVE EXAMINATION MODE
+   ========================================================= */
+.fta-enroll.fta-exam-active {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #EDF1F6;
+    background-image: radial-gradient(1000px 500px at 50% -20%, rgba(15, 37, 71, .06), transparent 60%);
+}
+
+.fta-exam-active>.fta-examination {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.fta-exam-active>.fta-examination>header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    min-height: 92px;
+    padding: 20px clamp(16px, 3vw, 42px);
+    border-bottom: 2px solid var(--gold);
+    background: linear-gradient(180deg, var(--navy-deep), var(--navy));
+    color: #fff;
+    box-shadow: 0 4px 20px -8px rgba(7, 20, 38, .45);
+}
+
+.fta-exam-active>.fta-examination>header>small {
+    flex-basis: 100%;
+    color: var(--gold-light);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+}
+
+.fta-exam-active>.fta-examination>header>h2 {
+    flex: 1;
+    margin: 0;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.3;
+}
+
+.fta-exam-active>.fta-examination>header>p {
+    margin: 0;
+    color: #C4D0E0;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.fta-exam-active>.fta-examination>header>p>strong {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 8px 16px;
+    border: 1px solid rgba(196, 162, 101, .5);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .06);
+    color: var(--gold-light);
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .05em;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.fta-exam-active>.fta-examination>fieldset {
+    min-width: 0;
+    margin: 24px clamp(16px, 3vw, 42px);
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+}
+
+.fta-exam-active>.fta-examination>fieldset>legend {
+    padding: 0 12px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -.005em;
+}
+
+.fta-exam-active>.fta-examination>fieldset>label {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.fta-exam-active>.fta-examination>fieldset>label>input {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.fta-exam-active>.fta-examination>fieldset>label>input:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: var(--ring);
+}
+
+.fta-exam-active>.fta-examination>.fta-exam-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 0;
+    padding: 24px clamp(16px, 3vw, 42px);
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 -4px 20px -12px rgba(15, 37, 71, .15);
+}
+
+.fta-exam-active>.fta-examination>button,
+.fta-exam-active>.fta-examination>.fta-exam-footer>button,
+.fta-exam-active>.fta-examination>.fta-exam-footer>.fta-notice>.fta-row>button {
+    min-height: 48px;
+    padding: 13px 24px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: .015em;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.fta-exam-active>.fta-examination>button {
+    margin: 0 0 24px 28px;
+}
+
+.fta-exam-active>.fta-examination>button:hover:not(:disabled),
+.fta-exam-active>.fta-examination>.fta-exam-footer>button:hover:not(:disabled),
+.fta-exam-active>.fta-examination>.fta-exam-footer>.fta-notice>.fta-row>button:hover:not(:disabled) {
+    background: var(--navy-soft);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+}
+
+.fta-exam-active>.fta-examination>.fta-exam-footer>button:disabled,
+.fta-exam-active>.fta-examination>button:disabled,
+.fta-exam-active>.fta-examination>.fta-exam-footer>.fta-notice>.fta-row>button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.fta-exam-active>.fta-examination>.fta-exam-footer>.fta-notice {
+    width: 100%;
+    max-width: 640px;
+    padding: 28px;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-lg);
+    background: var(--gold-light);
+    box-shadow: var(--shadow);
+}
+
+.fta-exam-active>.fta-examination>.fta-exam-footer>.fta-notice>h3 {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+}
+
+.fta-exam-active>.fta-examination>.fta-exam-footer>.fta-notice>p {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.fta-exam-active>.fta-examination>.fta-exam-footer>.fta-notice>.fta-row {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.fta-exam-active>.fta-examination>.fta-exam-footer>.fta-notice>.fta-row>button:first-child {
+    border-color: var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.fta-exam-active>.fta-examination>.fta-exam-footer>.fta-notice>.fta-row>button:first-child:hover:not(:disabled) {
+    background: var(--soft);
+    border-color: var(--navy);
+}
+
+.fta-exam-active>.fta-examination>p[role="status"] {
+    margin: 18px 28px;
+    padding: 15px 20px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 13px;
+    box-shadow: var(--shadow-sm);
+}
+
+.fta-exam-active>p[role="status"] {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 100;
+    max-width: calc(100vw - 44px);
+    margin: 0;
+    padding: 13px 22px;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    pointer-events: none;
+}
+
+.fta-exam-active>.fta-error {
+    margin: 16px 28px;
+}
+
+/* =========================================================
+   TUITION / PAYMENT
+   ========================================================= */
+.fta-enroll:not(.fta-exam-active) #tuition-payment {
+    background: var(--paper);
+    border-top: 3px solid var(--gold);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 980px) {
+    .fta-enroll:not(.fta-exam-active) {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
+        gap: 18px;
+    }
+
+    .fta-enroll:not(.fta-exam-active) :is(.fta-applications, .fta-profile, .fta-programme) {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .fta-stagebar>div {
+        padding: 14px 10px;
+        font-size: 11px;
+    }
+
+    .fta-enroll:not(.fta-exam-active) .fta-profile::before {
+        width: 320px;
+        height: 320px;
+        right: -60px;
+        opacity: .04;
+    }
+}
+
+@media (max-width: 640px) {
+    .fta-enroll:not(.fta-exam-active) {
+        padding: 12px;
+        gap: 14px;
+    }
+
+    .fta-enroll:not(.fta-exam-active)>section,
+    .fta-enroll:not(.fta-exam-active) section {
+        padding: 18px;
+    }
+
+    .fta-institution {
+        padding: 22px;
+    }
+
+    .fta-stagebar {
+        grid-template-columns: 1fr;
+    }
+
+    .fta-stagebar>div {
+        flex-direction: row;
+        align-items: center;
+        font-size: 12px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 12px 16px;
+    }
+
+    .fta-stagebar .current {
+        border-left: 3px solid var(--gold);
+        border-bottom-color: transparent;
+    }
+
+    .fta-stagebar>div:last-child {
+        border-bottom: 0;
+    }
+
+    .fta-brand-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .fta-profile-grid,
+    .fta-division .fta-row {
+        grid-template-columns: 1fr;
+    }
+
+    .fta-enroll:not(.fta-exam-active) .fta-profile-group {
+        padding: 16px;
+    }
+
+    .fta-institution-footer {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .fta-exam-active>.fta-examination>header {
+        padding: 16px;
+    }
+
+    .fta-exam-active>.fta-examination>header>h2 {
+        flex-basis: 100%;
+        font-size: 18px;
+    }
+
+    .fta-exam-active>.fta-examination>.fta-exam-footer {
+        padding: 16px;
+    }
+
+    .fta-exam-active>.fta-examination>.fta-exam-footer>.fta-notice>.fta-row>button {
+        width: 100%;
+    }
+
+    .fta-exam-result h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 420px) {
+    .fta-enroll:not(.fta-exam-active) {
+        padding: 10px;
+    }
+
+    .fta-institution h1 {
+        font-size: 22px;
+    }
+
+    .fta-enroll:not(.fta-exam-active) section>h2 {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fta-enroll *,
+    .fta-enroll *::before,
+    .fta-enroll *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media print {
+    .fta-enroll {
+        background: #fff;
+    }
+
+    .fta-enroll:not(.fta-exam-active) {
+        display: block;
+        padding: 0;
+    }
+
+    .fta-enroll button,
+    .fta-enroll .fta-stagebar {
+        display: none !important;
+    }
+
+    .fta-enroll:not(.fta-exam-active) section,
+    .fta-institution {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+        margin-bottom: 12px;
+    }
+
+    .fta-enroll:not(.fta-exam-active) .fta-profile::before {
+        display: none;
+    }
+}
+/* Guided admissions wizard */
+.fta-enroll:not(.fta-exam-active) {grid-template-columns:minmax(0,1fr);max-width:none;padding:24px max(16px,calc((100% - 1120px)/2)) 40px;gap:16px;}
+.fta-enroll:not(.fta-exam-active) [hidden]{display:none!important;}
+.fta-enroll:not(.fta-exam-active) > :is(section,.fta-applications,.fta-profile,.fta-programme,.fta-wizard-progress,.fta-wizard-bottom){grid-column:1/-1;grid-row:auto;}
+.fta-enroll .fta-institution{padding:22px 28px;border-radius:14px;}
+.fta-enroll .fta-header-content{margin-top:14px;}
+.fta-enroll .fta-header-content h1{font-size:clamp(23px,3vw,32px);margin:8px 0;}
+.fta-enroll .fta-wizard-nav{grid-template-columns:repeat(6,minmax(0,1fr));}
+.fta-enroll:not(.fta-exam-active) .fta-wizard-nav button{display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;background:white;color:var(--muted);border:0;border-right:1px solid var(--line);border-bottom:3px solid transparent;border-radius:0;box-shadow:none;padding:14px 12px;font-size:12px;min-width:0;}
+.fta-enroll:not(.fta-exam-active) .fta-wizard-nav button.current{background:var(--gold-light);border-bottom-color:var(--gold);color:var(--navy);}
+.fta-enroll .fta-wizard-progress{display:grid;gap:8px;font-size:12px;font-weight:650;color:var(--navy);}
+.fta-wizard-progress>div{height:5px;background:#DCE2EB;border-radius:8px;overflow:hidden;}.fta-wizard-progress i{display:block;height:100%;background:var(--gold);transition:width .2s;}
+.fta-enroll .fta-wizard-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:22px;}
+.fta-enroll:not(.fta-exam-active) button.fta-back{background:white;color:var(--navy);border-color:var(--line-strong);}
+.fta-enroll .fta-profile-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0;}
+.fta-enroll:not(.fta-exam-active) .fta-profile-tabs button{background:white;color:var(--navy);border-color:var(--line);font-size:12px;padding:10px;box-shadow:none;}
+.fta-enroll:not(.fta-exam-active) .fta-profile-tabs button[aria-current]{background:var(--navy);color:white;border-color:var(--navy);}
+.fta-enroll:not(.fta-exam-active) .fta-profile::before{inset:0;width:100%;height:100%;transform:none;background-position:center;background-size:min(80%,650px) auto;opacity:.16;filter:none;}
+.fta-enroll:not(.fta-exam-active) .fta-profile-group{background:rgba(255,255,255,.65);backdrop-filter:none;}
+.fta-enroll .fta-profile-warning{color:var(--danger);}
+@media(max-width:700px){.fta-enroll .fta-wizard-nav{grid-template-columns:repeat(3,minmax(0,1fr));}.fta-enroll .fta-profile-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}.fta-enroll:not(.fta-exam-active) .fta-wizard-nav button{padding:10px;font-size:11px;}.fta-enroll .fta-wizard-actions button{flex:1;}}
+
+/* Programme catalogue */
+.fta-enroll .fta-form-list{display:grid;gap:12px;margin:22px 0}
+.fta-enroll:not(.fta-exam-active) .fta-form-choice{display:flex;align-items:flex-start;gap:16px;padding:20px;margin:0;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+.fta-enroll .fta-form-choice.selected{border-color:var(--navy);background:var(--gold-light);box-shadow:inset 3px 0 var(--gold)}
+.fta-enroll .fta-form-choice:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.fta-enroll .fta-form-choice input{margin-top:4px!important;flex-shrink:0}
+.fta-enroll .fta-form-choice strong{font-size:16px;color:var(--navy)}
+.fta-enroll .fta-form-choice p{margin:5px 0 8px;font-weight:400;line-height:1.6}
+.fta-enroll .fta-form-choice small{font-size:11px;color:var(--muted)}
+.fta-enroll .fta-form-choice:has(input:disabled){opacity:.65;cursor:not-allowed}
+.fta-enroll .fta-entry-options{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;background:var(--soft)}
+.fta-enroll .fta-entry-options summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.fta-enroll .fta-entry-options[open] summary{margin-bottom:18px}
+
+.fta-payment-recovery { border: 1px solid #C4A265; background: #FBF6EC; padding: 20px; border-radius: 12px; margin: 16px 0; }
+.fta-payment-recovery strong { color: #10254C; font-size: 16px; }
+.fta-payment-recovery button { margin: 8px 0; }

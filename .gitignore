@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+*.bak
+*.bak.*
+*.backup
+*.backup.*
+*_backup_*/
+.env
+.env.*
+node_modules/
+dist/

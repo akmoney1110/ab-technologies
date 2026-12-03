@@ -61,6 +61,7 @@ export default function PortalLogin({ darkMode }) {
                 );
             }
 
+            // Save authentication details
             localStorage.setItem("access_token", data.access);
             localStorage.setItem("refresh_token", data.refresh);
             localStorage.setItem(
@@ -68,7 +69,53 @@ export default function PortalLogin({ darkMode }) {
                 JSON.stringify(data.user)
             );
 
-            navigate("/portal/dashboard");
+            // Check account role
+            const role = String(data.user?.role || "").toUpperCase();
+            if (role === "TEACHER") {
+                navigate("/portal/academy/teacher");
+                return;
+            }
+            // If the user is a student, verify academic enrollment
+            if (role === "STUDENT") {
+                const enrollmentResponse = await fetch(
+                    `${API_URL}/api/learning/student/my-enrollment/`,
+                    {
+                        method: "GET",
+                        headers: {
+                            Authorization: `Bearer ${data.access}`,
+                        },
+                    }
+                );
+
+                if (enrollmentResponse.status === 404) {
+                    navigate("/academy/enroll", { replace: true });
+                    return;
+                }
+
+                const enrollmentData = await enrollmentResponse.json();
+
+                if (!enrollmentResponse.ok) {
+                    throw new Error(
+                        enrollmentData?.detail ||
+                        "Unable to verify your academic enrollment."
+                    );
+                }
+
+                if (
+                    enrollmentData.enrolled === true &&
+                    enrollmentData.enrollment
+                ) {
+                    navigate("/portal/academy", { replace: true });
+                } else {
+                    navigate("/academy/enroll", { replace: true });
+                }
+
+                return;
+            }
+
+            // All non-student accounts use the normal portal
+            navigate("/portal/dashboard", { replace: true });
+
         } catch (err) {
             setError(
                 err.message || "Unable to sign in. Please try again."

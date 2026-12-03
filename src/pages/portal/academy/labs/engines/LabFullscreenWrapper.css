@@ -1,0 +1,1079 @@
+/* ============================================================
+   AB TECH BRIDGE ACADEMY
+
+   SHARED LABORATORY FULLSCREEN SYSTEM
+
+   Supports:
+   - Normal inline laboratory
+   - Full viewport modal
+   - Native browser fullscreen
+   - Responsive engine containers
+   - Independent workspace scrolling
+============================================================ */
+
+
+/* ============================================================
+   SHARED DESIGN TOKENS
+============================================================ */
+
+.labfs-wrapper {
+    --labfs-background: #07111f;
+    --labfs-surface: #101c30;
+    --labfs-toolbar: #142238;
+    --labfs-border: #293b52;
+    --labfs-text: #e2e8f0;
+    --labfs-muted: #94a3b8;
+    --labfs-accent: #38bdf8;
+    --labfs-primary: #0369a1;
+    --labfs-primary-hover: #075985;
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    color: var(--labfs-text);
+}
+
+.labfs-wrapper *,
+.labfs-wrapper *::before,
+.labfs-wrapper *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   RESET NATIVE DIALOG DEFAULTS
+============================================================ */
+
+.labfs-dialog {
+    padding: 0;
+    margin: 0;
+
+    border: 0;
+
+    color: var(--labfs-text);
+
+    background: transparent;
+
+    max-width: none;
+    max-height: none;
+
+    outline: none;
+}
+
+.labfs-dialog:not([open]) {
+    display: none;
+}
+
+
+/* ============================================================
+   NORMAL INLINE LABORATORY
+
+   Behaves like a regular block element inside
+   StudentLabPage and StudentTermLaboratory.
+============================================================ */
+
+.labfs-dialog--inline[open] {
+    position: relative;
+
+    inset: auto;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    height: auto;
+    max-height: none;
+
+    overflow: visible;
+
+    margin: 0;
+
+    border: 1px solid var(--labfs-border);
+    border-radius: 18px;
+
+    background: var(--labfs-background);
+}
+
+.labfs-dialog--inline .labfs-surface {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+
+    border-radius: inherit;
+}
+
+
+/* ============================================================
+   FULLSCREEN MODAL
+
+   Native dialog is rendered in the browser's
+   top layer.
+
+   It is not restricted by parent overflow,
+   transform or stacking contexts.
+============================================================ */
+
+.labfs-dialog--fullscreen[open] {
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    width: 100vw;
+    max-width: 100vw;
+
+    height: 100vh;
+    max-height: 100vh;
+
+    width: 100dvw;
+    max-width: 100dvw;
+
+    height: 100dvh;
+    max-height: 100dvh;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+
+    overflow: hidden;
+
+    background: var(--labfs-background);
+
+    overscroll-behavior: contain;
+}
+
+.labfs-dialog--fullscreen::backdrop {
+    background: rgba(2, 6, 23, .96);
+}
+
+.labfs-dialog--fullscreen .labfs-surface {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+
+    background: var(--labfs-background);
+}
+
+
+/* ============================================================
+   NATIVE BROWSER FULLSCREEN
+
+   The inner surface becomes the browser's
+   fullscreen element.
+
+   The dialog remains open behind it.
+============================================================ */
+
+.labfs-surface:fullscreen {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: none;
+
+    height: 100%;
+    max-height: none;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 0;
+    margin: 0;
+
+    overflow: hidden;
+
+    background: var(--labfs-background);
+}
+
+.labfs-surface:fullscreen::backdrop {
+    background: var(--labfs-background);
+}
+
+
+/* ============================================================
+   SHARED LABORATORY TOOLBAR
+============================================================ */
+
+.labfs-toolbar {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 16px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 16px;
+
+    border-bottom:
+        1px solid var(--labfs-border);
+
+    background:
+        linear-gradient(135deg,
+            #17263c,
+            #101b2d);
+}
+
+.labfs-dialog--inline .labfs-toolbar {
+    border-radius: 17px 17px 0 0;
+}
+
+.labfs-dialog--fullscreen .labfs-toolbar {
+    padding-top:
+        max(14px,
+            env(safe-area-inset-top));
+
+    padding-right:
+        max(20px,
+            env(safe-area-inset-right));
+
+    padding-bottom: 14px;
+
+    padding-left:
+        max(20px,
+            env(safe-area-inset-left));
+}
+
+
+/* ============================================================
+   TOOLBAR INFORMATION
+============================================================ */
+
+.labfs-toolbar-info {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: 12px;
+}
+
+.labfs-toolbar-icon {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #164e63;
+    border-radius: 12px;
+
+    background: #0c4a6e;
+
+    color: #bae6fd;
+}
+
+.labfs-toolbar-text {
+    min-width: 0;
+}
+
+.labfs-toolbar-text h2 {
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.labfs-toolbar-text p {
+    margin: 4px 0 0;
+
+    color: var(--labfs-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   TOOLBAR ACTIONS
+============================================================ */
+
+.labfs-toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    gap: 8px;
+}
+
+
+/* ============================================================
+   FULLSCREEN BUTTONS
+============================================================ */
+
+.labfs-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 40px;
+
+    padding: 10px 13px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+
+    line-height: 1.3;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    transition:
+        background .18s ease,
+        border-color .18s ease,
+        color .18s ease,
+        box-shadow .18s ease;
+}
+
+.labfs-button>svg {
+    flex-shrink: 0;
+}
+
+.labfs-button:focus-visible,
+.labfs-footer-exit:focus-visible,
+.labfs-error-dismiss:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+.labfs-button:disabled,
+.labfs-footer-exit:disabled {
+    opacity: .5;
+
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   PRIMARY FULLSCREEN BUTTON
+============================================================ */
+
+.labfs-button--primary {
+    border-color: #0284c7;
+
+    background:
+        linear-gradient(135deg,
+            #0369a1,
+            #075985);
+
+    color: #f0f9ff;
+
+    box-shadow:
+        0 4px 12px rgba(2, 132, 199, .15);
+}
+
+.labfs-button--primary:not(:disabled):hover {
+    border-color: #38bdf8;
+
+    background: #0284c7;
+
+    box-shadow:
+        0 4px 18px rgba(14, 165, 233, .22);
+}
+
+
+/* ============================================================
+   NATIVE BROWSER FULLSCREEN BUTTON
+============================================================ */
+
+.labfs-button--secondary {
+    border-color: #475569;
+
+    background: #1e293b;
+
+    color: #cbd5e1;
+}
+
+.labfs-button--secondary:not(:disabled):hover {
+    border-color: #64748b;
+
+    background: #334155;
+
+    color: #ffffff;
+}
+
+.labfs-button--secondary[aria-pressed="true"] {
+    border-color: #0284c7;
+
+    background: #0c4a6e;
+
+    color: #e0f2fe;
+}
+
+
+/* ============================================================
+   EXIT FULLSCREEN BUTTON
+============================================================ */
+
+.labfs-button--exit {
+    border-color: #475569;
+
+    background: #25344a;
+
+    color: #f1f5f9;
+}
+
+.labfs-button--exit:not(:disabled):hover {
+    border-color: #94a3b8;
+
+    background: #334155;
+
+    color: #ffffff;
+}
+
+.labfs-button kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 29px;
+    min-height: 21px;
+
+    padding: 3px 5px;
+
+    border: 1px solid #64748b;
+    border-radius: 5px;
+
+    background: #0f172a;
+
+    color: #94a3b8;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   FULLSCREEN STATUS BAR
+============================================================ */
+
+.labfs-statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 12px;
+
+    min-height: 35px;
+
+    padding: 8px 20px;
+
+    border-bottom:
+        1px solid var(--labfs-border);
+
+    background: #0b1525;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+.labfs-status-info {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.labfs-status-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #38bdf8;
+
+    box-shadow:
+        0 0 8px rgba(56, 189, 248, .6);
+}
+
+.labfs-status-info>span:nth-child(2) {
+    color: #7dd3fc;
+
+    font-weight: 700;
+}
+
+.labfs-status-separator {
+    color: #475569;
+}
+
+.labfs-status-description {
+    color: #94a3b8;
+}
+
+.labfs-status-hint {
+    flex-shrink: 0;
+
+    color: #64748b;
+
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   WORKSPACE
+
+   The actual laboratory engine remains
+   mounted inside this container.
+============================================================ */
+
+.labfs-workspace {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    min-height: 0;
+
+    margin: 0;
+
+    background: var(--labfs-background);
+}
+
+
+/* ============================================================
+   INLINE WORKSPACE
+
+   Allow the existing StudentLabPage
+   container to manage scrolling.
+============================================================ */
+
+.labfs-dialog--inline .labfs-workspace {
+    flex: 1 1 auto;
+
+    height: auto;
+
+    padding: 12px;
+
+    overflow: visible;
+
+    border-radius: 0 0 17px 17px;
+}
+
+
+/* ============================================================
+   FULLSCREEN WORKSPACE
+
+   Only the workspace scrolls.
+
+   The toolbar, status bar and footer
+   remain visible.
+============================================================ */
+
+.labfs-dialog--fullscreen .labfs-workspace,
+.labfs-surface:fullscreen .labfs-workspace {
+    flex: 1 1 0%;
+
+    width: 100%;
+
+    min-height: 0;
+
+    padding: 18px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-gutter: stable;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ============================================================
+   ENGINE CONTENT
+
+   No fixed maximum width is imposed here.
+
+   Each engine can use the additional
+   fullscreen space according to its own
+   responsive container queries.
+============================================================ */
+
+.labfs-engine-content {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    min-height: 0;
+}
+
+.labfs-engine-content>* {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ============================================================
+   FULLSCREEN SCROLLBAR
+============================================================ */
+
+.labfs-dialog--fullscreen .labfs-workspace {
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        #475569 #0b1525;
+}
+
+.labfs-dialog--fullscreen .labfs-workspace::-webkit-scrollbar {
+    width: 8px;
+}
+
+.labfs-dialog--fullscreen .labfs-workspace::-webkit-scrollbar-track {
+    background: #0b1525;
+}
+
+.labfs-dialog--fullscreen .labfs-workspace::-webkit-scrollbar-thumb {
+    border: 2px solid #0b1525;
+    border-radius: 20px;
+
+    background: #475569;
+}
+
+.labfs-dialog--fullscreen .labfs-workspace::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+
+/* ============================================================
+   FULLSCREEN FOOTER
+============================================================ */
+
+.labfs-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 12px;
+
+    min-height: 44px;
+
+    padding: 10px 20px;
+
+    padding-bottom:
+        max(10px,
+            env(safe-area-inset-bottom));
+
+    border-top:
+        1px solid var(--labfs-border);
+
+    background: #101b2d;
+
+    color: #94a3b8;
+}
+
+.labfs-footer-info {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.labfs-footer-info>svg {
+    flex-shrink: 0;
+
+    color: #38bdf8;
+}
+
+.labfs-footer-exit {
+    flex-shrink: 0;
+
+    padding: 5px 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #7dd3fc;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.labfs-footer-exit:not(:disabled):hover {
+    color: #e0f2fe;
+
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   ERROR MESSAGE
+============================================================ */
+
+.labfs-error {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 12px;
+
+    padding: 12px 16px;
+
+    border-bottom:
+        1px solid rgba(248, 113, 113, .3);
+
+    background:
+        rgba(127, 29, 29, .25);
+
+    color: #fecaca;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.labfs-error>span {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.labfs-error-dismiss {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    background: transparent;
+
+    color: #fca5a5;
+
+    cursor: pointer;
+}
+
+.labfs-error-dismiss:hover {
+    border-color: #991b1b;
+
+    background:
+        rgba(127, 29, 29, .4);
+
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   TABLET RESPONSIVENESS
+============================================================ */
+
+@media (max-width: 900px) {
+    .labfs-dialog--fullscreen .labfs-workspace {
+        padding: 12px;
+    }
+
+    .labfs-toolbar {
+        gap: 10px;
+    }
+
+    .labfs-toolbar-text h2 {
+        font-size: 13px;
+    }
+
+    .labfs-button {
+        padding: 9px 11px;
+
+        font-size: 11px;
+    }
+
+    .labfs-button kbd {
+        display: none;
+    }
+}
+
+
+/* ============================================================
+   MOBILE RESPONSIVENESS
+============================================================ */
+
+@media (max-width: 640px) {
+    .labfs-toolbar {
+        flex-wrap: wrap;
+
+        padding: 12px;
+    }
+
+    .labfs-toolbar-info {
+        flex: 1 1 180px;
+    }
+
+    .labfs-toolbar-icon {
+        width: 35px;
+        height: 35px;
+
+        border-radius: 9px;
+    }
+
+    .labfs-toolbar-icon>svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .labfs-toolbar-text h2 {
+        font-size: 12px;
+    }
+
+    .labfs-toolbar-text p {
+        font-size: 10px;
+    }
+
+    .labfs-toolbar-actions {
+        flex-wrap: wrap;
+
+        gap: 6px;
+    }
+
+    .labfs-button {
+        min-height: 38px;
+
+        padding: 9px 10px;
+
+        font-size: 11px;
+    }
+
+    .labfs-dialog--fullscreen .labfs-toolbar {
+        padding: 12px;
+
+        padding-top:
+            max(12px,
+                env(safe-area-inset-top));
+    }
+
+    .labfs-dialog--fullscreen .labfs-toolbar-actions {
+        width: 100%;
+
+        justify-content: flex-end;
+    }
+
+    .labfs-statusbar {
+        padding: 8px 12px;
+
+        font-size: 10px;
+    }
+
+    .labfs-status-description,
+    .labfs-status-separator,
+    .labfs-status-hint {
+        display: none;
+    }
+
+    .labfs-dialog--inline .labfs-workspace {
+        padding: 7px;
+    }
+
+    .labfs-dialog--fullscreen .labfs-workspace {
+        padding: 8px;
+    }
+
+    .labfs-footer {
+        gap: 8px;
+
+        padding: 9px 12px;
+
+        padding-bottom:
+            max(9px,
+                env(safe-area-inset-bottom));
+    }
+
+    .labfs-footer-info {
+        font-size: 9px;
+    }
+
+    .labfs-footer-exit {
+        font-size: 10px;
+    }
+}
+
+
+/* ============================================================
+   SMALL MOBILE DEVICES
+============================================================ */
+
+@media (max-width: 380px) {
+    .labfs-toolbar-info {
+        flex-basis: 100%;
+    }
+
+    .labfs-toolbar-actions {
+        width: 100%;
+    }
+
+    .labfs-button {
+        flex: 1;
+    }
+
+    .labfs-dialog--fullscreen .labfs-toolbar-actions {
+        display: grid;
+
+        grid-template-columns:
+            repeat(auto-fit,
+                minmax(110px, 1fr));
+    }
+
+    .labfs-footer-info>svg {
+        display: none;
+    }
+}
+
+
+/* ============================================================
+   SHORT LANDSCAPE SCREENS
+
+   Preserve more vertical space for
+   the actual practical activity.
+============================================================ */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .labfs-dialog--fullscreen .labfs-toolbar {
+        padding: 8px 12px;
+    }
+
+    .labfs-dialog--fullscreen .labfs-toolbar-text p {
+        display: none;
+    }
+
+    .labfs-dialog--fullscreen .labfs-toolbar-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .labfs-statusbar {
+        display: none;
+    }
+
+    .labfs-footer {
+        min-height: 32px;
+
+        padding: 6px 12px;
+    }
+
+    .labfs-dialog--fullscreen .labfs-workspace {
+        padding: 8px;
+    }
+}
+
+
+/* ============================================================
+   TOUCHSCREEN ACCESSIBILITY
+============================================================ */
+
+@media (pointer: coarse) {
+    .labfs-button {
+        min-height: 44px;
+    }
+
+    .labfs-footer-exit {
+        min-height: 40px;
+    }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+
+   Only disable wrapper animations.
+
+   Do not disable the actual laboratory
+   simulation animations.
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .labfs-button,
+    .labfs-footer-exit,
+    .labfs-error-dismiss {
+        transition: none !important;
+    }
+}

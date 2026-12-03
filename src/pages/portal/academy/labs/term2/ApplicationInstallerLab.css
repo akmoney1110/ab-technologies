@@ -1,0 +1,640 @@
+/* ============================================================
+   AB TECH BRIDGE ACADEMY
+   FORM 1 — TERM 2 — LESSON 9
+
+   APPLICATION INSTALLER LABORATORY
+   Virtual Software Management Centre
+   ============================================================ */
+
+/* ============================================================
+   1. ROOT LABORATORY
+   ============================================================ */
+
+.ai-lab {
+    --ai-ink: #e2e8f0;
+    --ai-muted: #a7b8cc;
+    --ai-line: #30435d;
+    --ai-panel: #15243a;
+
+    color: var(--ai-ink);
+    background: #0b1526;
+
+    border: 1px solid var(--ai-line);
+    border-radius: 18px;
+
+    padding: clamp(12px, 2vw, 24px);
+
+    font: inherit;
+    line-height: 1.55;
+
+    box-sizing: border-box;
+}
+
+.ai-lab * {
+    box-sizing: border-box;
+}
+
+.ai-lab h2,
+.ai-lab h3,
+.ai-lab h4,
+.ai-lab p {
+    margin: 0 0 12px;
+}
+
+.ai-lab h2 {
+    font-size: clamp(22px, 3vw, 34px);
+    line-height: 1.2;
+}
+
+.ai-lab h3 {
+    font-size: 19px;
+}
+
+.ai-lab h4 {
+    font-size: 16px;
+}
+
+.ai-lab small {
+    color: var(--ai-muted);
+    font-size: 12px;
+}
+
+/* ============================================================
+   2. LABORATORY HERO
+   ============================================================ */
+
+.ai-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    padding: 24px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(125deg,
+            #12356b,
+            #123e52 65%,
+            #12443c);
+
+    margin-bottom: 16px;
+}
+
+.ai-hero small {
+    letter-spacing: 0.08em;
+    color: #b8e5ff;
+}
+
+.ai-hero p {
+    margin: 0;
+    color: #c8e4f3;
+}
+
+/* ============================================================
+   3. PRACTICAL SCORE
+   ============================================================ */
+
+.ai-score {
+    display: grid;
+
+    text-align: center;
+
+    min-width: 110px;
+    padding: 12px;
+
+    background: #0b152680;
+    border-radius: 12px;
+}
+
+.ai-score strong {
+    font-size: 30px;
+    color: #7dd3fc;
+}
+
+.ai-score span {
+    font-size: 12px;
+}
+
+/* ============================================================
+   4. SYSTEM INFORMATION CARDS
+   ============================================================ */
+
+.ai-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.ai-stats>div {
+    display: grid;
+    gap: 5px;
+
+    background: var(--ai-panel);
+
+    border: 1px solid var(--ai-line);
+    border-radius: 10px;
+
+    padding: 12px;
+}
+
+/* ============================================================
+   5. PROGRESS INDICATORS
+   ============================================================ */
+
+.ai-lab progress {
+    width: 100%;
+    height: 9px;
+
+    accent-color: #38bdf8;
+}
+
+/* ============================================================
+   6. NAVIGATION TABS AND ACTIONS
+   ============================================================ */
+
+.ai-tabs,
+.ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 8px;
+    margin: 10px 0;
+}
+
+/* ============================================================
+   7. BUTTON SYSTEM
+   ============================================================ */
+
+.ai-lab button {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #e2e8f0;
+    background: #253c58;
+
+    border: 1px solid #48617d;
+    border-radius: 8px;
+
+    padding: 9px 13px;
+
+    cursor: pointer;
+
+    line-height: 1.35;
+    min-height: 36px;
+
+    white-space: normal;
+}
+
+.ai-lab button:hover:not(:disabled) {
+    background: #31547a;
+    border-color: #7dd3fc;
+}
+
+.ai-lab button[aria-pressed="true"] {
+    background: #075985;
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.ai-lab button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Keyboard accessibility */
+
+.ai-lab button:focus-visible,
+.ai-lab input:focus-visible,
+.ai-lab select:focus-visible,
+.ai-lab textarea:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 3px;
+}
+
+/* ============================================================
+   8. MAIN LABORATORY LAYOUT
+   ============================================================ */
+
+.ai-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) minmax(220px, 285px);
+
+    gap: 14px;
+}
+
+.ai-layout main,
+.ai-layout aside {
+    min-width: 0;
+}
+
+/* ============================================================
+   9. LABORATORY PANELS
+   ============================================================ */
+
+.ai-panel {
+    background: var(--ai-panel);
+
+    border: 1px solid var(--ai-line);
+    border-radius: 12px;
+
+    padding: clamp(12px, 2vw, 20px);
+
+    margin-bottom: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.ai-controls {
+    border: 0;
+
+    padding: 0;
+    margin: 0;
+
+    min-width: 0;
+}
+
+.ai-mode {
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #7dd3fc;
+
+    margin-right: auto;
+}
+
+/* ============================================================
+   10. VIRTUAL SOFTWARE STORE
+   ============================================================ */
+
+.ai-apps {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 9px;
+    margin: 14px 0;
+}
+
+.ai-apps button {
+    display: grid;
+
+    gap: 6px;
+
+    text-align: left;
+
+    padding: 12px;
+    min-width: 0;
+}
+
+.ai-icon {
+    font-size: 30px;
+}
+
+.ai-apps small {
+    font-weight: 400;
+}
+
+/* ============================================================
+   11. SOFTWARE REQUIREMENTS
+   ============================================================ */
+
+.ai-spec {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.ai-spec span {
+    display: grid;
+
+    gap: 3px;
+
+    background: #0d1b2d;
+
+    padding: 10px;
+    border-radius: 8px;
+
+    font-size: 12px;
+    color: var(--ai-muted);
+}
+
+.ai-spec b {
+    color: var(--ai-ink);
+    font-size: 14px;
+}
+
+/* ============================================================
+   12. INFORMATION, SECURITY AND WARNING PANELS
+   ============================================================ */
+
+.ai-inset,
+.ai-warning,
+.ai-good {
+    padding: 13px;
+
+    border-radius: 9px;
+    margin: 12px 0;
+
+    border: 1px solid var(--ai-line);
+
+    background: #0d1b2d;
+}
+
+/* Security warnings */
+
+.ai-warning {
+    background: #39291b;
+    border-color: #94632c;
+    color: #fde6b5;
+}
+
+/* Successful operations */
+
+.ai-good {
+    background: #12382f;
+    border-color: #27775e;
+    color: #a7f3d0;
+}
+
+/* ============================================================
+   13. FORM LABELS
+   ============================================================ */
+
+.ai-lab label {
+    display: block;
+
+    margin: 10px 0;
+
+    color: var(--ai-ink);
+    font-size: 14px;
+}
+
+/* ============================================================
+   14. TEXT INPUTS, SELECTS AND TEXTAREAS
+   ============================================================ */
+
+.ai-lab input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+.ai-lab textarea,
+.ai-lab select {
+    display: block;
+
+    width: 100%;
+
+    background: #0b1526;
+
+    border: 1px solid #48617d;
+    border-radius: 8px;
+
+    color: var(--ai-ink);
+
+    padding: 10px;
+
+    font: inherit;
+
+    margin: 6px 0 12px;
+}
+
+/* Checkboxes and radio buttons */
+
+.ai-lab input[type="checkbox"],
+.ai-lab input[type="radio"] {
+    accent-color: #38bdf8;
+    margin-right: 9px;
+}
+
+/* ============================================================
+   15. PRACTICAL MISSION CHECKLIST
+   ============================================================ */
+
+.ai-task {
+    display: flex;
+
+    gap: 9px;
+
+    padding: 9px 0;
+
+    border-bottom: 1px solid var(--ai-line);
+
+    font-size: 13px;
+}
+
+.ai-task span {
+    color: #94a3b8;
+}
+
+.ai-task.complete span {
+    color: #6ee7b7;
+}
+
+/* ============================================================
+   16. SYSTEM EVENT LOG
+   ============================================================ */
+
+.ai-log {
+    max-height: 230px;
+
+    overflow: auto;
+
+    font-size: 12px;
+    color: var(--ai-muted);
+}
+
+.ai-log p {
+    padding: 7px 0;
+
+    border-bottom: 1px solid var(--ai-line);
+
+    margin: 0;
+}
+
+/* ============================================================
+   17. LABORATORY STATUS MESSAGES
+   ============================================================ */
+
+.ai-status {
+    background: #102e45;
+
+    border: 1px solid #285576;
+    border-radius: 9px;
+
+    padding: 12px;
+
+    color: #bae6fd;
+    font-size: 14px;
+}
+
+/* ============================================================
+   18. KNOWLEDGE ASSESSMENT
+   ============================================================ */
+
+.ai-question {
+    border: 1px solid var(--ai-line);
+    border-radius: 9px;
+
+    padding: 12px;
+    margin: 15px 0;
+
+    min-width: 0;
+}
+
+.ai-question legend {
+    font-weight: 600;
+
+    padding: 0 5px;
+}
+
+/* ============================================================
+   19. EXPANDABLE LEARNING CONTENT
+   ============================================================ */
+
+.ai-lab details {
+    border-bottom: 1px solid var(--ai-line);
+
+    padding: 12px 0;
+}
+
+.ai-lab summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.ai-lab details p {
+    margin: 8px 0;
+}
+
+/* ============================================================
+   20. MATH TOOLKIT APPLICATION
+   ============================================================ */
+
+.ai-calc {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 6px;
+}
+
+.ai-calc-output {
+    display: block;
+
+    background: #050b15;
+
+    padding: 15px;
+
+    text-align: right;
+    font-size: 25px;
+
+    margin-bottom: 10px;
+
+    border-radius: 8px;
+}
+
+/* ============================================================
+   21. CREATIVE PAINT APPLICATION
+   ============================================================ */
+
+.ai-paint {
+    display: grid;
+
+    grid-template-columns: repeat(8, 1fr);
+
+    gap: 3px;
+    margin: 12px 0;
+}
+
+.ai-paint button {
+    padding: 0;
+
+    min-height: 28px;
+    aspect-ratio: 1;
+
+    border-radius: 3px;
+}
+
+/* ============================================================
+   22. SCHOOL NOTES APPLICATION
+   ============================================================ */
+
+.ai-lab textarea {
+    resize: vertical;
+}
+
+/* ============================================================
+   23. COMPLETED OR DISABLED LABORATORY
+   ============================================================ */
+
+.ai-lab fieldset:disabled {
+    opacity: 0.8;
+}
+
+/* ============================================================
+   24. TABLET RESPONSIVENESS
+   ============================================================ */
+
+@media (max-width: 850px) {
+
+    .ai-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .ai-apps {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+/* ============================================================
+   25. MOBILE RESPONSIVENESS
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .ai-hero {
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 15px;
+    }
+
+    .ai-apps,
+    .ai-spec {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-lab button {
+        font-size: 12px;
+    }
+
+    .ai-stats {
+        gap: 6px;
+    }
+
+    .ai-stats>div {
+        padding: 8px;
+    }
+
+}
+
+/* ============================================================
+   END — APPLICATION INSTALLER LABORATORY
+   ============================================================ */

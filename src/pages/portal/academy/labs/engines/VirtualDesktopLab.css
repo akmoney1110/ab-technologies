@@ -1,0 +1,2029 @@
+/* ==========================================================
+   AB VIRTUAL OS LABORATORY
+   ========================================================== */
+
+.vd-lab {
+    --vd-bg: #020617;
+    --vd-panel: #0f172a;
+    --vd-panel-alt: #111c30;
+    --vd-border: #243247;
+    --vd-text: #e2e8f0;
+    --vd-muted: #94a3b8;
+    --vd-primary: #38bdf8;
+    --vd-success: #34d399;
+    --vd-danger: #fb7185;
+
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    color: var(--vd-text);
+    background: var(--vd-bg);
+    border: 1px solid var(--vd-border);
+    border-radius: 20px;
+    overflow: hidden;
+    font-family: inherit;
+    container-type: inline-size;
+}
+
+.vd-lab *,
+.vd-lab *::before,
+.vd-lab *::after {
+    box-sizing: border-box;
+}
+
+.vd-lab button,
+.vd-lab input,
+.vd-lab textarea {
+    font: inherit;
+}
+
+.vd-lab button {
+    cursor: pointer;
+    transition:
+        background 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease,
+        opacity 160ms ease;
+}
+
+.vd-lab button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.vd-lab button:focus-visible,
+.vd-lab input:focus-visible,
+.vd-lab textarea:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+.vd-lab h1,
+.vd-lab h2,
+.vd-lab h3,
+.vd-lab h4,
+.vd-lab p {
+    margin: 0;
+}
+
+/* ==========================================================
+   LAB HEADER
+   ========================================================== */
+
+.vd-lab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 26px;
+    background:
+        radial-gradient(circle at top right,
+            rgba(14, 165, 233, 0.12),
+            transparent 45%),
+        #0f172a;
+    border-bottom: 1px solid var(--vd-border);
+}
+
+.vd-header-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.vd-header-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #38bdf8;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 18px;
+}
+
+.vd-eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    color: #38bdf8;
+    margin-bottom: 7px;
+}
+
+.vd-lab-header h1 {
+    font-size: clamp(20px, 3vw, 29px);
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+
+.vd-lab-header p {
+    margin-top: 7px;
+    color: var(--vd-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.vd-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.vd-progress-ring {
+    position: relative;
+    width: 56px;
+    height: 56px;
+}
+
+.vd-progress-ring svg {
+    width: 100%;
+    height: 100%;
+}
+
+.vd-progress-ring strong {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    color: #7dd3fc;
+}
+
+.vd-reset-button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 13px;
+    color: #cbd5e1;
+    background: #172033;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.vd-reset-button:hover {
+    background: #263449;
+}
+
+/* ==========================================================
+   SECTION NAVIGATION
+   ========================================================== */
+
+.vd-section-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: #0b1220;
+    border-bottom: 1px solid var(--vd-border);
+    overflow-x: auto;
+}
+
+.vd-section-tabs button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 10px;
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.vd-section-tabs button:hover {
+    background: #172033;
+    color: #f8fafc;
+}
+
+.vd-section-tabs button.active {
+    color: #7dd3fc;
+    background: rgba(14, 165, 233, 0.12);
+    border-color: rgba(56, 189, 248, 0.22);
+}
+
+/* ==========================================================
+   MAIN LAYOUT
+   ========================================================== */
+
+.vd-lab-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 285px;
+    gap: 18px;
+    padding: 20px;
+    align-items: start;
+}
+
+.vd-main-content {
+    min-width: 0;
+}
+
+/* ==========================================================
+   ACTIVITY CHECKLIST
+   ========================================================== */
+
+.vd-checklist {
+    padding: 18px;
+    border: 1px solid var(--vd-border);
+    background: #0f172a;
+    border-radius: 15px;
+}
+
+.vd-checklist-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.vd-checklist-heading h3 {
+    font-size: 16px;
+    letter-spacing: -0.3px;
+}
+
+.vd-count {
+    padding: 5px 9px;
+    background: #1e293b;
+    color: #cbd5e1;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vd-progress-track {
+    height: 6px;
+    background: #1e293b;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0;
+}
+
+.vd-progress-track>div {
+    height: 100%;
+    background: linear-gradient(90deg,
+            #0284c7,
+            #34d399);
+    border-radius: inherit;
+    transition: width 300ms ease;
+}
+
+.vd-task-list {
+    display: grid;
+    gap: 8px;
+}
+
+.vd-task {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 9px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #64748b;
+}
+
+.vd-task>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.vd-task strong {
+    display: block;
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.vd-task small {
+    display: block;
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 10px;
+}
+
+.vd-task.completed {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.06);
+    border-color: rgba(52, 211, 153, 0.12);
+}
+
+.vd-task.completed strong {
+    color: #a7f3d0;
+}
+
+.vd-assessment-progress {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-top: 18px;
+    margin-top: 16px;
+    border-top: 1px solid #243247;
+    color: #a78bfa;
+}
+
+.vd-assessment-progress strong {
+    display: block;
+    font-size: 12px;
+    color: #ddd6fe;
+}
+
+.vd-assessment-progress small {
+    display: block;
+    margin-top: 5px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.vd-ready {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    background: rgba(16, 185, 129, 0.08);
+    color: #34d399;
+}
+
+.vd-ready>svg {
+    flex-shrink: 0;
+}
+
+.vd-ready strong {
+    display: block;
+    font-size: 13px;
+}
+
+.vd-ready p {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #a7f3d0;
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   VIRTUAL MONITOR
+   ========================================================== */
+
+.vd-monitor {
+    overflow: hidden;
+    background: #080d17;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.vd-monitor-top {
+    min-height: 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    border-bottom: 1px solid #243247;
+    background: #111827;
+}
+
+.vd-monitor-top>div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vd-monitor-top strong {
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.vd-monitor-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #64748b;
+}
+
+.vd-monitor-led.on {
+    background: #34d399;
+    box-shadow: 0 0 12px #34d399;
+}
+
+.vd-power-button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.vd-power-button.powered {
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.3);
+}
+
+.vd-power-button:hover {
+    background: #334155;
+}
+
+.vd-screen {
+    position: relative;
+    height: clamp(580px, 70vh, 780px);
+    background: #01040a;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.vd-monitor-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 15px;
+    background: #111827;
+    color: #64748b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+/* ==========================================================
+   POWER OFF AND BOOT SCREENS
+   ========================================================== */
+
+.vd-powered-off,
+.vd-boot-screen {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 17px;
+    background:
+        radial-gradient(circle at center,
+            rgba(30, 64, 175, 0.12),
+            transparent 60%),
+        #01040a;
+}
+
+.vd-powered-off>svg {
+    color: #334155;
+}
+
+.vd-powered-off h2,
+.vd-boot-screen h2 {
+    font-size: 23px;
+    color: #e2e8f0;
+}
+
+.vd-powered-off p,
+.vd-boot-screen p {
+    max-width: 350px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.vd-os-logo {
+    display: grid;
+    place-items: center;
+    width: 74px;
+    height: 74px;
+    border-radius: 20px;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: #e0f2fe;
+    background: linear-gradient(135deg,
+            #0ea5e9,
+            #1d4ed8);
+    box-shadow: 0 12px 40px rgba(14, 165, 233, 0.3);
+}
+
+.vd-boot-progress {
+    position: relative;
+    width: 200px;
+    height: 5px;
+    background: #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.vd-boot-progress span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: #38bdf8;
+    animation: vd-boot-loading 1s infinite ease-in-out;
+}
+
+@keyframes vd-boot-loading {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(350%);
+    }
+}
+
+/* ==========================================================
+   DESKTOP
+   ========================================================== */
+
+.vd-desktop,
+.vd-desktop-brightness {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.vd-desktop-brightness {
+    isolation: isolate;
+}
+
+.vd-desktop-brand {
+    position: absolute;
+    inset: 0 0 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    pointer-events: none;
+    color: white;
+    text-align: center;
+}
+
+.vd-desktop-brand .vd-os-logo {
+    width: 100px;
+    height: 100px;
+    font-size: 45px;
+    border-radius: 28px;
+}
+
+.vd-desktop-brand h2 {
+    font-size: 28px;
+    letter-spacing: -1px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.vd-desktop-brand p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #cbd5e1;
+}
+
+.vd-desktop-icons {
+    position: absolute;
+    top: 18px;
+    left: 12px;
+    bottom: 65px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 90px;
+    z-index: 2;
+    overflow-y: auto;
+}
+
+.vd-desktop-shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 5px;
+    background: transparent;
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.vd-desktop-shortcut:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.vd-desktop-shortcut>span:last-child {
+    font-size: 11px;
+    line-height: 1.4;
+    text-shadow: 0 2px 4px #000;
+}
+
+.vd-app-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    color: var(--app-color);
+    background: color-mix(in srgb,
+            var(--app-color) 18%,
+            #0f172a);
+    border: 1px solid color-mix(in srgb,
+            var(--app-color) 30%,
+            transparent);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* ==========================================================
+   TASKBAR
+   ========================================================== */
+
+.vd-taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    z-index: 60;
+}
+
+.vd-start-button {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 10px;
+}
+
+.vd-start-button:hover,
+.vd-start-button.selected {
+    background: rgba(56, 189, 248, 0.25);
+}
+
+.vd-taskbar-apps {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.vd-taskbar-app {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 38px;
+    color: #cbd5e1;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 8px;
+}
+
+.vd-taskbar-app:hover,
+.vd-taskbar-app.active {
+    background: #334155;
+}
+
+.vd-taskbar-app.open::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 35%;
+    width: 30%;
+    height: 2px;
+    border-radius: 4px;
+    background: #38bdf8;
+}
+
+.vd-system-tray {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    color: #cbd5e1;
+}
+
+.vd-clock {
+    text-align: right;
+}
+
+.vd-clock strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.vd-clock small {
+    display: block;
+    font-size: 9px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+/* ==========================================================
+   START MENU
+   ========================================================== */
+
+.vd-start-menu {
+    position: absolute;
+    left: 12px;
+    bottom: 65px;
+    width: min(300px, calc(100% - 24px));
+    padding: 16px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
+    color: #e2e8f0;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    z-index: 70;
+}
+
+.vd-start-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #334155;
+}
+
+.vd-start-header .vd-os-logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    font-size: 20px;
+    letter-spacing: -1px;
+}
+
+.vd-start-header strong {
+    display: block;
+    font-size: 14px;
+}
+
+.vd-start-header small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.vd-start-menu h4 {
+    font-size: 11px;
+    color: #94a3b8;
+    margin: 15px 0 8px;
+}
+
+.vd-start-menu>button,
+.vd-start-footer button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #e2e8f0;
+    text-align: left;
+    font-size: 13px;
+}
+
+.vd-start-menu>button:hover,
+.vd-start-footer button:hover {
+    background: #263449;
+}
+
+.vd-start-menu .vd-app-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+}
+
+.vd-start-footer {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #334155;
+}
+
+/* ==========================================================
+   APPLICATION WINDOWS
+   ========================================================== */
+
+.vd-window {
+    --window-bg: #0f172a;
+    --window-panel: #172033;
+    --window-border: #334155;
+    --window-text: #e2e8f0;
+    --window-muted: #94a3b8;
+
+    position: absolute;
+    top: calc(24px + var(--window-offset));
+    left: calc(110px + var(--window-offset));
+    right: 18px;
+    bottom: 70px;
+
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--window-bg);
+    color: var(--window-text);
+    border: 1px solid var(--window-border);
+    border-radius: 13px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.vd-window.active {
+    border-color: #38bdf8;
+}
+
+.vd-window.maximized {
+    inset: 0 0 53px;
+    border-radius: 0;
+    border: none;
+}
+
+.vd-window-calculator:not(.maximized) {
+    max-width: 380px;
+}
+
+.vd-window-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    min-height: 43px;
+    padding-left: 14px;
+    background: var(--window-panel);
+    border-bottom: 1px solid var(--window-border);
+}
+
+.vd-window-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.vd-window-title>svg {
+    color: #38bdf8;
+}
+
+.vd-window-controls {
+    display: flex;
+    align-items: stretch;
+    align-self: stretch;
+}
+
+.vd-window-controls button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    border: none;
+    color: var(--window-muted);
+    background: transparent;
+}
+
+.vd-window-controls button:hover {
+    background: rgba(148, 163, 184, 0.18);
+}
+
+.vd-window-controls .vd-window-close:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.vd-window-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.vd-light-theme,
+.vd-screen.light-theme .vd-window {
+    --window-bg: #f8fafc;
+    --window-panel: #e2e8f0;
+    --window-border: #cbd5e1;
+    --window-text: #0f172a;
+    --window-muted: #475569;
+}
+
+.vd-screen.light-theme .vd-taskbar {
+    background: rgba(226, 232, 240, 0.95);
+}
+
+.vd-screen.light-theme .vd-taskbar-app,
+.vd-screen.light-theme .vd-system-tray {
+    color: #334155;
+}
+
+.vd-screen.light-theme .vd-taskbar-app:hover,
+.vd-screen.light-theme .vd-taskbar-app.active {
+    background: #cbd5e1;
+}
+
+/* ==========================================================
+   SHARED APPLICATION CONTROLS
+   ========================================================== */
+
+.vd-app-instruction {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 9px;
+    background: rgba(14, 165, 233, 0.08);
+    color: #38bdf8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.vd-app-instruction>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.vd-app-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.vd-app-toolbar button,
+.vd-secondary-button,
+.vd-primary-button,
+.vd-danger-button,
+.vd-studied-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 9px 13px;
+    border: 1px solid var(--window-border, #334155);
+    background: var(--window-panel, #1e293b);
+    color: var(--window-text, #e2e8f0);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vd-app-toolbar button:hover,
+.vd-secondary-button:hover {
+    border-color: #64748b;
+}
+
+.vd-primary-button,
+.vd-app-toolbar .vd-primary-button {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #fff;
+}
+
+.vd-primary-button:hover {
+    background: #0369a1;
+}
+
+.vd-danger-button,
+.vd-app-toolbar .vd-danger-button {
+    color: #fb7185;
+    background: rgba(244, 63, 94, 0.1);
+    border-color: rgba(244, 63, 94, 0.25);
+}
+
+.vd-danger-button:hover {
+    background: rgba(244, 63, 94, 0.2);
+}
+
+.vd-studied-button {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(52, 211, 153, 0.2);
+}
+
+.vd-field {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.vd-field>span {
+    color: var(--window-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vd-field input,
+.vd-inline-dialog input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--window-border);
+    border-radius: 8px;
+    background: var(--window-bg);
+    color: var(--window-text);
+    font-size: 13px;
+    outline: none;
+}
+
+/* ==========================================================
+   CALCULATOR
+   ========================================================== */
+
+.vd-calculator-display {
+    display: grid;
+    gap: 10px;
+    padding: 17px;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    margin-bottom: 13px;
+}
+
+.vd-calculator-display input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    text-align: right;
+    outline: none;
+    font-size: 18px;
+}
+
+.vd-calculator-display strong {
+    font-size: clamp(25px, 4vw, 37px);
+    text-align: right;
+    color: #f8fafc;
+    overflow-wrap: anywhere;
+}
+
+.vd-calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.vd-calculator-key {
+    min-height: 48px;
+    background: var(--window-panel);
+    color: var(--window-text);
+    border: 1px solid var(--window-border);
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.vd-calculator-key:hover {
+    border-color: #38bdf8;
+}
+
+.vd-calculator-key.operator {
+    color: #38bdf8;
+    background: rgba(14, 165, 233, 0.1);
+}
+
+.vd-calculator-key.equals {
+    background: #0284c7;
+    color: white;
+    border-color: #0284c7;
+    grid-row: span 2;
+}
+
+.vd-calculator-key.zero {
+    grid-column: span 2;
+}
+
+.vd-history {
+    margin-top: 18px;
+    padding-top: 13px;
+    border-top: 1px solid var(--window-border);
+}
+
+.vd-history h4 {
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: var(--window-muted);
+}
+
+.vd-history>div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    font-size: 12px;
+    color: var(--window-text);
+}
+
+/* ==========================================================
+   TEXT EDITOR
+   ========================================================== */
+
+.vd-editor-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.vd-text-editor {
+    display: block;
+    width: 100%;
+    flex: 1;
+    min-height: 240px;
+    resize: vertical;
+    padding: 16px;
+    border: 1px solid var(--window-border);
+    border-radius: 10px;
+    background: var(--window-bg);
+    color: var(--window-text);
+    font-family: ui-monospace, monospace !important;
+    font-size: 14px;
+    line-height: 1.8;
+    outline: none;
+}
+
+.vd-text-editor::placeholder {
+    color: var(--window-muted);
+}
+
+.vd-editor-status {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    margin-top: 10px;
+    border-top: 1px solid var(--window-border);
+    color: var(--window-muted);
+    font-size: 11px;
+}
+
+/* ==========================================================
+   FILE MANAGER
+   ========================================================== */
+
+.vd-file-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px;
+    margin-bottom: 13px;
+    border-radius: 8px;
+    border: 1px solid var(--window-border);
+    background: var(--window-panel);
+    color: var(--window-muted);
+    font-size: 11px;
+}
+
+.vd-file-location strong {
+    color: var(--window-text);
+}
+
+.vd-file-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    margin-bottom: 14px;
+    background: var(--window-bg);
+    border: 1px solid var(--window-border);
+    border-radius: 8px;
+    color: var(--window-muted);
+}
+
+.vd-file-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--window-text);
+    outline: none;
+    font-size: 12px;
+}
+
+.vd-files-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,
+            minmax(105px, 1fr));
+    gap: 10px;
+}
+
+.vd-file-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 125px;
+    padding: 13px 7px;
+    border: 1px solid var(--window-border);
+    border-radius: 10px;
+    background: var(--window-panel);
+    color: #38bdf8;
+    text-align: center;
+}
+
+.vd-file-item strong {
+    max-width: 100%;
+    color: var(--window-text);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.vd-file-item small {
+    color: var(--window-muted);
+    font-size: 10px;
+}
+
+.vd-file-item:hover,
+.vd-file-item.selected {
+    border-color: #38bdf8;
+    background: rgba(14, 165, 233, 0.1);
+}
+
+.vd-inline-dialog {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid var(--window-border);
+    border-radius: 10px;
+    background: var(--window-panel);
+}
+
+.vd-inline-dialog strong {
+    font-size: 13px;
+}
+
+.vd-inline-dialog p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--window-muted);
+}
+
+.vd-inline-dialog .vd-app-toolbar {
+    margin: 0;
+}
+
+.vd-empty {
+    display: grid;
+    place-items: center;
+    gap: 12px;
+    padding: 40px 15px;
+    color: var(--window-muted);
+    font-size: 13px;
+}
+
+/* ==========================================================
+   SYSTEM SETTINGS
+   ========================================================== */
+
+.vd-setting-section {
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--window-border);
+    border-radius: 11px;
+    background: var(--window-panel);
+}
+
+.vd-setting-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.vd-setting-section h3 svg {
+    color: #38bdf8;
+}
+
+.vd-setting-section p,
+.vd-setting-section small {
+    color: var(--window-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.vd-wallpaper-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.vd-wallpaper-option {
+    display: grid;
+    gap: 8px;
+    padding: 7px;
+    background: var(--window-bg);
+    border: 1px solid var(--window-border);
+    border-radius: 10px;
+    color: var(--window-text);
+    text-align: left;
+}
+
+.vd-wallpaper-option.selected {
+    border-color: #38bdf8;
+}
+
+.vd-wallpaper-preview {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 6px;
+}
+
+.vd-wallpaper-preview svg {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    color: white;
+}
+
+.vd-wallpaper-option strong {
+    font-size: 11px;
+    padding: 2px 4px;
+}
+
+.vd-range-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0 8px;
+    font-size: 12px;
+    color: var(--window-muted);
+}
+
+.vd-range-heading strong {
+    color: #38bdf8;
+}
+
+.vd-setting-section input[type="range"] {
+    width: 100%;
+    accent-color: #0ea5e9;
+    cursor: pointer;
+}
+
+.vd-theme-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.vd-theme-options button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid var(--window-border);
+    background: var(--window-bg);
+    color: var(--window-text);
+    font-size: 12px;
+}
+
+.vd-theme-options button.selected {
+    border-color: #38bdf8;
+    color: #38bdf8;
+}
+
+.vd-system-information {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    background: rgba(14, 165, 233, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 11px;
+    color: #38bdf8;
+}
+
+.vd-system-information strong {
+    font-size: 14px;
+}
+
+.vd-system-information p {
+    margin-top: 5px;
+    color: var(--window-text);
+    font-size: 12px;
+}
+
+.vd-system-information small {
+    display: block;
+    margin-top: 5px;
+    color: var(--window-muted);
+    font-size: 11px;
+}
+
+/* ==========================================================
+   LEARNING SECTION
+   ========================================================== */
+
+.vd-learning-section,
+.vd-assessment {
+    padding: 22px;
+    background: #0f172a;
+    border: 1px solid #243247;
+    border-radius: 15px;
+}
+
+.vd-section-intro {
+    margin-bottom: 22px;
+}
+
+.vd-section-intro h2 {
+    font-size: 23px;
+    letter-spacing: -0.6px;
+    color: #f1f5f9;
+}
+
+.vd-section-intro p {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.8;
+}
+
+.vd-concept-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.vd-concept-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid #243247;
+    border-radius: 13px;
+    background: #111c30;
+}
+
+.vd-concept-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    background: rgba(14, 165, 233, 0.1);
+    border-radius: 12px;
+}
+
+.vd-concept-card h3 {
+    font-size: 16px;
+    color: #e2e8f0;
+}
+
+.vd-concept-card p {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.vd-example-list {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    background: #0b1220;
+    border-radius: 9px;
+    margin-top: auto;
+}
+
+.vd-example-list strong {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.vd-example-list span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.vd-example-list svg {
+    color: #34d399;
+    flex-shrink: 0;
+}
+
+.vd-relationship {
+    padding: 20px;
+    margin-top: 20px;
+    background: #0b1220;
+    border: 1px solid #243247;
+    border-radius: 13px;
+}
+
+.vd-relationship h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.vd-relationship-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.vd-relationship-flow>div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    min-width: 110px;
+    flex: 1;
+    padding: 16px 10px;
+    background: #172033;
+    border: 1px solid #334155;
+    border-radius: 11px;
+    color: #38bdf8;
+    text-align: center;
+}
+
+.vd-relationship-flow>svg {
+    color: #64748b;
+}
+
+.vd-relationship-flow strong {
+    font-size: 11px;
+    color: #e2e8f0;
+}
+
+.vd-relationship-flow small {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+/* ==========================================================
+   ASSESSMENT
+   ========================================================== */
+
+.vd-question-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.vd-question-navigation button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 43px;
+    height: 42px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    background: #172033;
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.vd-question-navigation button.answered {
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.3);
+}
+
+.vd-question-navigation button.active {
+    color: #7dd3fc;
+    background: rgba(14, 165, 233, 0.12);
+    border-color: #38bdf8;
+}
+
+.vd-question-card {
+    padding: 22px;
+    background: #111c30;
+    border: 1px solid #334155;
+    border-radius: 13px;
+}
+
+.vd-question-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.vd-question-card h3 {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #f1f5f9;
+    margin-bottom: 20px;
+}
+
+.vd-question-options {
+    display: grid;
+    gap: 12px;
+}
+
+.vd-answer-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    background: #0b1220;
+    border: 1px solid #334155;
+    border-radius: 11px;
+    color: #cbd5e1;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.vd-option-letter {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 31px;
+    height: 31px;
+    background: #1e293b;
+    border-radius: 8px;
+    color: #94a3b8;
+    font-weight: 750;
+}
+
+.vd-answer-option>span:nth-child(2) {
+    flex: 1;
+}
+
+.vd-answer-option>svg {
+    flex-shrink: 0;
+    color: #64748b;
+}
+
+.vd-answer-option:hover {
+    border-color: #64748b;
+}
+
+.vd-answer-option.selected {
+    background: rgba(14, 165, 233, 0.1);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+}
+
+.vd-answer-option.selected .vd-option-letter {
+    color: white;
+    background: #0284c7;
+}
+
+.vd-answer-option.selected>svg {
+    color: #38bdf8;
+}
+
+.vd-question-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.vd-question-footer>span {
+    font-size: 11px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.vd-information,
+.vd-review-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 10px;
+    color: #7dd3fc;
+    background: rgba(14, 165, 233, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.vd-information {
+    margin-top: 18px;
+}
+
+.vd-information svg,
+.vd-review-notice svg {
+    flex-shrink: 0;
+}
+
+.vd-review-notice {
+    margin: 16px 20px 0;
+}
+
+/* ==========================================================
+   NOTIFICATIONS AND RESET
+   ========================================================== */
+
+.vd-notification {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    max-width: calc(100% - 40px);
+    padding: 15px 17px;
+    border-radius: 12px;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: #052e26;
+    color: #a7f3d0;
+    font-size: 13px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.vd-notification.error {
+    background: #450a0a;
+    border-color: rgba(248, 113, 113, 0.35);
+    color: #fecaca;
+}
+
+.vd-notification>svg {
+    flex-shrink: 0;
+}
+
+.vd-notification button {
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: inherit;
+    margin-left: 8px;
+}
+
+.vd-reset-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 150;
+}
+
+.vd-reset-dialog {
+    display: grid;
+    gap: 15px;
+    width: min(100%, 420px);
+    padding: 25px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 17px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+}
+
+.vd-reset-dialog>svg {
+    color: #fb7185;
+}
+
+.vd-reset-dialog h3 {
+    font-size: 21px;
+}
+
+.vd-reset-dialog p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.vd-reset-dialog .vd-app-toolbar {
+    justify-content: flex-end;
+    margin: 0;
+}
+
+/* ==========================================================
+   RESPONSIVE LABORATORY
+   ========================================================== */
+
+@container (max-width: 1050px) {
+    .vd-lab-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .vd-task-list {
+        grid-template-columns: repeat(2,
+                minmax(0, 1fr));
+    }
+
+    .vd-screen {
+        height: clamp(580px, 70vh, 780px);
+    }
+}
+
+@container (max-width: 700px) {
+    .vd-lab-header {
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .vd-header-content {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .vd-header-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+    }
+
+    .vd-header-icon svg {
+        width: 24px;
+    }
+
+    .vd-lab-header h1 {
+        font-size: 21px;
+    }
+
+    .vd-header-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .vd-lab-layout {
+        padding: 12px;
+        gap: 13px;
+    }
+
+    .vd-section-tabs {
+        padding: 10px;
+    }
+
+    .vd-section-tabs button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .vd-window {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        bottom: 65px;
+    }
+
+    .vd-window-calculator:not(.maximized) {
+        max-width: none;
+    }
+
+    .vd-window.maximized {
+        inset: 0 0 53px;
+    }
+
+    .vd-concept-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vd-learning-section,
+    .vd-assessment {
+        padding: 16px;
+    }
+
+    .vd-question-card {
+        padding: 16px;
+    }
+}
+
+@container (max-width: 440px) {
+    .vd-task-list {
+        grid-template-columns: 1fr;
+    }
+
+    .vd-monitor-top {
+        padding: 9px;
+    }
+
+    .vd-monitor-top strong {
+        font-size: 10px;
+    }
+
+    .vd-power-button {
+        font-size: 10px;
+        padding: 7px;
+    }
+
+    .vd-taskbar {
+        gap: 5px;
+        padding: 6px;
+    }
+
+    .vd-taskbar-app,
+    .vd-start-button {
+        width: 32px;
+    }
+
+    .vd-taskbar-apps {
+        gap: 2px;
+    }
+
+    .vd-system-tray {
+        gap: 5px;
+    }
+
+    .vd-system-tray>svg {
+        display: none;
+    }
+
+    .vd-clock strong {
+        font-size: 10px;
+    }
+
+    .vd-clock small {
+        font-size: 8px;
+    }
+
+    .vd-desktop-brand {
+        padding-left: 70px;
+    }
+
+    .vd-desktop-brand h2 {
+        font-size: 22px;
+    }
+
+    .vd-desktop-brand .vd-os-logo {
+        width: 75px;
+        height: 75px;
+        font-size: 33px;
+    }
+
+    .vd-window-content {
+        padding: 11px;
+    }
+
+    .vd-question-footer {
+        flex-wrap: wrap;
+    }
+
+    .vd-question-footer>span {
+        order: -1;
+        width: 100%;
+    }
+
+    .vd-answer-option {
+        padding: 10px;
+        gap: 9px;
+        font-size: 12px;
+    }
+
+    .vd-question-card h3 {
+        font-size: 16px;
+    }
+
+    .vd-relationship-flow {
+        flex-direction: column;
+    }
+
+    .vd-relationship-flow>div {
+        width: 100%;
+    }
+
+    .vd-relationship-flow>svg {
+        transform: rotate(90deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vd-lab *,
+    .vd-lab *::before,
+    .vd-lab *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

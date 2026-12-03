@@ -1,0 +1,1013 @@
+/* ============================================================
+   AB TECH BRIDGE ACADEMY
+   MOBILE DEVICE 3D HARDWARE EXPLORER
+============================================================ */
+
+.md3d-viewer {
+    --md3d-bg: #07111f;
+    --md3d-panel: #101c2e;
+    --md3d-border: #293b52;
+    --md3d-text: #e2e8f0;
+    --md3d-muted: #94a3b8;
+    --md3d-accent: #38bdf8;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow: hidden;
+
+    border: 1px solid var(--md3d-border);
+    border-radius: 22px;
+
+    background: var(--md3d-panel);
+    color: var(--md3d-text);
+
+    container-type: inline-size;
+}
+
+.md3d-viewer *,
+.md3d-viewer *::before,
+.md3d-viewer *::after {
+    box-sizing: border-box;
+}
+
+.md3d-viewer button {
+    font: inherit;
+    touch-action: manipulation;
+}
+
+.md3d-viewer button:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+.md3d-viewer button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.md3d-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+
+    padding: 19px;
+
+    border-bottom:
+        1px solid var(--md3d-border);
+
+    background:
+        linear-gradient(135deg,
+            #17263c,
+            #101a2b);
+}
+
+.md3d-header>div {
+    min-width: 0;
+}
+
+.md3d-eyebrow {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #7dd3fc;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.md3d-header h3 {
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.md3d-header p {
+    margin: 7px 0 0;
+
+    color: var(--md3d-muted);
+
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.md3d-icon-button {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border: 1px solid #475569;
+    border-radius: 10px;
+
+    background: #1e293b;
+    color: #cbd5e1;
+
+    cursor: pointer;
+}
+
+.md3d-icon-button:hover {
+    border-color: #38bdf8;
+
+    background: #0c4a6e;
+    color: #e0f2fe;
+}
+
+
+/* ============================================================
+   VIEW SELECTION
+============================================================ */
+
+.md3d-view-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    padding: 12px;
+
+    border-bottom:
+        1px solid var(--md3d-border);
+
+    background: #0b1525;
+}
+
+.md3d-view-tab {
+    flex: 1;
+
+    min-width: 55px;
+    min-height: 34px;
+
+    padding: 8px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: #172338;
+    color: #94a3b8;
+
+    font-size: 11px !important;
+    font-weight: 700 !important;
+
+    cursor: pointer;
+
+    transition:
+        background .18s ease,
+        border-color .18s ease,
+        color .18s ease;
+}
+
+.md3d-view-tab:hover {
+    border-color: #475569;
+
+    color: #e2e8f0;
+}
+
+.md3d-view-tab--active {
+    border-color: #0284c7;
+
+    background: #0c4a6e;
+    color: #e0f2fe;
+}
+
+
+/* ============================================================
+   3D CANVAS STAGE
+============================================================ */
+
+.md3d-stage {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 560px;
+
+    overflow: hidden;
+
+    background: #07111f;
+
+    isolation: isolate;
+}
+
+.md3d-stage canvas {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    outline: none;
+
+    touch-action: none;
+
+    cursor: grab;
+}
+
+.md3d-stage canvas:active {
+    cursor: grabbing;
+}
+
+.md3d-stage-label {
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+    z-index: 5;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 10px;
+
+    border: 1px solid #334155;
+    border-radius: 8px;
+
+    background:
+        rgba(15, 23, 42, .85);
+
+    color: #94a3b8;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .1em;
+
+    pointer-events: none;
+}
+
+.md3d-stage-label>span {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #38bdf8;
+
+    box-shadow:
+        0 0 10px #38bdf8;
+}
+
+.md3d-part-label {
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+    z-index: 5;
+
+    max-width: 55%;
+
+    padding: 8px 11px;
+
+    border: 1px solid #0369a1;
+    border-radius: 8px;
+
+    background:
+        rgba(12, 74, 110, .9);
+
+    color: #e0f2fe;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    pointer-events: none;
+}
+
+.md3d-stage-hint {
+    position: absolute;
+
+    bottom: 15px;
+    left: 50%;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    width: max-content;
+    max-width: calc(100% - 24px);
+
+    transform:
+        translateX(-50%);
+
+    padding: 9px 13px;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    background:
+        rgba(15, 23, 42, .88);
+
+    color: #94a3b8;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    text-align: center;
+
+    pointer-events: none;
+}
+
+.md3d-stage-hint>svg {
+    color: #7dd3fc;
+}
+
+
+/* ============================================================
+   VIEWER TOOLBAR
+============================================================ */
+
+.md3d-toolbar {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 8px;
+
+    padding: 13px;
+
+    border-top:
+        1px solid var(--md3d-border);
+
+    background: #101b2c;
+}
+
+.md3d-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 9px 10px;
+
+    border: 1px solid #334155;
+    border-radius: 9px;
+
+    background: #1e293b;
+    color: #cbd5e1;
+
+    font-size: 11px !important;
+    font-weight: 700 !important;
+
+    cursor: pointer;
+
+    transition:
+        background .18s ease,
+        border-color .18s ease,
+        color .18s ease;
+}
+
+.md3d-button>svg {
+    flex-shrink: 0;
+}
+
+.md3d-button:not(:disabled):hover {
+    border-color: #64748b;
+
+    background: #334155;
+    color: #ffffff;
+}
+
+.md3d-button--active {
+    border-color: #0284c7;
+
+    background: #0c4a6e;
+    color: #e0f2fe;
+}
+
+
+/* ============================================================
+   CAMERA SHORTCUTS
+============================================================ */
+
+.md3d-shortcuts {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 13px;
+
+    border-top:
+        1px solid var(--md3d-border);
+}
+
+.md3d-shortcuts>span {
+    margin-right: auto;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.md3d-shortcuts>button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-height: 34px;
+
+    padding: 8px 10px;
+
+    border: 1px solid #334155;
+    border-radius: 8px;
+
+    background: #0b1525;
+    color: #cbd5e1;
+
+    font-size: 11px !important;
+
+    cursor: pointer;
+}
+
+.md3d-shortcuts>button:hover {
+    border-color: #38bdf8;
+
+    color: #7dd3fc;
+}
+
+.md3d-footer {
+    padding: 13px 16px;
+
+    border-top:
+        1px solid var(--md3d-border);
+
+    color: #94a3b8;
+
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+
+/* ============================================================
+   EXPANDED VIEWER
+============================================================ */
+
+.md3d-viewer--expanded .md3d-stage {
+    height: 740px;
+}
+
+
+/* ============================================================
+   WEBGL FALLBACK
+============================================================ */
+
+.md3d-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 24px;
+
+    text-align: center;
+
+    color: #94a3b8;
+}
+
+.md3d-fallback>svg {
+    color: #38bdf8;
+}
+
+.md3d-fallback h3 {
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 16px;
+}
+
+.md3d-fallback p {
+    max-width: 340px;
+
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   MOBILE EXPLORER LAYOUT
+
+   The viewer and component information are
+   displayed together in a dedicated workspace.
+============================================================ */
+
+.md-explorer {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.55fr) minmax(260px, .85fr);
+
+    align-items: start;
+    gap: 18px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.md-explorer-wrapper {
+    width: 100%;
+    min-width: 0;
+
+    container-type: inline-size;
+}
+
+.md-explorer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    min-width: 0;
+}
+
+
+/* ============================================================
+   COMPONENT INFORMATION PANEL
+============================================================ */
+
+.md-inspection-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    padding: 17px;
+
+    border: 1px solid #293b52;
+    border-radius: 17px;
+
+    background: #101c2e;
+    color: #e2e8f0;
+}
+
+.md-inspection-panel h3 {
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.md-inspection-panel p {
+    margin: 6px 0 0;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.md-inspection-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.md-inspection-progress-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+.md-inspection-progress-label strong {
+    color: #7dd3fc;
+}
+
+.md-inspection-progress-track {
+    width: 100%;
+    height: 7px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #243247;
+}
+
+.md-inspection-progress-fill {
+    height: 100%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(90deg,
+            #0284c7,
+            #38bdf8);
+
+    transition:
+        width .25s ease;
+}
+
+
+/* ============================================================
+   COMPONENT LIST
+============================================================ */
+
+.md-component-list {
+    display: grid;
+    gap: 9px;
+}
+
+.md-component-button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px;
+
+    border: 1px solid #293b52;
+    border-radius: 12px;
+
+    background: #0b1525;
+    color: #cbd5e1;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background .18s ease,
+        border-color .18s ease;
+}
+
+.md-component-button:hover {
+    border-color: #64748b;
+
+    background: #172338;
+}
+
+.md-component-button--active {
+    border-color: #0284c7;
+
+    background:
+        rgba(14, 165, 233, .1);
+}
+
+.md-component-icon {
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+
+    flex-shrink: 0;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    background: #172338;
+    color: #7dd3fc;
+}
+
+.md-component-button--active .md-component-icon {
+    border-color: #0369a1;
+
+    background: #0c4a6e;
+    color: #e0f2fe;
+}
+
+.md-component-button-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.md-component-button-content strong {
+    color: #e2e8f0;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.md-component-button-content small {
+    color: #94a3b8;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.md-component-complete {
+    flex-shrink: 0;
+
+    color: #4ade80;
+}
+
+.md-component-pending {
+    flex-shrink: 0;
+
+    color: #64748b;
+}
+
+
+/* ============================================================
+   SELECTED COMPONENT DETAILS
+============================================================ */
+
+.md-part-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 16px;
+
+    border: 1px solid #164e63;
+    border-radius: 15px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(14, 165, 233, .1),
+            #101c2e);
+
+    color: #cbd5e1;
+}
+
+.md-part-details-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.md-part-details-header>svg {
+    flex-shrink: 0;
+
+    color: #7dd3fc;
+}
+
+.md-part-details h4 {
+    margin: 0;
+
+    color: #e0f2fe;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.md-part-details p {
+    margin: 0;
+
+    color: #cbd5e1;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.md-part-fact {
+    padding: 11px;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    background: #0b1525;
+}
+
+.md-part-fact strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #7dd3fc;
+
+    font-size: 11px;
+}
+
+.md-part-fact p {
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+.md-part-focus-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 40px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #0369a1;
+    border-radius: 9px;
+
+    background: #0c4a6e;
+    color: #e0f2fe;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.md-part-focus-button:hover {
+    background: #075985;
+}
+
+
+/* ============================================================
+   COMPLETION MESSAGE
+============================================================ */
+
+.md-inspection-complete {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 14px;
+
+    border: 1px solid #166534;
+    border-radius: 13px;
+
+    background:
+        rgba(34, 197, 94, .08);
+
+    color: #86efac;
+}
+
+.md-inspection-complete>svg {
+    flex-shrink: 0;
+}
+
+.md-inspection-complete strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 12px;
+}
+
+.md-inspection-complete p {
+    margin: 0;
+
+    color: #bbf7d0;
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   RESPONSIVE LAYOUT
+============================================================ */
+
+@container (max-width: 850px) {
+    .md-explorer {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .md-explorer-details {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
+        align-items: start;
+    }
+}
+
+@container (max-width: 600px) {
+    .md-explorer-details {
+        display: flex;
+    }
+
+    .md3d-stage {
+        height: 480px;
+    }
+
+    .md3d-viewer--expanded .md3d-stage {
+        height: 620px;
+    }
+
+    .md3d-toolbar {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .md3d-header {
+        padding: 14px;
+    }
+
+    .md3d-header h3 {
+        font-size: 15px;
+    }
+
+    .md3d-shortcuts>span {
+        width: 100%;
+    }
+}
+
+@container (max-width: 380px) {
+    .md3d-stage {
+        height: 420px;
+    }
+
+    .md3d-viewer--expanded .md3d-stage {
+        height: 540px;
+    }
+
+    .md3d-view-tabs {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .md3d-view-tab {
+        min-width: 0;
+    }
+
+    .md3d-stage-label {
+        top: 9px;
+        left: 9px;
+
+        padding: 6px 8px;
+    }
+
+    .md3d-part-label {
+        top: 9px;
+        right: 9px;
+
+        font-size: 10px;
+    }
+
+    .md3d-stage-hint {
+        font-size: 9px;
+    }
+}
+
+
+/* ============================================================
+   TOUCHSCREEN SUPPORT
+============================================================ */
+
+@media (pointer: coarse) {
+
+    .md3d-button,
+    .md3d-view-tab,
+    .md3d-shortcuts>button,
+    .md3d-icon-button,
+    .md-part-focus-button {
+        min-height: 44px;
+    }
+
+    .md-component-button {
+        min-height: 62px;
+    }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .md3d-viewer *,
+    .md-explorer * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
