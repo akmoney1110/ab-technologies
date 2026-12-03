@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../config/site.js";
 // src/pages/portal/ProcurementDetails.jsx
 
 import {
@@ -44,7 +45,7 @@ import {
 } from "lucide-react";
 
 const API_URL =
-    import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+    API_BASE_URL || "http://127.0.0.1:8000";
 
 /* ============================================================
    HELPERS

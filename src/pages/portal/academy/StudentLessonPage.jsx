@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../config/site.js";
 // FTA_LESSON_COMPACT_READER_V8
 // FTA_LESSON_NAV_SECURITY_V7
 import { useAcademySession } from "../../../security/AcademySessionProvider.jsx";
@@ -58,7 +59,7 @@ import {
 } from "lucide-react";
 
 const API_URL =
-    import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+    API_BASE_URL || "http://127.0.0.1:8000";
 
 const API_BASE = `${API_URL.replace(/\/$/, "")}/api/learning`;
 

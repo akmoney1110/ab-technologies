@@ -1,8 +1,9 @@
+import { API_BASE_URL } from "../../../config/site.js";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, CheckCircle2, GraduationCap, RefreshCw } from "lucide-react";
 
-const BASE = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+const BASE = (API_BASE_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
 const OPTIONS = `${BASE}/api/learning/student/form-4-specializations/`;
 const DESTINATION = "/portal/academy/specialization";
 

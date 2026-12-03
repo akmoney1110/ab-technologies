@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/site.js";
 import React, {
     useCallback,
     useEffect,
@@ -39,7 +40,7 @@ import {
 ========================================================= */
 
 const API_URL =
-    import.meta.env.VITE_API_URL ||
+    API_BASE_URL ||
     "http://127.0.0.1:8000";
 
 const AI_ENDPOINT = `${API_URL}/api/ai/chat/`;

@@ -1,10 +1,11 @@
+import { API_BASE_URL } from "../../../config/site.js";
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
 import './AcademyLogin.css';
 import AcademySecurityScreen from '../../../security/AcademySecurityScreen';
 
-const API = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+const API = (API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const BRAND = `${import.meta.env.BASE_URL}branding/`;
 const ROLES = new Set(['STUDENT', 'TEACHER', 'ADMIN', 'SUPER_ADMIN']);
 

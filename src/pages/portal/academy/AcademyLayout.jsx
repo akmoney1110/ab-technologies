@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../config/site.js";
 // FTA_HEADER_LOCK_V2
 // FTA_LAYOUT_SECURITY_V1
 import { useAcademySession } from "../../../security/AcademySessionProvider.jsx";
@@ -430,7 +431,7 @@ export default function AcademyLayout() {
     );
 }
 
-const DOCUMENT_API = `${(import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')}/api/auth/academy/documents/`;
+const DOCUMENT_API = `${(API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')}/api/auth/academy/documents/`;
 const DOCUMENT_TYPES = { ADM: 'Admission letter', OFR: 'Offer letter', IDC: 'Student identity card', RCT: 'Payment receipt' };
 function DocumentLibrary({ onClose, onUnauthorized }) {
     const [docs, setDocs] = useState([]);

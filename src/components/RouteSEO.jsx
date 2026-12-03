@@ -1,3 +1,4 @@
+import { IS_ACADEMY_SITE } from "../config/site";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -540,7 +541,41 @@ export default function RouteSEO() {
            DETERMINE ROUTE TYPE
            ------------------------------------------------------------ */
 
-        const seo = SEO_ROUTES[pathname];
+        
+        // FTA_ACADEMY_SEO_V1
+        if (IS_ACADEMY_SITE) {
+            document.title = "First Tech Academy";
+
+            setMeta(
+                'meta[name="robots"]',
+                "content",
+                "noindex, nofollow, noarchive"
+            );
+
+            setMeta(
+                'meta[name="googlebot"]',
+                "content",
+                "noindex, nofollow, noarchive"
+            );
+
+            setMeta(
+                'meta[property="og:site_name"]',
+                "content",
+                "First Tech Academy"
+            );
+
+            removeStructuredData("ab-organization-schema");
+            removeStructuredData("ab-website-schema");
+            removeStructuredData("ab-webpage-schema");
+
+            document.head
+                .querySelectorAll('link[rel="canonical"]')
+                .forEach(element => element.remove());
+
+            return;
+        }
+
+const seo = SEO_ROUTES[pathname];
 
         const isPrivatePrefix = PRIVATE_PREFIXES.some(
             (prefix) =>

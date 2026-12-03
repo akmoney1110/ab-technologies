@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../config/site.js";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -50,7 +51,7 @@ import {
 } from "lucide-react";
 
 const API_URL =
-    import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+    API_BASE_URL || "http://127.0.0.1:8000";
 
 const API_BASE = `${API_URL.replace(/\/$/, "")}/api/learning`;
 

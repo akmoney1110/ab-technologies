@@ -1,8 +1,9 @@
+import { API_BASE_URL } from "../../../config/site.js";
 import ExaminationCenter from "./ExaminationCenter";
 import { useEffect, useState } from 'react';
 import { Award, BookOpenCheck, ClipboardCheck, GraduationCap, RefreshCw, Trophy, Clock3, CheckCircle2 } from 'lucide-react';
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+const API_URL = (API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
 const panel = 'min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm dark:border-white/10 dark:bg-[#0b1728]';
 const muted = 'text-sm text-slate-500 dark:text-slate-400';
 const label = v => String(v || 'Pending').replaceAll('_', ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());

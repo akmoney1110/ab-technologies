@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../config/site.js";
 import Form6CNetwork from './Form6CNetwork';
 import Form6BHardware from './Form6BHardware';
 import Form6AExam from './Form6AExam';
@@ -30,7 +31,7 @@ import './StudentEnrollment.css';
 // ============================================================
 
 const ROOT =
-    (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000')
+    (API_BASE_URL || 'http://127.0.0.1:8000')
         .replace(/\/$/, '') + '/api/learning/';
 
 // Public assets: use the original approved academy logos.

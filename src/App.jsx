@@ -1,3 +1,5 @@
+// FTA_DOMAIN_ROUTING_V1
+import SiteDomainGuard from "./components/SiteDomainGuard";
 import AcademyPaymentCallback from './pages/portal/academy/AcademyPaymentCallback';
 
 import {
@@ -946,6 +948,7 @@ function AppContent() {
               SEO MANAGEMENT
           ================================================ */}
 
+      <SiteDomainGuard />
       <RouteSEO />
 
       {/* ================================================

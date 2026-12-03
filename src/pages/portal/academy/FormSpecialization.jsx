@@ -1,8 +1,9 @@
+import { API_BASE_URL } from "../../../config/site.js";
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './FormSpecialization.css';
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+const API_BASE = (API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const OPTIONS = '/api/learning/student/form-4-specializations/';
 const SELECT = '/api/learning/student/form-4-specializations/select/';
 const ACADEMY_HOME = '/portal/academy';

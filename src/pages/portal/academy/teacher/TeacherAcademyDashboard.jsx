@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../../config/site.js";
 
 import { useEffect, useState } from "react";
 import {
@@ -11,7 +12,7 @@ import {
 import { Link } from "react-router-dom";
 
 const API_URL =
-    import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+    API_BASE_URL || "http://127.0.0.1:8000";
 
 export default function TeacherAcademyDashboard() {
     const [user, setUser] = useState({});

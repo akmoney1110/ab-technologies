@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../config/site.js";
 // PROMOTION_LESSONS_V2
 // FTA_LESSONS_PREMIUM_V1
 import PendingPromotionCard from "./PendingPromotionCard";
@@ -32,7 +33,7 @@ import {
  * Term completion is read from official term results, never lesson percentages.
  */
 
-const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+const API_URL = (API_BASE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 const ENDPOINT = `${API_URL}/api/learning/student/my-enrollment/`;
 const JOURNEY_ENDPOINT = `${API_URL}/api/learning/student/academic-journey/`;
 const EMPTY_OBJECT = Object.freeze({});

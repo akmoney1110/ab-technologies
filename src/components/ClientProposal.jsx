@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/site.js";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
@@ -28,7 +29,7 @@ import {
     XCircle,
 } from "lucide-react";
 
-const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API_URL = (API_BASE_URL || "").replace(/\/$/, "");
 
 const endpoint = (path) => `${API_URL}${path}`;
 
