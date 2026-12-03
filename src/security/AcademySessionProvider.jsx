@@ -69,6 +69,7 @@ export default function AcademySessionProvider({ children }) {
     const stateRef = useRef("checking");
     const protectedRef = useRef(protectedRoute);
     const lastActivity = useRef(Date.now());
+    const idleMs = useRef(IDLE_MS);
     const lastHeartbeat = useRef(0);
     const checking = useRef(null);
     const generation = useRef(0);
@@ -149,6 +150,7 @@ export default function AcademySessionProvider({ children }) {
                     return;
                 }
 
+                if ([60,300,600,900,1800].includes(result.idle_seconds)) idleMs.current = result.idle_seconds * 1000;
                 const serverActivity =
                     Date.parse(result.last_activity_at);
 
@@ -322,7 +324,7 @@ export default function AcademySessionProvider({ children }) {
 
             const now = Date.now();
 
-            if (now - lastActivity.current >= IDLE_MS) {
+            if (now - lastActivity.current >= idleMs.current) {
                 lock();
                 return;
             }
@@ -366,7 +368,7 @@ export default function AcademySessionProvider({ children }) {
             if (stateRef.current !== "active") return;
 
             if (
-                Date.now() - lastActivity.current >= IDLE_MS
+                Date.now() - lastActivity.current >= idleMs.current
             ) {
                 lock();
                 return;
@@ -390,7 +392,7 @@ export default function AcademySessionProvider({ children }) {
 
             if (
                 stateRef.current === "active" &&
-                Date.now() - lastActivity.current >= IDLE_MS
+                Date.now() - lastActivity.current >= idleMs.current
             ) {
                 lock();
             } else {
@@ -400,6 +402,7 @@ export default function AcademySessionProvider({ children }) {
 
         function sessionEvent(event) {
             const type = event.detail?.type;
+            if (type === "account-preferences") { verify(); return; }
 
             if (type === "expired") {
                 setAuthorizedSid(null);

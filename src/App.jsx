@@ -59,6 +59,7 @@ import ProcurementTracking from "./components/ProcurementTracking";
 // ============================================================
 
 import AcademyLayout from "./pages/portal/academy/AcademyLayout";
+import AcademyProfile from "./pages/portal/academy/AcademyProfile";
 
 import AcademyDashboard from "./pages/portal/academy/AcademyDashboard";
 import AcademyTuition from "./pages/portal/academy/AcademyTuition";
@@ -1281,6 +1282,7 @@ function AppContent() {
           path="/portal/academy"
           element={<AcademyLayout />}
         >
+          <Route path="profile" element={<AcademyProfile />} />
 
           {/* ========================================
                       STUDENT DASHBOARD
