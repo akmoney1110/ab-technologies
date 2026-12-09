@@ -32,3 +32,6 @@ dist-ssr
 .env.*
 node_modules/
 dist/
+
+*.backup_*
+*.bak
