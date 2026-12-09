@@ -1,0 +1,148 @@
+.fp-notes {
+    display: grid;
+    gap: 22px;
+    color: #10254c;
+}
+
+.fp-notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dce3eb;
+}
+
+.fp-notes-header small {
+    color: #98753b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.fp-notes-header h3 {
+    font-size: 23px;
+    margin: 8px 0;
+}
+
+.fp-notes-header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.fp-notes button {
+    cursor: pointer;
+}
+
+.fp-notes button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.fp-notes .fp-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.fp-note-editor {
+    display: grid;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #dce3eb;
+    border-top: 3px solid #c4a265;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.fp-note-editor label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fp-note-editor input,
+.fp-note-editor textarea {
+    width: 100%;
+    background: white;
+    color: #10254c;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    font: inherit;
+}
+
+.fp-note-editor textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.fp-note-editor input:focus,
+.fp-note-editor textarea:focus {
+    outline: 2px solid #c4a265;
+}
+
+.fp-note-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    align-items: center;
+}
+
+.fp-note-actions button:not(.fp-primary) {
+    background: white;
+    border: 1px solid #dce3eb;
+    color: #10254c;
+    border-radius: 7px;
+    padding: 9px 12px;
+}
+
+.fp-note-list {
+    display: grid;
+    gap: 14px;
+}
+
+.fp-note {
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    padding: 20px !important;
+}
+
+.fp-note header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.fp-note p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+    margin: 16px 0;
+    color: #334155;
+}
+
+.fp-note small {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.fp-notes-empty {
+    text-align: center;
+    padding: 48px 16px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    color: #64748b;
+}
+
+.fp-notes-empty svg {
+    margin: auto;
+    color: #98753b;
+}
+
+.fp-notes-empty h3 {
+    margin: 14px 0 8px;
+    color: #10254c;
+}

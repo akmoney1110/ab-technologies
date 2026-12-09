@@ -1,3 +1,4 @@
+import { Users as ReferralMenuIcon } from "lucide-react";
 import { API_BASE_URL } from "../../../config/site.js";
 // FTA_HEADER_LOCK_V2
 // FTA_LAYOUT_SECURITY_V1
@@ -36,6 +37,20 @@ import {
 } from "lucide-react";
 
 const navigation = [
+
+    // FTA_STUDENT_REFERRAL_MENU_V1
+    {
+        title: "PARTNERSHIP",
+        items: [
+            {
+                label: "Referral Programme",
+                path: "/portal/academy/referral",
+                icon: ReferralMenuIcon,
+            },
+        ],
+    },
+
+
     {
         title: "MY LEARNING",
         items: [

@@ -1,162 +1,273 @@
-import { API_BASE_URL } from "../../../../config/site.js";
-
 import { useEffect, useState } from "react";
+
 import {
+    GraduationCap,
+    BriefcaseBusiness,
     Users,
     BookOpen,
     Video,
-    ClipboardList,
     ArrowRight,
-    GraduationCap,
+    RefreshCw,
+    ShieldCheck,
+    ClipboardList,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 
-const API_URL =
-    API_BASE_URL || "http://127.0.0.1:8000";
+import {
+    Link,
+    useSearchParams,
+} from "react-router-dom";
+
+import { facultyRequest } from "./facultyApi";
+
+import "./faculty.css";
+
+const root = "/portal/academy/teacher";
 
 export default function TeacherAcademyDashboard() {
-    const [user, setUser] = useState({});
+    const [params, setParams] = useSearchParams();
+
+    const view = params.get("programme") || "all";
+
+    const [data, setData] = useState(null);
+    const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
+    const [revision, setRevision] = useState(0);
 
     useEffect(() => {
-        try {
-            const savedUser = JSON.parse(
-                localStorage.getItem("ab_user") || "{}"
-            );
-            setUser(savedUser);
-        } catch {
-            setUser({});
-        }
+        let active = true;
 
-        setLoading(false);
-    }, []);
+        setLoading(true);
+        setError("");
 
-    const firstName =
-        user.first_name ||
-        user.full_name?.split(" ")[0] ||
-        "Teacher";
+        facultyRequest()
+            .then(result => {
+                if (active) setData(result);
+            })
+            .catch(err => {
+                if (active) {
+                    setData(null);
+                    setError(err.message);
+                }
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
 
-    const quickLinks = [
-        {
-            title: "My Classes",
-            description: "View your assigned classes and subjects.",
-            icon: Users,
-            path: "/portal/academy/teacher/classes",
-        },
-        {
-            title: "My Lessons",
-            description: "Manage your lessons and learning materials.",
-            icon: BookOpen,
-            path: "/portal/academy/teacher/lessons",
-        },
-        {
-            title: "Live Classes",
-            description: "Create and conduct virtual lessons.",
-            icon: Video,
-            path: "/portal/academy/teacher/live-classes",
-        },
-        {
-            title: "Assignments",
-            description: "Manage assignments and student submissions.",
-            icon: ClipboardList,
-            path: "/portal/academy/teacher/assignments",
-        },
-    ];
+        return () => {
+            active = false;
+        };
+    }, [revision]);
 
     if (loading) {
         return (
-            <div className="flex min-h-[300px] items-center justify-center">
-                <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-700 border-t-transparent" />
+            <div className="faculty-empty">
+                Loading your faculty workspace...
             </div>
         );
     }
 
+    if (error || !data) {
+        return (
+            <div className="faculty-empty">
+                <ShieldCheck size={32} />
+                <h2>Faculty access</h2>
+                <p>{error || "Unable to load assignments."}</p>
+
+                <button
+                    className="faculty-button"
+                    onClick={() => setRevision(n => n + 1)}
+                >
+                    Try again
+                </button>
+            </div>
+        );
+    }
+
+    const stats = [
+        {
+            label: "Academic Forms",
+            value: data.summary.academic_classes,
+            icon: Users,
+        },
+        {
+            label: "Assigned terms",
+            value: data.summary.academic_subjects,
+            icon: BookOpen,
+        },
+        {
+            label: "Professional courses",
+            value: data.summary.professional_courses,
+            icon: BriefcaseBusiness,
+        },
+        {
+            label: "Teaching assignments",
+            value: data.summary.total_assignments,
+            icon: ClipboardList,
+        },
+    ];
+
     return (
-        <div className="space-y-8">
+        <div className="faculty-dashboard">
 
-            {/* Welcome */}
-            <section className="overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-800 to-emerald-600 p-6 text-white sm:p-8">
-                <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-                    <div>
-                        <p className="mb-2 text-sm font-medium text-emerald-100">
-                            TEACHER WORKSPACE
-                        </p>
+            <section className="faculty-hero">
+                <div>
+                    <span>FIRST TECH ACADEMY</span>
 
-                        <h1 className="text-2xl font-bold sm:text-3xl">
-                            Welcome back, {firstName}!
-                        </h1>
+                    <h1>
+                        Welcome, {data.teacher.name}
+                    </h1>
 
-                        <p className="mt-3 max-w-xl text-sm leading-6 text-emerald-50">
-                            Manage your classes, prepare lessons, interact
-                            with students and conduct live virtual classes
-                            from one workspace.
-                        </p>
-                    </div>
-
-                    <div className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/15 sm:flex">
-                        <GraduationCap size={45} />
-                    </div>
-                </div>
-            </section>
-
-            {/* Quick access */}
-            <section>
-                <div className="mb-5">
-                    <h2 className="text-lg font-bold text-slate-900">
-                        Teaching Workspace
-                    </h2>
-                    <p className="mt-1 text-sm text-slate-500">
-                        Access your teaching tools and activities.
+                    <p>
+                        Your academic and professional
+                        teaching responsibilities,
+                        together in one workspace.
                     </p>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    {quickLinks.map((item) => {
-                        const Icon = item.icon;
+                <GraduationCap size={76} strokeWidth={1} />
+            </section>
 
-                        return (
-                            <Link
-                                key={item.title}
-                                to={item.path}
-                                className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
-                            >
-                                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                                    <Icon size={22} />
-                                </div>
+            <section className="faculty-stats">
+                {stats.map(({label, value, icon: Icon}) => (
+                    <article
+                        className="faculty-stat"
+                        key={label}
+                    >
+                        <Icon size={22} />
+                        <span>{label}</span>
+                        <strong>{value}</strong>
+                    </article>
+                ))}
+            </section>
 
-                                <h3 className="font-bold text-slate-900">
-                                    {item.title}
-                                </h3>
-
-                                <p className="mt-2 min-h-10 text-sm leading-5 text-slate-500">
-                                    {item.description}
-                                </p>
-
-                                <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-emerald-700">
-                                    Open
-                                    <ArrowRight
-                                        size={16}
-                                        className="transition group-hover:translate-x-1"
-                                    />
-                                </div>
-                            </Link>
-                        );
-                    })}
+            <div className="faculty-section-heading">
+                <div>
+                    <h2>Teaching workspace</h2>
+                    <p>Your authorized teaching assignments.</p>
                 </div>
-            </section>
 
-            {/* Upcoming integration */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6">
-                <h2 className="font-bold text-slate-900">
-                    Your Teaching Activities
-                </h2>
+                <button
+                    className="faculty-secondary"
+                    onClick={() => setRevision(n => n + 1)}
+                >
+                    <RefreshCw size={16} />
+                    Refresh
+                </button>
+            </div>
 
-                <p className="mt-2 text-sm leading-6 text-slate-500">
-                    Your assigned classes, lesson statistics, upcoming
-                    live sessions and pending student submissions will
-                    appear here once connected to the Academy APIs.
-                </p>
-            </section>
+            <div className="faculty-switch">
+                {[
+                    ["all", "All programmes"],
+                    ["academic", "Forms 1–6"],
+                    ["professional", "Professional Courses"],
+                ].map(([key, label]) => (
+                    <button
+                        key={key}
+                        className={view === key ? "active" : ""}
+                        onClick={() => setParams(
+                            key === "all"
+                                ? {}
+                                : {programme: key}
+                        )}
+                    >
+                        {label}
+                    </button>
+                ))}
+            </div>
+
+            {view !== "professional" && (
+                <section className="faculty-programme">
+
+                    <div className="faculty-programme-title">
+                        <GraduationCap size={27} />
+
+                        <div>
+                            <h2>Academic programme</h2>
+                            <p>Forms 1–6</p>
+                        </div>
+                    </div>
+
+                    {data.academic.length === 0 ? (
+                        <div className="faculty-empty-inline">
+                            No academic teaching assignments.
+                            Contact the academy administration.
+                        </div>
+                    ) : (
+                        <div className="faculty-assignment-grid">
+                            {data.academic.map(item => (
+                                <article
+                                    key={item.id}
+                                    className="faculty-assignment"
+                                >
+                                    <span>ACADEMIC ASSIGNMENT</span>
+
+                                    <h3>{item.subject_name}</h3>
+
+                                    <p>{item.class_name}</p>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+
+                    {data.academic.length > 0 && (
+                        <Link
+                            className="faculty-button"
+                            to={`${root}/live-classes`}
+                        >
+                            <Video size={17} />
+                            Academic live classroom
+                            <ArrowRight size={16} />
+                        </Link>
+                    )}
+                </section>
+            )}
+
+            {view !== "academic" && (
+                <section className="faculty-programme">
+
+                    <div className="faculty-programme-title">
+                        <BriefcaseBusiness size={27} />
+
+                        <div>
+                            <h2>Professional programme</h2>
+                            <p>Professional Courses</p>
+                        </div>
+                    </div>
+
+                    {data.professional.length === 0 ? (
+                        <div className="faculty-empty-inline">
+                            No professional teaching assignments.
+                            Contact the academy administration.
+                        </div>
+                    ) : (
+                        <div className="faculty-assignment-grid">
+                            {data.professional.map(item => (
+                                <article
+                                    className="faculty-assignment"
+                                    key={item.id}
+                                >
+                                    <span>PROFESSIONAL COURSE</span>
+
+                                    <h3>{item.course_name}</h3>
+
+                                    <div className="faculty-permissions">
+                                        {Object.entries(item.permissions)
+                                            .filter(([, allowed]) => allowed)
+                                            .map(([name]) => (
+                                                <small key={name}>
+                                                    {name
+                                                        .replace(/^can_/, "")
+                                                        .replaceAll("_", " ")}
+                                                </small>
+                                            ))}
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+
+                </section>
+            )}
 
         </div>
     );

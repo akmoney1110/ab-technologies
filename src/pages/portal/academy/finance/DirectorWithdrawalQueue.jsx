@@ -1,0 +1,10 @@
+import {useEffect,useState,useRef} from 'react';
+import {financeRequest} from './financeApi';
+export default function DirectorWithdrawalQueue({onRefresh}) {
+ const [rows,R]=useState([]),[count,C]=useState(0),[selected,S]=useState(null),[pin,P]=useState(''),[error,E]=useState(''),[notice,N]=useState(''),[busy,B]=useState(false),[loaded,L]=useState(false);
+ const lock=useRef(false);
+ async function load(){const data=await financeRequest('director/withdrawals/');R(data.requests);C(data.count);L(true)}
+ useEffect(()=>{load().catch(e=>E(e.message))},[]);
+ async function approve(){if(lock.current||!selected||!/^\d{6}$/.test(pin))return;lock.current=true;B(true);E('');N('');try{await financeRequest(`withdrawals/${selected.id}/approve/`,{method:'POST',body:JSON.stringify({pin})});S(null);N('Withdrawal approved. Awaiting treasury clearance and worker processing.');await load();onRefresh?.()}catch(e){E(e.message)}finally{P('');B(false);lock.current=false}}
+ return <section className="fta-fin-panel fta-withdrawal"><h2>Director withdrawal approvals</h2><p>{loaded?`${count} pending requests`:'Loading requests…'}</p><button disabled={busy} onClick={()=>load().catch(e=>E(e.message))}>Refresh queue</button>{error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}{rows.map(r=><article key={r.id} className="fta-withdrawal-row"><div><strong>₦{r.amount} · {r.wallet_kind}</strong><p>{r.requester} · {r.bank_name} · ••••{r.account_last_four}</p><p>{r.account_name} · {r.reference}</p><p>Transfer fee: ₦{r.transfer_fee}</p></div><button disabled={busy} onClick={()=>{S(r);P('')}}>Review</button></article>)}{selected&&<fieldset disabled={busy}><legend>Confirm approval</legend><p>Approve ₦{selected.amount} for {selected.requester}, {selected.bank_name} ••••{selected.account_last_four}?</p><label>Security PIN<input type="password" inputMode="numeric" autoComplete="off" maxLength={6} value={pin} onChange={e=>P(e.target.value)}/></label><button disabled={!/^\d{6}$/.test(pin)} onClick={approve}>Approve withdrawal</button><button onClick={()=>{S(null);P('')}}>Close</button></fieldset>}</section>
+}

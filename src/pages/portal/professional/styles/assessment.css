@@ -1,0 +1,385 @@
+.fpa-shell {
+    --navy: #10254c;
+    --gold: #c5a467;
+    --muted: #64748b;
+    --border: #e1e6ee;
+    color: var(--navy);
+    font-family: inherit;
+    min-width: 0;
+}
+
+.fpa-shell * {
+    box-sizing: border-box;
+}
+
+.fpa-shell h2,
+.fpa-shell h3,
+.fpa-shell h4 {
+    color: inherit;
+    line-height: 1.45;
+}
+
+.fpa-introduction,
+.fpa-result {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(18px, 3vw, 32px);
+    background: #fff;
+}
+
+.fpa-eyebrow {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .13em;
+    color: #94753c;
+    margin-bottom: 12px;
+}
+
+.fpa-details,
+.fpa-score-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.fpa-score-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fpa-details > div,
+.fpa-score-grid > div {
+    background: #f5f7fa;
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.fpa-details small,
+.fpa-score-grid small,
+.fpa-clock small {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.fpa-details strong {
+    font-size: 23px;
+}
+
+.fpa-score-grid strong {
+    font-size: clamp(22px, 3vw, 36px);
+}
+
+.fpa-instructions {
+    background: #f8f9fb;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.fpa-instructions ol {
+    padding-left: 22px;
+    list-style: decimal;
+    line-height: 1.9;
+}
+
+.fpa-shell button {
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 650;
+    transition: background .15s, border-color .15s;
+}
+
+.fpa-shell button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.fpa-primary,
+.fpa-secondary {
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.fpa-primary {
+    color: white;
+    background: var(--navy);
+    border: 1px solid var(--navy);
+}
+
+.fpa-primary:hover:not(:disabled) {
+    background: #1d3b68;
+}
+
+.fpa-secondary {
+    background: white;
+    color: var(--navy);
+    border: 1px solid var(--border);
+}
+
+.fpa-exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: white;
+}
+
+.fpa-exam-header .fpa-eyebrow {
+    color: #e2c68e;
+}
+
+.fpa-exam-header h3 {
+    margin: 0;
+    color: white;
+}
+
+.fpa-clock {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.fpa-clock strong {
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fpa-urgent {
+    color: #ffb6b6;
+}
+
+.fpa-progress {
+    margin: 22px 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.fpa-progress progress {
+    display: block;
+    width: 100%;
+    height: 9px;
+    margin-top: 10px;
+    accent-color: var(--gold);
+}
+
+.fpa-exam-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 18px;
+    align-items: start;
+}
+
+.fpa-question,
+.fpa-navigation {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.fpa-question-label {
+    color: #94753c;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .09em;
+}
+
+.fpa-question h3 {
+    font-size: 19px;
+    margin: 18px 0 10px;
+}
+
+.fpa-options {
+    display: grid;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.fpa-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.fpa-option input {
+    accent-color: var(--navy);
+    flex-shrink: 0;
+}
+
+.fpa-letter {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background: #f0f3f8;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fpa-selected {
+    background: #fbf8f0;
+    border-color: var(--gold);
+}
+
+.fpa-actions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.fpa-numbers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin: 16px 0;
+}
+
+.fpa-numbers button {
+    min-height: 36px;
+    border: 1px solid var(--border);
+    background: #f5f7fa;
+    color: var(--navy);
+    border-radius: 6px;
+}
+
+.fpa-numbers .fpa-answered {
+    background: #e6f4ec;
+    color: #166534;
+    border-color: #9bcbb0;
+}
+
+.fpa-numbers .fpa-current {
+    background: var(--navy);
+    color: white;
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.fpa-full {
+    width: 100%;
+}
+
+.fpa-muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.fpa-confirm {
+    border: 1px solid var(--gold);
+    background: #fffcf5;
+    padding: 24px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.fpa-error,
+.fpa-warning,
+.fpa-passed,
+.fpa-failed,
+.fpa-completed {
+    padding: 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+}
+
+.fpa-error,
+.fpa-failed {
+    color: #991b1b;
+    background: #fef2f2;
+}
+
+.fpa-warning {
+    color: #854d0e;
+    background: #fff8e6;
+}
+
+.fpa-passed,
+.fpa-completed {
+    color: #166534;
+    background: #edf8f0;
+}
+
+.fpa-completed p {
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+@media (max-width: 950px) {
+    .fpa-exam-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fpa-numbers {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 540px) {
+    .fpa-details {
+        gap: 6px;
+    }
+
+    .fpa-details > div {
+        padding: 12px 8px;
+    }
+
+    .fpa-details strong {
+        font-size: 17px;
+    }
+
+    .fpa-exam-header {
+        padding: 16px;
+    }
+
+    .fpa-clock strong {
+        font-size: 21px;
+    }
+
+    .fpa-question,
+    .fpa-navigation {
+        padding: 14px;
+    }
+
+    .fpa-option {
+        padding: 12px;
+        gap: 8px;
+    }
+}
+
+/* Professional assessment autosave */
+.fpa-save-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    border: 1px solid #e1e6ee;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.fpa-save-status button {
+    font-size: 12px;
+    padding: 8px 12px;
+}

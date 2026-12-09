@@ -1,0 +1,259 @@
+.faculty-dashboard {
+    --faculty-navy: #10254c;
+    --faculty-gold: #b99a63;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1500px;
+    margin: auto;
+    color: #17243a;
+}
+
+.faculty-hero {
+    background: linear-gradient(120deg, #10254c, #1c385e);
+    border-radius: 18px;
+    padding: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    color: white;
+}
+
+.faculty-hero span {
+    color: #d5b77c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.faculty-hero h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.faculty-hero p {
+    color: #dbe4f0;
+    font-size: 14px;
+    max-width: 580px;
+    line-height: 1.7;
+}
+
+.faculty-hero > svg {
+    color: #d5b77c;
+    flex-shrink: 0;
+}
+
+.faculty-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.faculty-stat {
+    border: 1px solid #e3e8ef;
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faculty-stat svg,
+.faculty-programme-title > svg {
+    color: #b99a63;
+}
+
+.faculty-stat span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.faculty-stat strong {
+    color: #10254c;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.faculty-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.faculty-section-heading h2,
+.faculty-programme h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #10254c;
+}
+
+.faculty-section-heading p,
+.faculty-programme-title p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.faculty-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #eaf0f6;
+    border-radius: 12px;
+    padding: 6px;
+}
+
+.faculty-switch button {
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #526078;
+}
+
+.faculty-switch button.active {
+    background: #10254c;
+    color: white;
+}
+
+.faculty-programme {
+    border: 1px solid #e3e8ef;
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.faculty-programme-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.faculty-assignment-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 230px), 1fr)
+    );
+    gap: 14px;
+}
+
+.faculty-assignment {
+    border: 1px solid #e2e8f0;
+    background: #f9fafc;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.faculty-assignment > span {
+    color: #927342;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.faculty-assignment h3 {
+    font-weight: 700;
+    font-size: 16px;
+    color: #10254c;
+    margin: 10px 0;
+}
+
+.faculty-assignment p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.faculty-permissions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.faculty-permissions small {
+    background: #eaf0f6;
+    color: #10254c;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.faculty-button,
+.faculty-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.faculty-button {
+    background: #10254c;
+    color: white;
+    margin-top: 20px;
+}
+
+.faculty-secondary {
+    background: white;
+    color: #10254c;
+    border: 1px solid #dce3ed;
+}
+
+.faculty-empty,
+.faculty-empty-inline {
+    padding: 30px;
+    background: #f8fafc;
+    border: 1px dashed #dce3ed;
+    border-radius: 12px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.faculty-empty {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+@media (max-width: 1000px) {
+    .faculty-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .faculty-hero {
+        padding: 24px;
+    }
+
+    .faculty-hero > svg {
+        display: none;
+    }
+
+    .faculty-stat {
+        padding: 16px;
+    }
+
+    .faculty-programme {
+        padding: 16px;
+    }
+
+    .faculty-switch button {
+        flex: 1;
+        padding: 10px;
+    }
+}

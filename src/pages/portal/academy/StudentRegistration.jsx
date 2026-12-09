@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../../../config/site.js";
+import { API_BASE_URL, ACADEMY_PUBLIC_URL } from "../../../config/site.js";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -21,6 +21,17 @@ const API_URL =
 export default function StudentRegistration() {
     const navigate = useNavigate();
 
+    // FTA_REFERRAL_FIELD_V1
+    const initialReferral = (
+        new URLSearchParams(window.location.search)
+            .get("ref") || ""
+    ).trim().toUpperCase().slice(0, 32);
+
+    const [referralStatus, setReferralStatus] = useState("");
+    const [referralChecking, setReferralChecking] = useState(false);
+    const [checkedReferral, setCheckedReferral] = useState("");
+
+
     const [visible, setVisible] = useState({});
     const [division, setDivision] = useState("");
     const [step, setStep] = useState(1);
@@ -32,6 +43,7 @@ export default function StudentRegistration() {
         phone: "",
         password: "",
         password_confirm: "",
+        referral_code: initialReferral,
     });
 
     const [loading, setLoading] = useState(false);
@@ -100,6 +112,51 @@ export default function StudentRegistration() {
             ...previous,
             [name]: "",
         }));
+    }
+
+    async function checkReferral() {
+        const value = form.referral_code.trim().toUpperCase();
+
+        setReferralStatus("");
+        setCheckedReferral("");
+
+        if (!value) return;
+
+        setReferralChecking(true);
+
+        try {
+            const response = await fetch(
+                `${API_URL.replace(/\/$/, "")}/api/academy-finance/referrals/validate/`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        referral_code: value
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.valid) {
+                setReferralStatus(
+                    data.message || "Referral code unavailable."
+                );
+                return;
+            }
+
+            setCheckedReferral(value);
+            setReferralStatus("Referral code verified.");
+
+        } catch {
+            setReferralStatus(
+                "Unable to verify now. The code will be checked during registration."
+            );
+        } finally {
+            setReferralChecking(false);
+        }
     }
 
     async function handleSubmit(event) {
@@ -231,6 +288,14 @@ export default function StudentRegistration() {
             <div className="fta-register-shell">
 
                 <div className="fta-register-header">
+                    <a
+                        href={ACADEMY_PUBLIC_URL}
+                        className="fta-register-website-link"
+                    >
+                        <ArrowLeft size={16} />
+                        Academy Website
+                    </a>
+    
 
                     <img className="fta-register-logo" src={`${BRAND}83AFE3E8-538C-4555-83CD-5DF49CDB5705.PNG`} alt="First Tech Academy" />
 
@@ -376,6 +441,88 @@ export default function StudentRegistration() {
 
                             </div>}
 
+                            
+                            {!registered && (
+                                <section className="fta-referral-registration">
+                                    <div className="fta-referral-heading">
+                                        <span>Referral information</span>
+                                        <small>Optional</small>
+                                    </div>
+
+                                    <p>
+                                        Were you referred to First Tech Academy?
+                                        Enter your referral partner's code.
+                                    </p>
+
+                                    <label htmlFor="referral_code">
+                                        Referral code
+                                    </label>
+
+                                    <div className="fta-referral-input-row">
+                                        <input
+                                            id="referral_code"
+                                            name="referral_code"
+                                            value={form.referral_code}
+                                            placeholder="FTA-XXXXXXXXXX"
+                                            maxLength={32}
+                                            autoComplete="off"
+                                            spellCheck={false}
+                                            disabled={loading}
+                                            onChange={event => {
+                                                setForm(previous => ({
+                                                    ...previous,
+                                                    referral_code: event.target.value.toUpperCase()
+                                                }));
+                                                setReferralStatus("");
+                                                setCheckedReferral("");
+                                                setFieldErrors(previous => ({
+                                                    ...previous,
+                                                    referral_code: ""
+                                                }));
+                                            }}
+                                        />
+
+                                        <button
+                                            type="button"
+                                            onClick={checkReferral}
+                                            disabled={
+                                                loading ||
+                                                referralChecking ||
+                                                !form.referral_code.trim()
+                                            }
+                                        >
+                                            {referralChecking
+                                                ? "Checking..."
+                                                : "Verify"}
+                                        </button>
+                                    </div>
+
+                                    {referralStatus && (
+                                        <div
+                                            role="status"
+                                            className={
+                                                checkedReferral &&
+                                                checkedReferral === form.referral_code.trim().toUpperCase()
+                                                    ? "fta-referral-valid"
+                                                    : "fta-referral-message"
+                                            }
+                                        >
+                                            {referralStatus}
+                                        </div>
+                                    )}
+
+                                    {getFieldError("referral_code") && (
+                                        <p role="alert" className="fta-referral-error">
+                                            {getFieldError("referral_code")}
+                                        </p>
+                                    )}
+
+                                    <small>
+                                        You can register without a referral code.
+                                    </small>
+                                </section>
+                            )}
+
                             {!registered && <div className="fta-password-hint" aria-live="polite"><strong>Password requirements</strong><span>{form.password.length >= 8 ? "✓" : "○"} At least 8 characters</span><span>{form.password && form.password === form.password_confirm ? "✓" : "○"} Passwords match</span></div>}
                             <button
                                 type="submit"
@@ -401,8 +548,8 @@ export default function StudentRegistration() {
                     <p className="mt-6 text-center text-sm text-slate-500">
                         Already have an account?{" "}
                         <Link
-                            to="/portal"
-                            className="font-semibold text-[#10254C] hover:underline"
+                            to="/academy/login"
+                            className="fta-register-signin-button"
                         >
                             Sign in
                         </Link>
@@ -411,7 +558,7 @@ export default function StudentRegistration() {
                 </div>
 
                 <p className="mt-6 text-center text-xs text-slate-500">
-                    First Tech Academy · Technology. Simplified.
+                    First Tech Academy · Education. Simplified.
                 </p>
 
             </div>

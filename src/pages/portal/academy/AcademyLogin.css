@@ -526,3 +526,66 @@
 .fta-login-main .fta-login-intro {
     overflow-wrap: anywhere
 }
+/* FTA AUTHENTICATION NAVIGATION */
+
+.fta-login-registration {
+    margin-top: 26px;
+    text-align: center;
+}
+
+.fta-login-registration-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.fta-login-registration-divider::before,
+.fta-login-registration-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.fta-login-register-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 18px;
+    border: 1.5px solid #b38b49;
+    border-radius: 10px;
+    background: #fff;
+    color: #10254c;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background .2s, border-color .2s;
+}
+
+.fta-login-register-button svg {
+    color: #b38b49;
+}
+
+.fta-login-register-button:hover {
+    background: #f8f3e9;
+    border-color: #92703c;
+}
+
+.fta-login-register-button:focus-visible {
+    outline: 3px solid #c4a265;
+    outline-offset: 3px;
+}
+
+.fta-login-registration > p {
+    margin: 11px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}

@@ -1,0 +1,291 @@
+.unified-faculty-live,
+.faculty-live {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.faculty-live-banner {
+    padding: 30px;
+    background: linear-gradient(120deg, #10254c, #203e65);
+    border-radius: 16px;
+    color: white;
+}
+
+.faculty-live-banner small,
+.faculty-room-header small {
+    color: #d5b77c;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+}
+
+.faculty-live-banner h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.faculty-live-banner p {
+    color: #dbe4f0;
+    font-size: 14px;
+}
+
+.faculty-live-programmes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.faculty-live-programmes button {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid #dce3ed;
+    background: white;
+    border-radius: 13px;
+    color: #10254c;
+}
+
+.faculty-live-programmes button.active {
+    background: #10254c;
+    border-color: #10254c;
+    color: white;
+}
+
+.faculty-live-programmes svg {
+    color: #b99a63;
+    flex-shrink: 0;
+}
+
+.faculty-live-programmes strong,
+.faculty-live-programmes small {
+    display: block;
+}
+
+.faculty-live-programmes small {
+    font-size: 12px;
+    margin-top: 5px;
+    opacity: .8;
+}
+
+.faculty-live-heading,
+.faculty-live-card-top,
+.faculty-room-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.faculty-live-heading h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #10254c;
+}
+
+.faculty-live-heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.faculty-live-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.faculty-live-actions .faculty-button {
+    margin: 0;
+}
+
+.faculty-live-form,
+.faculty-live-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.faculty-live-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.faculty-live-form h3,
+.faculty-live-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #10254c;
+}
+
+.faculty-live-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.faculty-live-form input:not([type="checkbox"]),
+.faculty-live-form select,
+.faculty-live-form textarea {
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    padding: 12px;
+    background: #fafbfd;
+    width: 100%;
+    min-width: 0;
+    font-weight: 400;
+    color: #17243a;
+}
+
+.faculty-live-dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.faculty-live-form .faculty-live-checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.faculty-live-checkbox input {
+    accent-color: #10254c;
+    width: 17px;
+    height: 17px;
+}
+
+.faculty-live-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 300px), 1fr)
+    );
+    gap: 18px;
+}
+
+.faculty-live-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.faculty-live-card-top svg {
+    color: #b99a63;
+}
+
+.faculty-live-card p,
+.faculty-live-time {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.faculty-live-card strong {
+    font-size: 13px;
+    color: #334155;
+}
+
+.faculty-live-time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.faculty-status {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.faculty-status.live {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.faculty-status.scheduled {
+    background: #eaf0f6;
+    color: #10254c;
+}
+
+.faculty-status.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.faculty-danger {
+    background: #b91c1c;
+    color: white;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.faculty-live-error,
+.faculty-live-success {
+    border-radius: 9px;
+    padding: 14px;
+    font-size: 13px;
+}
+
+.faculty-live-error {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.faculty-live-success {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.faculty-live-room {
+    overflow: hidden;
+    border-radius: 14px;
+    background: #07111f;
+}
+
+.faculty-room-header {
+    color: white;
+    padding: 18px;
+}
+
+.faculty-room-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.faculty-live button:disabled,
+.faculty-live-room button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+    .faculty-live-programmes,
+    .faculty-live-dates {
+        grid-template-columns: 1fr;
+    }
+
+    .faculty-live-form,
+    .faculty-live-card {
+        padding: 17px;
+    }
+
+    .faculty-live-banner {
+        padding: 23px;
+    }
+}

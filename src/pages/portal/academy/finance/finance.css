@@ -1,0 +1,417 @@
+.fta-finance {
+    --navy: #10254c;
+    --gold: #c4a265;
+    --muted: #64748b;
+    --border: #e1e6ee;
+
+    max-width: 1600px;
+    margin: auto;
+    padding: 24px;
+    color: var(--navy);
+    background: #f4f6f9;
+    border-radius: 18px;
+    min-height: 80vh;
+    font-family: inherit;
+}
+
+.fta-fin-header,
+.fta-fin-heading,
+.fta-fin-panel-heading,
+.fta-fin-brand,
+.fta-fin-wallet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.fta-fin-header {
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.fta-fin-brand {
+    justify-content: flex-start;
+}
+
+.fta-fin-brand-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--navy);
+    color: var(--gold);
+}
+
+.fta-fin-brand span {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.fta-fin-brand small {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+}
+
+.fta-fin-heading {
+    padding: 32px 0;
+}
+
+.fta-fin-heading p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #94743c;
+}
+
+.fta-fin-heading h1 {
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    margin: 8px 0;
+}
+
+.fta-fin-heading span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.fta-fin-currencies,
+.fta-fin-tabs {
+    display: flex;
+    gap: 6px;
+    background: white;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.fta-fin-currencies button,
+.fta-fin-tabs button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.fta-fin-currencies .active,
+.fta-fin-tabs .active {
+    background: var(--navy);
+    color: white;
+}
+
+.fta-fin-tabs {
+    margin: 22px 0;
+    overflow-x: auto;
+}
+
+.fta-fin-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.fta-fin-metric {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.fta-fin-metric-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: #f5efe3;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.fta-fin-metric span,
+.fta-fin-metric small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.fta-fin-metric strong {
+    display: block;
+    margin: 7px 0;
+    font-size: clamp(18px, 2vw, 25px);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.fta-fin-overview-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.fta-fin-wallet {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    background: linear-gradient(
+        125deg,
+        #091831,
+        #10254c 60%,
+        #284367
+    );
+    box-shadow: 0 12px 28px #10254c18;
+}
+
+.fta-fin-wallet-top svg {
+    color: var(--gold);
+}
+
+.fta-fin-wallet span {
+    font-size: 12px;
+    color: #b7c6df;
+}
+
+.fta-fin-wallet h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.fta-fin-wallet-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    border-top: 1px solid #ffffff22;
+    margin-top: 28px;
+    padding-top: 24px;
+}
+
+.fta-fin-wallet-details strong {
+    display: block;
+    font-size: 17px;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.fta-fin-gold-button,
+.fta-fin-primary,
+.fta-fin-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fta-fin-gold-button {
+    background: var(--gold);
+    color: #091831;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.fta-fin-gold-button:disabled,
+.fta-fin-primary:disabled,
+.fta-fin-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.fta-fin-wallet > small {
+    display: block;
+    color: #b7c6df;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 11px;
+}
+
+.fta-fin-primary {
+    background: var(--navy);
+    color: white;
+    margin-top: 12px;
+}
+
+.fta-fin-button {
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.fta-fin-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.fta-fin-panel h2 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.fta-fin-panel p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.fta-fin-panel > .fta-fin-metric {
+    margin-top: 12px;
+    background: #f8fafc;
+}
+
+.fta-fin-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+    padding: 42px 16px;
+    color: var(--muted);
+}
+
+.fta-fin-empty svg {
+    color: var(--gold);
+}
+
+.fta-fin-empty strong {
+    color: var(--navy);
+}
+
+.fta-fin-status {
+    background: #f5efe3;
+    color: #785d2d;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.fta-fin-table-wrap {
+    overflow-x: auto;
+}
+
+.fta-fin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.fta-fin-table th,
+.fta-fin-table td {
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.fta-fin-table th {
+    background: #f5f7fa;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.fta-fin-referral-link {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.fta-fin-referral-link input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    background: #f8fafc;
+    font-size: 13px;
+}
+
+.fta-fin-referral-link button {
+    margin: 0;
+}
+
+.fta-fin-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: #fff1f2;
+    color: #be123c;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.fta-fin-notice {
+    border-left: 3px solid var(--gold);
+    background: #f8f5ee;
+    padding: 12px 16px;
+}
+
+.fta-fin-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 22px 0;
+}
+
+@media (max-width: 1100px) {
+    .fta-fin-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .fta-fin-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fta-fin-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fta-finance {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .fta-fin-wallet {
+        padding: 22px;
+    }
+
+    .fta-fin-wallet-details {
+        grid-template-columns: 1fr;
+    }
+
+    .fta-fin-metric,
+    .fta-fin-panel {
+        padding: 15px;
+    }
+
+    .fta-fin-brand span {
+        font-size: 11px;
+    }
+}

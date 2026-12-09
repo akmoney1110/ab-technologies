@@ -1,9 +1,11 @@
+import { Wallet as FinanceWalletIcon } from "lucide-react";
 
 import { useState } from "react";
 import {
     NavLink,
     Outlet,
     useNavigate,
+    useLocation,
 } from "react-router-dom";
 
 import {
@@ -19,42 +21,46 @@ import {
     UserRound,
 } from "lucide-react";
 
+// FTA_UNIFIED_FACULTY_NAVIGATION
 const navigation = [
+
+    // FTA_TEACHER_EARNINGS_MENU_V1
     {
-        label: "Dashboard",
+        label: "Earnings Centre",
+        path: "/portal/academy/teacher/earnings",
+        icon: FinanceWalletIcon,
+        end: true,
+    },
+
+
+    {
+        label: "Overview",
         path: "/portal/academy/teacher",
         icon: LayoutDashboard,
         end: true,
     },
     {
-        label: "My Classes",
-        path: "/portal/academy/teacher/classes",
-        icon: Users,
+        label: "My Forms",
+        path: "/portal/academy/teacher?programme=academic",
+        icon: GraduationCap,
+        end: true,
     },
     {
-        label: "My Lessons",
-        path: "/portal/academy/teacher/lessons",
+        label: "Professional Courses",
+        path: "/portal/academy/teacher?programme=professional",
         icon: BookOpen,
+        end: true,
     },
     {
-        label: "Live Classes",
+        label: "Live Classroom",
         path: "/portal/academy/teacher/live-classes",
         icon: Video,
-    },
-    {
-        label: "Assignments",
-        path: "/portal/academy/teacher/assignments",
-        icon: ClipboardList,
-    },
-    {
-        label: "Students",
-        path: "/portal/academy/teacher/students",
-        icon: GraduationCap,
     },
 ];
 
 export default function TeacherAcademyLayout() {
     const navigate = useNavigate();
+    const location = useLocation();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     let user = {};
@@ -95,16 +101,16 @@ export default function TeacherAcademyLayout() {
             {/* Mobile header */}
             <header className="fixed top-0 left-0 right-0 z-40 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:hidden">
                 <div className="flex items-center gap-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#10254c] text-white">
                         <GraduationCap size={21} />
                     </div>
 
                     <div>
                         <p className="text-sm font-bold text-slate-900">
-                            AB Tech Bridge
+                            First Tech Academy
                         </p>
                         <p className="text-xs text-slate-500">
-                            Teacher Academy
+                            Faculty Portal
                         </p>
                     </div>
                 </div>
@@ -134,23 +140,23 @@ export default function TeacherAcademyLayout() {
             >
                 {/* Brand */}
                 <div className="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700 text-white">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#10254c] text-white">
                         <GraduationCap size={25} />
                     </div>
 
                     <div>
                         <h1 className="text-base font-extrabold tracking-tight text-slate-900">
-                            AB Tech Bridge
+                            First Tech Academy
                         </h1>
                         <p className="text-xs text-slate-500">
-                            Teacher Academy
+                            Faculty Portal
                         </p>
                     </div>
                 </div>
 
                 {/* Teacher profile */}
-                <div className="mx-4 mt-5 flex items-center gap-3 rounded-xl bg-emerald-50 p-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white">
+                <div className="mx-4 mt-5 flex items-center gap-3 rounded-xl bg-[#f5f1e8] p-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#10254c] text-sm font-bold text-white">
                         {initials || "T"}
                     </div>
 
@@ -158,7 +164,7 @@ export default function TeacherAcademyLayout() {
                         <p className="truncate text-sm font-semibold text-slate-900">
                             {fullName}
                         </p>
-                        <p className="text-xs text-emerald-700">
+                        <p className="text-xs text-[#10254c]">
                             Teacher Account
                         </p>
                     </div>
@@ -180,8 +186,8 @@ export default function TeacherAcademyLayout() {
                                 end={item.end}
                                 onClick={closeMobileMenu}
                                 className={({ isActive }) =>
-                                    `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${isActive
-                                        ? "bg-emerald-700 text-white shadow-sm"
+                                    `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${(isActive && (!item.end || location.pathname + location.search === item.path))
+                                        ? "bg-[#10254c] text-white shadow-sm"
                                         : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                                     }`
                                 }
@@ -220,7 +226,7 @@ export default function TeacherAcademyLayout() {
                 <header className="hidden h-20 items-center justify-between border-b border-slate-200 bg-white px-8 lg:flex">
                     <div>
                         <h2 className="text-lg font-bold text-slate-900">
-                            Teacher Workspace
+                            Faculty Workspace
                         </h2>
                         <p className="text-xs text-slate-500">
                             Manage your teaching activities and live classes.
@@ -237,7 +243,7 @@ export default function TeacherAcademyLayout() {
                             </p>
                         </div>
 
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#eee5d3] text-sm font-bold text-[#10254c]">
                             {initials || "T"}
                         </div>
                     </div>

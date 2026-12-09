@@ -156,7 +156,7 @@ function formatDate(date) {
 |--------------------------------------------------------------------------
 */
 
-function normalizeMediaUrl(url) {
+export function normalizeMediaUrl(url) {
     if (!url || typeof url !== "string") return "";
 
     const value = url.trim();
@@ -297,7 +297,7 @@ function getResourceIcon(kind) {
     }
 }
 
-function MediaPlayer({
+export function MediaPlayer({
     url,
     title = "Lesson video",
     className = "",
@@ -558,7 +558,7 @@ function DiscussionAnswer({ answer, depth = 0 }) {
         </div>
     );
 }
-function ResourceViewer({ resource }) {
+export function ResourceViewer({ resource }) {
     const kind = getMediaKind(resource);
 
     const fileUrl = normalizeMediaUrl(resource?.file);
@@ -613,7 +613,7 @@ function ResourceViewer({ resource }) {
 |--------------------------------------------------------------------------
 */
 
-function SectionContent({ section }) {
+export function SectionContent({ section }) {
     const type = String(section.section_type || "").toUpperCase();
 
     // FTA: Universal illustrated lesson document
@@ -721,7 +721,7 @@ function UnavailableMedia({ message }) {
 |--------------------------------------------------------------------------
 */
 
-function ResourceCard({ resource }) {
+export function ResourceCard({ resource }) {
     const kind = getMediaKind(resource);
     const Icon = getResourceIcon(kind);
 
@@ -2617,7 +2617,7 @@ export default function StudentLessonPage() {
     const readingSections = sections.filter(section => section.is_published !== false && !isVideoSection(section));
     const videoCount = Number(Boolean(lessonVideo)) + videoSections.length;
     const hasVideos = videoCount > 0;
-    const visibleTab = activeTab === "video" && !hasVideos ? "learn" : activeTab;
+    const visibleTab = activeTab;
     const tabScrollRef = useRef(null);
     const [focusMode, setFocusMode] = useState(false);
     useEffect(() => {
@@ -2643,9 +2643,7 @@ export default function StudentLessonPage() {
     useEffect(() => {
         if (tabScrollRef.current) tabScrollRef.current.scrollTop = 0;
     }, [visibleTab, lessonId]);
-    useEffect(() => {
-        if (!hasVideos && activeTab === "video") setActiveTab("learn");
-    }, [hasVideos, activeTab]);
+
 
     /*
     |--------------------------------------------------------------------------
@@ -2926,7 +2924,7 @@ export default function StudentLessonPage() {
             {/* Lesson navigation tabs */}
             <div className="sticky top-[var(--academy-header-height,76px)] z-20 overflow-x-auto border-b border-slate-200 bg-white/95 px-4 backdrop-blur-xl dark:border-white/10 dark:bg-[#0b1728]/95 sm:px-8">
                 <div className="flex min-w-max items-center gap-1 py-2">
-                    {tabs.filter(tab => tab.id !== "video" || hasVideos).map((tab) => {
+                    {tabs.map((tab) => {
                         const Icon = tab.icon;
                         const active = visibleTab === tab.id;
                         const locked = (tab.id === "assessment" && (assessmentLocked || isRevision)) || (tab.id === "live" && (!liveEligible || isRevision));
@@ -2983,6 +2981,14 @@ export default function StudentLessonPage() {
                         )}
 
                         {/* VIDEO LESSONS */}
+                        {visibleTab === "video" && !hasVideos && (
+                            <EmptyState
+                                icon={Video}
+                                title="No video lessons published"
+                                description="Recorded instruction for this lesson will appear here when published."
+                            />
+                        )}
+
                         {hasVideos && visibleTab === "video" && (
                             <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0b1728]">
                                 <div className="border-b border-slate-200 p-5 dark:border-white/10 sm:p-7">

@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../../../config/site.js";
+import { API_BASE_URL, ACADEMY_PUBLIC_URL } from "../../../config/site.js";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -231,6 +231,14 @@ export default function StudentRegistration() {
             <div className="fta-register-shell">
 
                 <div className="fta-register-header">
+                    <a
+                        href={ACADEMY_PUBLIC_URL}
+                        className="fta-register-website-link"
+                    >
+                        <ArrowLeft size={16} />
+                        Academy Website
+                    </a>
+    
 
                     <img className="fta-register-logo" src={`${BRAND}83AFE3E8-538C-4555-83CD-5DF49CDB5705.PNG`} alt="First Tech Academy" />
 
@@ -401,8 +409,8 @@ export default function StudentRegistration() {
                     <p className="mt-6 text-center text-sm text-slate-500">
                         Already have an account?{" "}
                         <Link
-                            to="/portal"
-                            className="font-semibold text-[#10254C] hover:underline"
+                            to="/academy/login"
+                            className="fta-register-signin-button"
                         >
                             Sign in
                         </Link>
@@ -411,7 +419,7 @@ export default function StudentRegistration() {
                 </div>
 
                 <p className="mt-6 text-center text-xs text-slate-500">
-                    First Tech Academy · Technology. Simplified.
+                    First Tech Academy · Education. Simplified.
                 </p>
 
             </div>

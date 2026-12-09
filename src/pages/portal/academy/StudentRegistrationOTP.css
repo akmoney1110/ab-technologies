@@ -30,3 +30,108 @@
 .fta-account-panel::before{background-size:min(92%,680px) auto}
 
 .fta-otp{max-width:440px;margin:auto;text-align:center;display:grid;gap:16px;padding:18px 0}.fta-otp-icon{margin:auto;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#f8f3e9;color:#10254c}.fta-otp h2{font-size:28px;font-weight:750;letter-spacing:-.035em}.fta-otp p{font-size:14px;color:#53647b;line-height:1.6}.fta-otp-email{overflow-wrap:anywhere}.fta-otp label{font-size:13px;font-weight:600}.fta-otp-code{width:100%;border:1px solid #cbd4df;border-radius:12px;padding:18px 10px;text-align:center;letter-spacing:.32em;font-size:clamp(24px,6vw,36px);font-variant-numeric:tabular-nums;background:#ffffffd9;color:#10254c}.fta-otp-code:focus{outline:2px solid #c4a265}.fta-otp-submit{background:#10254c;color:white;font-weight:650;padding:15px;border-radius:10px}.fta-otp button:disabled{opacity:.5}.fta-otp-resend{color:#10254c;font-size:14px;font-weight:600;padding:10px}.fta-register-panel::before{opacity:.18}
+
+
+/* FTA_REFERRAL_STYLING_V1 */
+
+.fta-referral-registration {
+    padding: 22px;
+    border: 1px solid #e1d7c4;
+    border-radius: 16px;
+    background: #fcfaf6;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fta-referral-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #10254c;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.fta-referral-heading small {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.fta-referral-registration p,
+.fta-referral-registration small {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #64748b;
+}
+
+.fta-referral-registration label {
+    color: #10254c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fta-referral-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.fta-referral-input-row input {
+    min-width: 0;
+    flex: 1;
+    background: white;
+    border: 1px solid #d5dce5;
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #10254c;
+    font-size: 14px;
+    letter-spacing: 1px;
+    outline: none;
+}
+
+.fta-referral-input-row input:focus {
+    border-color: #b99a58;
+    box-shadow: 0 0 0 3px #b99a5820;
+}
+
+.fta-referral-input-row button {
+    background: #10254c;
+    color: white;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fta-referral-input-row button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.fta-referral-valid {
+    color: #16794a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fta-referral-message {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.fta-referral-registration .fta-referral-error {
+    color: #b91c1c;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .fta-referral-registration {
+        padding: 16px;
+    }
+
+    .fta-referral-input-row button {
+        padding: 10px 12px;
+    }
+}

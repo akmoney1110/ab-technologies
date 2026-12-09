@@ -1,3 +1,10 @@
+// FTA_PARTNER_REGISTRATION_ROUTES_V1
+import PartnerRegistration from "./pages/portal/academy/referral/PartnerRegistration.jsx";
+// FTA_FINANCE_WORKSPACE_V1
+import FinanceWorkspace from "./pages/portal/academy/finance/FinanceWorkspace.jsx";
+// FTA_PRO_WORKSPACE_V1
+import ProfessionalWorkspace from "./pages/portal/professional/ProfessionalWorkspace.jsx";
+import AcademyGuestGuard from "./security/AcademyGuestGuard.jsx";
 // FTA_DOMAIN_ROUTING_V1
 import SiteDomainGuard from "./components/SiteDomainGuard";
 import AcademyPaymentCallback from './pages/portal/academy/AcademyPaymentCallback';
@@ -94,7 +101,7 @@ import TeacherAcademyLayout from "./pages/portal/academy/teacher/TeacherAcademyL
 
 import TeacherAcademyDashboard from "./pages/portal/academy/teacher/TeacherAcademyDashboard";
 
-import TeacherLiveClasses from "./pages/portal/academy/teacher/TeacherLiveClasses";
+import UnifiedTeacherLiveClasses from "./pages/portal/academy/teacher/UnifiedTeacherLiveClasses";
 
 // ============================================================
 // SOLUTIONS
@@ -276,6 +283,8 @@ const PUBLIC_PROCUREMENT_ROUTES = new Set([
 // ============================================================
 
 const HIDDEN_NAV_PREFIXES = [
+  "/referral",
+
 
   "/portal",
 
@@ -958,6 +967,58 @@ function AppContent() {
 
       <Routes>
 
+        <Route
+            path="/referral"
+            element={<PartnerRegistration />}
+        />
+
+        <Route
+            path="/referral/register"
+            element={<PartnerRegistration />}
+        />
+
+        <Route
+            path="/referral/login"
+            element={<AcademyLogin partnerMode={true} />}
+        />
+
+
+
+        <Route
+            path="/portal/academy/referral"
+            element={<FinanceWorkspace type="referral" />}
+        />
+
+        <Route
+            path="/portal/academy/finance"
+            element={<FinanceWorkspace type="academy" />}
+        />
+
+
+        <Route path="/portal/academy/professional" element={<ProfessionalWorkspace />} />
+
+        <Route
+            path="/portal/academy/professional/project"
+            element={<ProfessionalWorkspace />}
+        />
+
+{/* FTA_GRADUATION_ROUTE_V1 */}
+<Route
+            path="/portal/academy/professional/graduation"
+            element={<ProfessionalWorkspace />}
+        />
+
+
+        <Route
+            path="/portal/academy/professional/results"
+            element={<ProfessionalWorkspace />}
+        />
+        <Route
+            path="/portal/academy/professional/final-examination"
+            element={<ProfessionalWorkspace />}
+        />
+        <Route path="/portal/academy/professional/lessons/:lessonId" element={<ProfessionalWorkspace />} />
+
         {/* ============================================
                   HOME
               ============================================ */}
@@ -1242,12 +1303,22 @@ function AppContent() {
 
         <Route
           path="/academy/register"
-          element={<StudentRegistration />}
+          element={
+    <AcademyGuestGuard>
+        <StudentRegistration />
+    </AcademyGuestGuard>
+}
         />
         <Route
           path="/academy/login"
-          element={<AcademyLogin />}
+          element={
+    <AcademyGuestGuard>
+        <AcademyLogin />
+    </AcademyGuestGuard>
+}
         />
+        
+
         <Route path="/verify-document" element={<DocumentVerification />} />
 
         <Route path="/academy/enroll" element={<StudentEnrollment />} />
@@ -1575,9 +1646,14 @@ function AppContent() {
                   ======================================== */}
 
           <Route
+            path="earnings"
+            element={<FinanceWorkspace type="teacher" />}
+          />
+
+          <Route
             path="live-classes"
             element={
-              <TeacherLiveClasses />
+              <UnifiedTeacherLiveClasses />
             }
           />
 

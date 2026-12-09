@@ -1,0 +1,190 @@
+.fpa-panel,
+.fpa-workspace,
+.fpa-classroom {
+    --fpa-navy: #10254c;
+    --fpa-gold: #c5a367;
+    --fpa-border: #e2e8f0;
+    color: #172b49;
+    min-width: 0;
+    display: grid;
+    gap: 18px;
+}
+
+.fpa-header {
+    background: linear-gradient(
+        120deg,
+        #10254c,
+        #1b365e
+    );
+    color: white;
+    padding: 26px;
+    border-radius: 16px;
+    display: grid;
+    gap: 10px;
+    border-bottom: 3px solid var(--fpa-gold);
+}
+
+.fpa-header h2 {
+    color: white;
+    font-size: 23px;
+    font-weight: 750;
+    margin: 0;
+}
+
+.fpa-header small {
+    color: #e6cc9d;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.8px;
+}
+
+.fpa-header p {
+    color: #d7e1f0;
+    margin: 0;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.fpa-card {
+    background: white;
+    border: 1px solid var(--fpa-border);
+    padding: 22px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.fpa-card > div {
+    flex: 1;
+    min-width: 200px;
+}
+
+.fpa-card small {
+    color: #92713d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.fpa-card h3 {
+    font-size: 17px;
+    margin: 7px 0;
+}
+
+.fpa-card p {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.fpa-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 0;
+}
+
+.fpa-card button,
+.fpa-toolbar button,
+.fpa-header button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid var(--fpa-border);
+    border-radius: 9px;
+    background: white;
+    color: var(--fpa-navy);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fpa-card button.fpa-primary,
+.fpa-toolbar button.fpa-primary {
+    background: var(--fpa-navy);
+    color: white;
+    border-color: var(--fpa-navy);
+}
+
+.fpa-header button {
+    justify-self: start;
+}
+
+.fpa-panel button:disabled,
+.fpa-workspace button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.fpa-empty {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    text-align: center;
+    padding: 55px 20px;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+}
+
+.fpa-empty svg {
+    color: #b99a63;
+}
+
+.fpa-empty h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.fpa-empty p {
+    color: #64748b;
+    margin: 0;
+}
+
+.fpa-error {
+    background: #fff1f2;
+    color: #be123c;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.fpa-success {
+    background: #ecfdf5;
+    color: #047857;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.fpa-live-room {
+    height: min(720px, 75vh);
+    min-height: 420px;
+    background: #0f172a;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.fpa-live-room > .lk-room-container {
+    height: 100%;
+}
+
+@media (max-width: 600px) {
+    .fpa-header {
+        padding: 18px;
+    }
+
+    .fpa-card {
+        padding: 16px;
+    }
+
+    .fpa-card button {
+        width: 100%;
+    }
+}

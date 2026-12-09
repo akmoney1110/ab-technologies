@@ -1,4 +1,5 @@
-import { API_BASE_URL } from "../../../config/site.js";
+// FTA_REFERRAL_LOGIN_V1
+import { API_BASE_URL, ACADEMY_PUBLIC_URL } from "../../../config/site.js";
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
@@ -7,9 +8,9 @@ import AcademySecurityScreen from '../../../security/AcademySecurityScreen';
 
 const API = (API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const BRAND = `${import.meta.env.BASE_URL}branding/`;
-const ROLES = new Set(['STUDENT', 'TEACHER', 'ADMIN', 'SUPER_ADMIN']);
+const ROLES = new Set(['STUDENT', 'TEACHER', 'ADMIN', 'SUPER_ADMIN', 'REFERRAL_PARTNER']);
 
-export default function AcademyLogin({ homePath = '/', adminPath = '/portal/dashboard' }) {
+export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerMode = false }) {
     const navigate = useNavigate();
     const [form, setForm] = useState({ email: '', password: '' });
     const [visible, setVisible] = useState(false);
@@ -47,9 +48,41 @@ export default function AcademyLogin({ homePath = '/', adminPath = '/portal/dash
             if (!ROLES.has(role)) throw new Error('This account is not authorized to access the Academic Portal.');
             if (!data.access || !data.refresh) throw new Error('Invalid authentication response.');
             setChallenge(null); setStage(''); setCode(''); setConfirmPin(''); setConfirming(false);
+            console.table({
+                login_user_id: data.user?.id,
+                login_email: data.user?.email,
+                login_role: data.user?.role,
+                access_received: Boolean(data.access),
+                api_server: API
+            });
+
             let destination = adminPath;
+
+            if (role === 'REFERRAL_PARTNER') {
+                destination = '/portal/academy/referral';
+            }
             if (role === 'TEACHER') destination = '/portal/academy/teacher';
             if (role === 'STUDENT') {
+                const professional = await fetch(
+                    `${API}/api/learning/professional/preview/`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${data.access}`
+                        },
+                        signal: controller.signal,
+                        cache: 'no-store',
+                    }
+                );
+
+                if (professional.ok) {
+                    const preview = await professional.json();
+
+                    if (preview.preview !== true) {
+                        throw new Error('Invalid professional access response.');
+                    }
+
+                    destination = '/portal/academy/professional';
+                } else if (professional.status === 404) {
                 const result = await fetch(`${API}/api/learning/student/my-enrollment/`, {
                     headers: { Authorization: `Bearer ${data.access}` }, signal: controller.signal,
                 });
@@ -59,7 +92,16 @@ export default function AcademyLogin({ homePath = '/', adminPath = '/portal/dash
                     if (!result.ok) throw new Error('Unable to verify your academic enrollment. Please sign in again.');
                     destination = enrollment.enrolled === true && enrollment.enrollment ? '/portal/academy' : '/academy/enroll';
                 }
+                } else {
+                    throw new Error(
+                        'Unable to verify professional access. Please try again.'
+                    );
+                }
             }
+            if (partnerMode) {
+                destination = '/portal/academy/referral';
+            }
+
             localStorage.setItem('access_token', data.access);
             localStorage.setItem('refresh_token', data.refresh);
             localStorage.setItem('ab_user', JSON.stringify(data.user));
@@ -86,15 +128,21 @@ export default function AcademyLogin({ homePath = '/', adminPath = '/portal/dash
     return <main className="fta-login">
         <aside className="fta-login-brand">
             <img className="fta-login-watermark" src={`${BRAND}780A0664-DCB9-47E9-8522-CB1E1AA1F8CB.PNG`} alt="" />
-            <div className="fta-login-identity"><img src={`${BRAND}83AFE3E8-538C-4555-83CD-5DF49CDB5705.PNG`} alt="First Tech Academy" /><div><strong>FIRST TECH ACADEMY</strong><small>ACADEMIC PORTAL</small></div></div>
-            <div className="fta-login-message"><span>KNOWLEDGE · PRACTICE · EXCELLENCE</span><h2>Your future in technology starts here.</h2><p>Learn. Build. Innovate.</p></div>
+            <div className="fta-login-identity"><img src={`${BRAND}83AFE3E8-538C-4555-83CD-5DF49CDB5705.PNG`} alt="First Tech Academy" /><div><strong>FIRST TECH ACADEMY</strong><small>{partnerMode ? 'PARTNER PORTAL' : 'ACADEMIC PORTAL'}</small></div></div>
+            <div className="fta-login-message"><span>KNOWLEDGE · PRACTICE · EXCELLENCE</span><h2>{partnerMode ? 'Your network. Greater opportunities.' : 'Your future in technology starts here.'}</h2><p>Learn. Build. Innovate.</p></div>
             <div className="fta-login-brand-footer">First Tech Academy <span>Academic access</span></div>
         </aside>
         <section className="fta-login-main">
-            <Link className="fta-login-back" to={homePath}><ArrowLeft size={17} /> Back to website</Link>
+            <a
+                className="fta-login-back"
+                href={ACADEMY_PUBLIC_URL}
+            >
+                <ArrowLeft size={17} />
+                Academy Website
+            </a>
             <div className="fta-login-form-wrap">
                 {recover ? <Recovery initialEmail={form.email} onBack={email => { setForm({ email, password: "" }); setVisible(false); setError(""); setRecover(false); }} /> : <>
-                    <div className="fta-login-kicker"><ShieldCheck size={18} /> ACADEMIC ACCESS</div>
+                    <div className="fta-login-kicker"><ShieldCheck size={18} /> {partnerMode ? 'PARTNER ACCESS' : 'ACADEMIC ACCESS'}</div>
                     <h1>Welcome back.</h1><p className="fta-login-intro">Sign in to your First Tech Academy account.</p>
                     {error && <div className="fta-login-error" role="alert">{error}</div>}
                     <form onSubmit={e => submit(e)} aria-busy={loading}>
@@ -103,9 +151,30 @@ export default function AcademyLogin({ homePath = '/', adminPath = '/portal/dash
                         <label htmlFor="fta-login-password">Password</label>
                         <div className="fta-login-field"><Lock size={19} /><input id="fta-login-password" name="password" type={visible ? 'text' : 'password'} autoComplete="current-password" placeholder="Enter your password" required disabled={loading} value={form.password} onChange={change} /><button type="button" aria-label={visible ? 'Hide password' : 'Show password'} onClick={() => setVisible(v => !v)}>{visible ? <EyeOff size={19} /> : <Eye size={19} />}</button></div>
                         <button type="button" className="fta-recovery-link fta-forgot" disabled={loading} onClick={() => { setError(""); setForm(old => ({ ...old, password: "" })); setRecover(true); }}>Forgot password?</button>
-                        <button className="fta-login-submit" type="submit" disabled={loading}>{loading ? <><span className="fta-login-spinner" /> Signing in…</> : <>Sign in to Academy <ArrowRight size={19} /></>}</button>
+                        <button className="fta-login-submit" type="submit" disabled={loading}>{loading ? <><span className="fta-login-spinner" /> Signing in…</> : <>{partnerMode ? 'Sign in as partner' : 'Sign in to Academy'} <ArrowRight size={19} /></>}</button>
                     </form></>}
-                <div className="fta-login-note"><ShieldCheck size={20} /><p>For students, teachers and authorized academy administrators only.</p></div>
+                
+                {!recover && (
+                    <div className="fta-login-registration">
+                        <div className="fta-login-registration-divider">
+                            <span>New to First Tech Academy?</span>
+                        </div>
+
+                        <Link
+                            to={partnerMode ? "/referral/register" : "/academy/register"}
+                            className="fta-login-register-button"
+                        >
+                            <span>{partnerMode ? 'Create partner account' : 'Create student account'}</span>
+                            <ArrowRight size={18} />
+                        </Link>
+
+                        <p>
+                            Begin your journey in technology education.
+                        </p>
+                    </div>
+                )}
+
+                <div className="fta-login-note"><ShieldCheck size={20} /><p>For students, teachers, referral partners and authorized academy administrators.</p></div>
             </div>
             <footer>© {new Date().getFullYear()} First Tech Academy</footer>
         </section>

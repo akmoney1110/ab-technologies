@@ -545,6 +545,17 @@ export default function StudentEnrollment() {
             ? tuitionParams.get("application")
             : null;
 
+    // FTA_COURSE_ENROLLMENT_V1
+    const [requestedCourseId, setRequestedCourseId] = useState(() => {
+        const params = new URLSearchParams(window.location.search);
+        const id = Number(params.get('course_id'));
+
+        return params.get('division') === 'PROFESSIONAL' &&
+            Number.isSafeInteger(id) && id > 0
+            ? id
+            : null;
+    });
+
     const tuitionSectionRef = React.useRef(null);
 
     const [state, setState] = useState(null);
@@ -552,7 +563,9 @@ export default function StudentEnrollment() {
     const [profileStep, setProfileStep] = useState(0);
     const [profileWarning, setProfileWarning] = useState('');
 
-    const [division, setDivision] = useState('ACADEMY');
+    const [division, setDivision] = useState(
+        requestedCourseId ? 'PROFESSIONAL' : 'ACADEMY'
+    );
     const [catalog, setCatalog] = useState(null);
 
     const [profile, setProfile] = useState({});
@@ -649,7 +662,12 @@ export default function StudentEnrollment() {
         return match ? Number(match[1]) : null;
     }
     const programmes = (catalog?.levels || catalog?.courses || []).filter(item =>
-        failedForm == null || (formOrder(item) !== null && formOrder(item) < failedForm)
+        (failedForm == null || (formOrder(item) !== null && formOrder(item) < failedForm)) &&
+        (
+            division !== 'PROFESSIONAL' ||
+            !requestedCourseId ||
+            Number(item.course_id) === requestedCourseId
+        )
     );
 
     const selectedProgramme = programmes.find(
@@ -768,6 +786,52 @@ export default function StudentEnrollment() {
                 throw new Error('The requested application is unavailable.');
             }
 
+            if (requestedCourseId && !requestedReference) {
+                const professionalCatalog = await api(
+                    'professional/admission/catalog/'
+                );
+
+                const target = (professionalCatalog.courses || []).find(
+                    item => Number(item.course_id) === requestedCourseId
+                );
+
+                const matching = saved.filter(item =>
+                    item.division === 'PROFESSIONAL' &&
+                    item.status !== 'CANCELLED' &&
+                    (
+                        Number(item.course_id) === requestedCourseId ||
+                        (target && applicationPolicy(item) === Number(target.policy_id))
+                    )
+                );
+
+                const existing = preferredApplication(
+                    matching,
+                    'PROFESSIONAL'
+                );
+
+                setDivision('PROFESSIONAL');
+                setReference(existing?.reference || '');
+                rememberApplication(existing?.reference || '');
+                setAdmissionRoute('DIRECT');
+                resetExam();
+
+                if (existing) {
+                    setViewStep(null);
+                } else {
+                    setViewStep(
+                        profileIsComplete(result.profile) ? 2 : 1
+                    );
+
+                    if (!target || !target.is_open) {
+                        setError(
+                            'Admissions are not currently open for this course.'
+                        );
+                    }
+                }
+
+                return;
+            }
+
             const selected = requestedApplication || preferredApplication(saved, preferredDivision);
 
             setDivision(
@@ -802,6 +866,19 @@ export default function StudentEnrollment() {
             .then(result => {
                 if (active) {
                     setCatalog(result);
+
+                    if (
+                        division === 'PROFESSIONAL' &&
+                        requestedCourseId
+                    ) {
+                        const target = (result.courses || []).find(
+                            item => Number(item.course_id) === requestedCourseId
+                        );
+
+                        if (target?.is_open) {
+                            setLevel(String(target.policy_id));
+                        }
+                    }
                 }
             })
             .catch(err => {
@@ -814,7 +891,7 @@ export default function StudentEnrollment() {
         return () => {
             active = false;
         };
-    }, [base]);
+    }, [base, requestedCourseId]);
 
     // ========================================================
     // APPLICATION SELECTION
@@ -824,6 +901,17 @@ export default function StudentEnrollment() {
         if (requestLock.current || activeExam) {
             return;
         }
+
+        setRequestedCourseId(null);
+
+        const url = new URL(window.location.href);
+        url.searchParams.delete('course_id');
+        url.searchParams.delete('division');
+        window.history.replaceState(
+            window.history.state,
+            '',
+            url.pathname + url.search + url.hash
+        );
 
         setViewStep(nextReference ? null : 0);
         setProfileStep(0);
@@ -2452,7 +2540,27 @@ export default function StudentEnrollment() {
                                 <p>You may return to your existing application to retake the examination when eligible.</p>
                             </section>}
 
-                            <p>Choose the level that matches your current knowledge. Forms are technology learning levels, not secondary school classes.</p>
+                            <p>
+        {division === 'PROFESSIONAL'
+            ? 'Review your selected professional programme and its admission requirements before continuing.'
+            : 'Choose the level that matches your current knowledge. Forms are technology learning levels, not secondary school classes.'}
+    </p>
+
+    {division === 'PROFESSIONAL' &&
+        requestedCourseId &&
+        catalog &&
+        !programmes.some(item => item.is_open) && (
+            <div className="fta-notice" role="status">
+                <strong>Admissions currently unavailable</strong>
+                <p>
+                    This programme is not currently accepting new applications.
+                    Please return to the course catalogue or choose another programme.
+                </p>
+                <Link to="/portal/academy/professional?view=explore">
+                    Return to Discover Courses
+                </Link>
+            </div>
+        )}
                             <div className="fta-form-list" role="radiogroup" aria-label="Choose programme">
                                 {programmes.map(item => {
                                     const id = programmeId(item, division);

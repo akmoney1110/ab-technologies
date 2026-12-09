@@ -1,0 +1,366 @@
+.fpe-shell {
+    --navy: #10254c;
+    --gold: #c5a059;
+    --muted: #65748a;
+    --border: #dce3ed;
+    color: var(--navy);
+    display: grid;
+    gap: 22px;
+    min-width: 0;
+}
+
+.fpe-shell * {
+    box-sizing: border-box;
+}
+
+.fpe-header {
+    background: linear-gradient(125deg,#10254c,#203d6c);
+    border-bottom: 4px solid var(--gold);
+    border-radius: 16px;
+    padding: 28px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.fpe-header h2 {
+    color: white;
+    font-size: clamp(21px,3vw,30px);
+    margin: 10px 0;
+}
+
+.fpe-header small {
+    color: #dfc38c;
+    letter-spacing: 1.5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.fpe-header p {
+    color: #dce4ef;
+    margin: 6px 0;
+}
+
+.fpe-timer {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    padding: 16px 20px;
+    border-radius: 12px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.fpe-timer small {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    letter-spacing: 0;
+}
+
+.fpe-timer strong {
+    display: block;
+    font-size: 32px;
+    font-variant-numeric: tabular-nums;
+    margin-top: 8px;
+}
+
+.fpe-timer.fpe-urgent {
+    background: #8d2632;
+}
+
+.fpe-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+}
+
+.fpe-stats > div {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.fpe-stats strong {
+    display: block;
+    font-size: clamp(18px,2.5vw,28px);
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.fpe-stats small {
+    display: block;
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.fpe-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    min-width: 0;
+}
+
+.fpe-card h3 {
+    line-height: 1.65;
+    white-space: pre-wrap;
+}
+
+.fpe-shell button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #cdd6e3;
+    color: var(--navy);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.fpe-shell button:hover:not(:disabled) {
+    border-color: var(--gold);
+}
+
+.fpe-shell button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.fpe-shell button.fpe-primary {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+.fpe-full {
+    width: 100%;
+}
+
+.fpe-exam-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 260px;
+    align-items: start;
+    gap: 20px;
+}
+
+.fpe-question-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.fpe-question-heading small {
+    color: #92703a;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.fpe-muted {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.fpe-options {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.fpe-options label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.fpe-options label.fpe-selected {
+    background: #eef3fa;
+    border-color: var(--navy);
+}
+
+.fpe-options input {
+    accent-color: var(--navy);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.fpe-letter {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: #edf1f7;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.fpe-actions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.fpe-navigator {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 7px;
+    margin: 20px 0;
+}
+
+.fpe-navigator button {
+    aspect-ratio: 1;
+    padding: 0;
+    background: #f4f6f9;
+}
+
+.fpe-navigator button.answered {
+    background: #e5f1e9;
+    color: #24734a;
+    border-color: #b8d8c4;
+}
+
+.fpe-navigator button.current {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+.fpe-navigator button.flagged,
+.fpe-shell button.fpe-flagged {
+    box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.fpe-save,
+.fpe-alert,
+.fpe-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 15px;
+    border-radius: 9px;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+.fpe-save {
+    background: #edf3f8;
+    color: #234574;
+}
+
+.fpe-alert {
+    background: #fff0f0;
+    border: 1px solid #edc6ca;
+    color: #942c38;
+}
+
+.fpe-notice {
+    background: #faf6ed;
+    border: 1px solid #e8dcc3;
+    color: #765c2e;
+}
+
+.fpe-shell progress {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--gold);
+}
+
+.fpe-instructions {
+    line-height: 2;
+    color: #52637b;
+    padding-left: 22px;
+}
+
+.fpe-result {
+    text-align: center;
+}
+
+.fpe-result > small {
+    display: block;
+    letter-spacing: 1.5px;
+    color: #92703a;
+    margin-top: 15px;
+}
+
+.fpe-total {
+    font-size: 56px;
+    font-weight: 750;
+    margin: 25px 0;
+}
+
+.fpe-total small {
+    font-size: 22px;
+    color: var(--muted);
+}
+
+.fpe-result button {
+    margin: 12px 6px 0;
+}
+
+.fpe-confirm {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(9,22,44,.65);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.fpe-confirm > section {
+    width: min(100%,480px);
+    box-shadow: 0 20px 70px rgba(0,0,0,.2);
+}
+
+@media(max-width:1000px) {
+    .fpe-exam-layout {
+        grid-template-columns: 1fr;
+    }
+    .fpe-navigator {
+        grid-template-columns: repeat(auto-fill,minmax(38px,1fr));
+    }
+}
+
+@media(max-width:600px) {
+    .fpe-header {
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+    .fpe-card {
+        padding: 18px;
+    }
+    .fpe-stats {
+        gap: 8px;
+    }
+    .fpe-stats > div {
+        padding: 12px;
+    }
+    .fpe-options label {
+        padding: 12px;
+    }
+}

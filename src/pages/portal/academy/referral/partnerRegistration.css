@@ -1,0 +1,380 @@
+.fta-partner-registration {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+    color: #10254c;
+}
+
+.fta-partner-brand {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #08172e,
+        #10254c 65%,
+        #203c60
+    );
+    color: white;
+    padding: clamp(30px, 5vw, 80px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 45px;
+}
+
+.fta-partner-watermark {
+    position: absolute;
+    width: 85%;
+    right: -22%;
+    bottom: 0;
+    opacity: .055;
+    pointer-events: none;
+}
+
+.fta-partner-identity {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.fta-partner-identity img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.fta-partner-identity strong {
+    display: block;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+}
+
+.fta-partner-identity small {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #d3b77f;
+}
+
+.fta-partner-message {
+    position: relative;
+    max-width: 600px;
+}
+
+.fta-partner-message > span,
+.fta-partner-kicker {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #c4a265;
+}
+
+.fta-partner-message h1 {
+    font-size: clamp(34px, 4vw, 64px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 22px 0;
+}
+
+.fta-partner-message p {
+    color: #c4d0e2;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 480px;
+}
+
+.fta-partner-rates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 30px 0 16px;
+}
+
+.fta-partner-rates article {
+    border: 1px solid #ffffff25;
+    border-radius: 16px;
+    background: #ffffff08;
+    padding: 22px;
+}
+
+.fta-partner-rates strong {
+    display: block;
+    color: #dfc58e;
+    font-size: 40px;
+    font-weight: 800;
+}
+
+.fta-partner-rates span {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.fta-partner-rates small,
+.fta-partner-message > small {
+    color: #aebdd3;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.fta-partner-benefits {
+    display: grid;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.fta-partner-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #d7e0ed;
+}
+
+.fta-partner-benefits svg {
+    color: #c4a265;
+}
+
+.fta-partner-brand footer {
+    color: #c4a265;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.fta-partner-main {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 5vw, 70px);
+}
+
+.fta-partner-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.fta-partner-form-wrap {
+    width: 100%;
+    max-width: 510px;
+    margin: auto;
+    padding: 45px 0;
+}
+
+.fta-partner-kicker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #94743c;
+}
+
+.fta-partner-form-wrap h2 {
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 14px 0;
+}
+
+.fta-partner-intro {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.fta-partner-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.fta-partner-full {
+    grid-column: 1 / -1;
+}
+
+.fta-partner-fields label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.fta-partner-input {
+    position: relative;
+}
+
+.fta-partner-input input {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #d9e0ea;
+    background: #fafbfd;
+    color: #10254c;
+    border-radius: 10px;
+    padding: 13px 40px 13px 14px;
+    outline: none;
+    font-size: 14px;
+}
+
+.fta-partner-input input:focus {
+    border-color: #c4a265;
+    box-shadow: 0 0 0 3px #c4a26520;
+}
+
+.fta-partner-input button {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+}
+
+.fta-partner-security {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #f5f7fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 24px 0;
+}
+
+.fta-partner-security svg {
+    flex-shrink: 0;
+    color: #94743c;
+}
+
+.fta-partner-security p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.fta-partner-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    background: #10254c;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.fta-partner-submit:hover {
+    background: #1d3964;
+}
+
+.fta-partner-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.fta-partner-signin {
+    margin-top: 25px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.fta-partner-signin a {
+    color: #10254c;
+    font-weight: 800;
+    margin-left: 8px;
+}
+
+.fta-partner-signin p {
+    margin-top: 10px;
+    font-size: 11px;
+}
+
+.fta-partner-footer {
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.fta-partner-error {
+    background: #fff1f2;
+    color: #be123c;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.fta-partner-field-error {
+    display: block;
+    color: #be123c;
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+.fta-partner-complete {
+    text-align: center;
+}
+
+.fta-partner-complete > svg {
+    margin: 0 auto 25px;
+    color: #168052;
+}
+
+.fta-partner-complete p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+    .fta-partner-registration {
+        grid-template-columns: 1fr;
+    }
+
+    .fta-partner-brand {
+        padding: 30px;
+        gap: 25px;
+    }
+
+    .fta-partner-message h1 {
+        font-size: 36px;
+    }
+
+    .fta-partner-benefits {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .fta-partner-main {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .fta-partner-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .fta-partner-benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .fta-partner-identity img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .fta-partner-identity strong {
+        font-size: 12px;
+    }
+
+    .fta-partner-rates article {
+        padding: 15px;
+    }
+}
