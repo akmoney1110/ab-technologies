@@ -284,6 +284,7 @@ const PUBLIC_PROCUREMENT_ROUTES = new Set([
 // ============================================================
 
 const HIDDEN_NAV_PREFIXES = [
+  "/teacher",
   "/referral",
 
 

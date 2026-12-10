@@ -47,6 +47,10 @@ export function isAcademyPath(pathname) {
     const path = pathname.replace(/\/+$/, "") || "/";
 
     return (
+        path === "/teacher" ||
+        path.startsWith("/teacher/") ||
+        path === "/referral" ||
+        path.startsWith("/referral/") ||
         path === "/academy" ||
         path.startsWith("/academy/") ||
         path === "/portal/academy" ||
