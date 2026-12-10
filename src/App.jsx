@@ -1,3 +1,4 @@
+import TeacherRecruitment from "./pages/recruitment/TeacherRecruitment";
 // FTA_PARTNER_REGISTRATION_ROUTES_V1
 import PartnerRegistration from "./pages/portal/academy/referral/PartnerRegistration.jsx";
 // FTA_FINANCE_WORKSPACE_V1
@@ -966,6 +967,11 @@ function AppContent() {
           ================================================ */}
 
       <Routes>
+        {/* FTA_RECRUITMENT_ROUTES */}
+        <Route path="/teacher" element={<TeacherRecruitment />} />
+        <Route path="/teacher/register" element={<TeacherRecruitment />} />
+        <Route path="/teacher/application" element={<TeacherRecruitment tracking />} />
+        <Route path="/teacher/login" element={<Navigate to="/academy/login" replace />} />
 
         <Route
             path="/referral"

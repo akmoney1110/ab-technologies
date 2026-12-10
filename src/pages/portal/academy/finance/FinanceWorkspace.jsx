@@ -144,7 +144,7 @@ function WalletCard({ wallet, currency, onWithdraw }) {
             </button>
 
             <small>
-                Withdrawals require verified bank details and director approval.
+                Withdrawals require verified bank details and your security PIN. Eligible payments are processed automatically.
             </small>
         </section>
     );
