@@ -3,6 +3,8 @@ import DirectorWithdrawalQueue from "./DirectorWithdrawalQueue";
 import WithdrawalPanel from "./WithdrawalPanel";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useAcademySession } from "../../../../security/AcademySessionProvider";
+import { LogOut } from "lucide-react";
 
 import {
     Wallet,
@@ -25,10 +27,11 @@ import {
 
 import { financeRequest } from "./financeApi";
 import "./finance.css";
+import "../referral/partnerPremium.css";
 
 const CONFIG = {
     referral: {
-        title: "Referral Partner Centre",
+        title: "Partner workspace",
         eyebrow: "PARTNERSHIP & GROWTH",
         description: "Connect people with education. Earn through meaningful referrals.",
         icon: Users,
@@ -231,8 +234,36 @@ function WithdrawalTable({ withdrawals, currency }) {
 export default function FinanceWorkspace({
     type = "referral",
 }) {
+    // FTA_PARTNER_LOGOUT_V1
+    const security = useAcademySession();
+    const [signingOut, setSigningOut] = useState(false);
+
+    async function handlePartnerLogout() {
+        if (signingOut || type !== "referral") return;
+
+        setSigningOut(true);
+        setError("");
+
+        try {
+            if (!security?.logout) {
+                throw new Error("Secure session service unavailable.");
+            }
+
+            await security.logout();
+
+            window.location.replace("/referral/login");
+        } catch (err) {
+            setError(
+                err.message ||
+                "Unable to sign out. Please try again."
+            );
+            setSigningOut(false);
+        }
+    }
+
     const config = CONFIG[type];
     const Icon = config.icon;
+    const sessionState = security?.state;
 
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -244,6 +275,13 @@ export default function FinanceWorkspace({
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
+        if (type === "teacher" && sessionState !== "active") {
+            setData(null);
+            setError("");
+            setLoading(true);
+            return;
+        }
+
         const controller = new AbortController();
 
         setLoading(true);
@@ -271,7 +309,7 @@ export default function FinanceWorkspace({
             });
 
         return () => controller.abort();
-    }, [type, revision]);
+    }, [type, revision, sessionState]);
 
     async function applyForPartnership() {
         if (busy) return;
@@ -328,7 +366,18 @@ export default function FinanceWorkspace({
     ];
 
     return (
-        <div className="fta-finance">
+        <div className={`fta-finance ${type === "referral" ? "partner-premium" : ""}`}>
+            {type === "referral" && <aside className="partner-rail"><Link to="/portal/academy/referral" className="partner-identity"><img src="/branding/crestfirst.JPG" alt="First Tech Academy"/><span>First Tech Academy<small>PARTNER PROGRAMME</small></span></Link><small className="partner-rail-label">WORKSPACE</small>{tabs.map(([key,label],i)=>{const NavIcon=[Wallet,History,ArrowUpRight,Landmark][i];return <button key={key} className={tab===key?"selected":""} aria-current={tab===key?"page":undefined} onClick={()=>setTab(key)}><NavIcon size={19}/>{label}</button>})}<a href="https://firsttechacademy.com">Academy website <ArrowUpRight size={15}/></a><button
+        type="button"
+        className="partner-signout"
+        onClick={handlePartnerLogout}
+        disabled={signingOut}
+    >
+        <LogOut size={19}/>
+        {signingOut ? "Signing out…" : "Sign Out"}
+    </button>
+    <div className="partner-rail-note"><ShieldCheck size={20}/> Secure partner workspace</div></aside>}
+            <div className="partner-workspace-content">
             <header className="fta-fin-header">
                 <div className="fta-fin-brand">
                     <div className="fta-fin-brand-icon">
@@ -341,6 +390,18 @@ export default function FinanceWorkspace({
                     </div>
                 </div>
 
+                <div className="partner-header-actions">
+                {type === "referral" && (
+                    <button
+                        type="button"
+                        className="partner-header-signout"
+                        onClick={handlePartnerLogout}
+                        disabled={signingOut}
+                    >
+                        <LogOut size={16}/>
+                        {signingOut ? "Signing out…" : "Sign Out"}
+                    </button>
+                )}
                 <button
                     className="fta-fin-button"
                     disabled={loading}
@@ -349,6 +410,7 @@ export default function FinanceWorkspace({
                     <RefreshCw size={16} />
                     Refresh
                 </button>
+                </div>
             </header>
 
             <section className="fta-fin-heading">
@@ -388,7 +450,7 @@ export default function FinanceWorkspace({
                 <div className="fta-fin-panel">
                     <p>Financial information is unavailable.</p>
 
-                    <Link to="/academy/login">
+                    <Link to={type === "referral" ? "/referral/login" : "/academy/login"}>
                         Sign in to your account
                     </Link>
                 </div>
@@ -531,6 +593,7 @@ export default function FinanceWorkspace({
 
                                 <section className="fta-fin-panel">
                                     <h2>Financial overview</h2>
+                                    {type === "referral" && <><Metric icon={TrendingUp} label="Estimated earnings" value={wallet?.estimated_earnings == null ? "—" : money(wallet.estimated_earnings,currency)} note="Provisional · not withdrawable"/><p className="fta-fin-notice">Estimated earnings are not available for withdrawal until financial clearance.</p></>}
 
                                     {type === "referral" && (
                                         <>
@@ -550,6 +613,35 @@ export default function FinanceWorkspace({
 
                                     {type === "teacher" && (
                                         <>
+                                            <Metric
+                                                icon={TrendingUp}
+                                                label="Estimated earnings"
+                                                value={
+                                                    currency !== "NGN" ||
+                                                    wallet?.estimated_earnings == null
+                                                        ? "Unavailable"
+                                                        : money(wallet.estimated_earnings, currency)
+                                                }
+                                                note="Provisional · Not withdrawable"
+                                            />
+
+                                            {currency === "NGN" &&
+                                             wallet?.estimation_complete === false && (
+                                                <p className="fta-fin-notice">
+                                                    Some eligible payments are still
+                                                    being evaluated. This estimate
+                                                    may be incomplete.
+                                                </p>
+                                            )}
+
+                                            <p className="fta-fin-notice">
+                                                Estimated commissions become
+                                                pending earnings after financial
+                                                reconciliation. Teaching fulfillment
+                                                and financial approval are required
+                                                before withdrawal.
+                                            </p>
+
                                             <Metric
                                                 icon={GraduationCap}
                                                 label="Teacher commission pool"
@@ -643,7 +735,14 @@ export default function FinanceWorkspace({
                                 <h2>Recent earnings</h2>
 
                                 <EarningsTable
-                                    earnings={wallet?.earnings}
+                                    earnings={
+                                        ["referral", "teacher"].includes(type)
+                                            ? [
+                                                ...(wallet?.estimated_transactions || []),
+                                                ...(wallet?.earnings || [])
+                                            ]
+                                            : wallet?.earnings
+                                    }
                                     currency={currency}
                                 />
                             </section>
@@ -663,7 +762,14 @@ export default function FinanceWorkspace({
                             <h2>Earnings history</h2>
 
                             <EarningsTable
-                                earnings={wallet?.earnings}
+                                earnings={
+                                        ["referral", "teacher"].includes(type)
+                                            ? [
+                                                ...(wallet?.estimated_transactions || []),
+                                                ...(wallet?.earnings || [])
+                                            ]
+                                            : wallet?.earnings
+                                    }
                                 currency={currency}
                             />
                         </section>
@@ -685,6 +791,7 @@ export default function FinanceWorkspace({
 
                 First Tech Academy · Institutional Financial Services
             </footer>
+            </div>
         </div>
     );
 }

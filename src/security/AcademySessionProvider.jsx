@@ -35,10 +35,9 @@ function isStudentWorkspace(path) {
         path === "/portal/academy" ||
         path.startsWith("/portal/academy/");
 
+    // FTA_TEACHER_SESSION_PROTECTION_V1
     const excluded =
-        path === "/portal/academy/enroll" ||
-        path === "/portal/academy/teacher" ||
-        path.startsWith("/portal/academy/teacher/");
+        path === "/portal/academy/enroll";
 
     return inside && !excluded;
 }
@@ -95,7 +94,10 @@ export default function AcademySessionProvider({ children }) {
 
         clearSession();
 
-        navigate("/academy/login", {
+        navigate(
+            window.location.pathname.startsWith("/portal/academy/director")
+                ? "/academy/director/login"
+                : "/academy/login", {
             replace: true
         });
     }, [navigate, transition]);
@@ -281,7 +283,10 @@ export default function AcademySessionProvider({ children }) {
 
             setAuthorizedSid(null);
 
-            navigate("/academy/login", {
+            navigate(
+            window.location.pathname.startsWith("/portal/academy/director")
+                ? "/academy/director/login"
+                : "/academy/login", {
                 replace: true
             });
 
@@ -408,7 +413,10 @@ export default function AcademySessionProvider({ children }) {
                 setAuthorizedSid(null);
                 transition("checking");
 
-                navigate("/academy/login", {
+                navigate(
+            window.location.pathname.startsWith("/portal/academy/director")
+                ? "/academy/director/login"
+                : "/academy/login", {
                     replace: true
                 });
 
