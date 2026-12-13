@@ -1,3 +1,4 @@
+import DashboardAnnouncements from "../../academy/director/DashboardAnnouncements";
 // FTA_COURSE_ENROLLMENT_V1\n// FTA_HEADER_SEARCH_V1
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -222,6 +223,7 @@ export default function SignatureDashboard({
 
   return (
     <div className="sig-dashboard">
+<DashboardAnnouncements />
 
       <header className="sig-page-heading">
         <div>

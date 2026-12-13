@@ -1,3 +1,6 @@
+// FTA_OFFICIAL_CLASSROOM_START_WINDOW_V1
+import useOfficialClassroomAvailability from "./useOfficialClassroomAvailability";
+import "./officialClassroomAvailability.css";
 import { useEffect, useState } from "react";
 
 import {
@@ -42,6 +45,8 @@ function dateLabel(value) {
 }
 
 export default function TeacherProfessionalLiveClasses() {
+    const { availability: officialAvailability, refresh: refreshOfficialAvailability } = useOfficialClassroomAvailability("PROFESSIONAL");
+
     const [courses, setCourses] = useState([]);
     const [lessons, setLessons] = useState([]);
     const [sessions, setSessions] = useState([]);
@@ -527,16 +532,44 @@ export default function TeacherProfessionalLiveClasses() {
                             <div className="faculty-live-actions">
 
                                 {session.status === "SCHEDULED" && (
-                                    <button
-                                        disabled={busy}
-                                        className="faculty-button"
+                                    <>
+
+        <div className={
+            "fta-classroom-availability" +
+            (officialAvailability(session).canStart
+                ? " ready"
+                : "")
+        }>
+            <strong>
+                {officialAvailability(session).label}
+            </strong>
+
+            {officialAvailability(session).countdown && (
+                <small>
+                    Opens in{" "}
+                    {officialAvailability(session).countdown}
+                </small>
+            )}
+
+            <small>
+                Official academy timetable
+            </small>
+        </div>
+    
+<button
+title={officialAvailability(session).label}
+                                        disabled={busy || !officialAvailability(session).canStart}
+                                        className="fta-official-start-button faculty-button"
                                         onClick={() =>
                                             action(session, "start")
                                         }
                                     >
                                         <Radio size={16} />
-                                        Start classroom
+                                        {officialAvailability(session).canStart
+    ? "Start Classroom"
+    : officialAvailability(session).label}
                                     </button>
+</>
                                 )}
 
                                 {session.status === "LIVE" && (

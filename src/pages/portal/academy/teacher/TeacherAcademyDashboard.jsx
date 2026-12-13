@@ -1,3 +1,5 @@
+import FacultyQualifications from "./FacultyQualifications";
+import TeacherAcademicWorkspace from "./TeacherAcademicWorkspace";
 import { useEffect, useState } from "react";
 
 import {
@@ -57,6 +59,22 @@ export default function TeacherAcademyDashboard() {
             active = false;
         };
     }, [revision]);
+
+    // FTA_ACADEMIC_WORKSPACE_V1
+
+    const workspaceModes = {
+        academic: "forms",
+        students: "students",
+        curriculum: "curriculum",
+    };
+
+    if (workspaceModes[view]) {
+        return (
+            <TeacherAcademicWorkspace
+                mode={workspaceModes[view]}
+            />
+        );
+    }
 
     if (loading) {
         return (
@@ -122,9 +140,10 @@ export default function TeacherAcademyDashboard() {
                         teaching responsibilities,
                         together in one workspace.
                     </p>
+                    <div className="fp-quick-actions"><Link className="faculty-button" to={`${root}/live-classes`}><Video size={17} /> Live classroom <ArrowRight size={16} /></Link><Link className="faculty-secondary" to={`${root}/earnings`}>Earnings centre <ArrowRight size={16} /></Link></div>
                 </div>
 
-                <GraduationCap size={76} strokeWidth={1} />
+                <img className="fp-hero-crest" src="/branding/crestfirst.JPG" alt="First Tech Academy crest" />
             </section>
 
             <section className="faculty-stats">
@@ -135,10 +154,13 @@ export default function TeacherAcademyDashboard() {
                     >
                         <Icon size={22} />
                         <span>{label}</span>
-                        <strong>{value}</strong>
+                        <strong>{value ?? "—"}</strong>
                     </article>
                 ))}
             </section>
+
+            {/* FTA_FACULTY_QUALIFICATIONS_V1 */}
+            <FacultyQualifications revision={revision} />
 
             <div className="faculty-section-heading">
                 <div>
@@ -251,7 +273,7 @@ export default function TeacherAcademyDashboard() {
                                     <h3>{item.course_name}</h3>
 
                                     <div className="faculty-permissions">
-                                        {Object.entries(item.permissions)
+                                        {Object.entries(item.permissions || {})
                                             .filter(([, allowed]) => allowed)
                                             .map(([name]) => (
                                                 <small key={name}>

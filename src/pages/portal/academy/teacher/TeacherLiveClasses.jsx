@@ -1,3 +1,6 @@
+// FTA_OFFICIAL_CLASSROOM_START_WINDOW_V1
+import useOfficialClassroomAvailability from "./useOfficialClassroomAvailability";
+import "./officialClassroomAvailability.css";
 import { API_BASE_URL } from "../../../../config/site.js";
 
 import {
@@ -1183,6 +1186,8 @@ function TeacherClassroomModal({
 // ============================================================
 
 export default function TeacherLiveClasses() {
+    const { availability: officialAvailability, refresh: refreshOfficialAvailability } = useOfficialClassroomAvailability("ACADEMIC");
+
 
     const [sessions, setSessions] = useState([]);
 
@@ -1340,6 +1345,12 @@ export default function TeacherLiveClasses() {
     // --------------------------------------------------------
 
     const startClassroom = async (session) => {
+
+        if (!officialAvailability(session).canStart) {
+            refreshOfficialAvailability();
+            return;
+        }
+
         if (
             actionRef.current ||
             activeConnectionRef.current
@@ -1877,23 +1888,52 @@ export default function TeacherLiveClasses() {
 
                                             {isScheduled && (
 
-                                                <button
+                                                <>
+
+        <div className={
+            "fta-classroom-availability" +
+            (officialAvailability(session).canStart
+                ? " ready"
+                : "")
+        }>
+            <strong>
+                {officialAvailability(session).label}
+            </strong>
+
+            {officialAvailability(session).countdown && (
+                <small>
+                    Opens in{" "}
+                    {officialAvailability(session).countdown}
+                </small>
+            )}
+
+            <small>
+                Official academy timetable
+            </small>
+        </div>
+    
+<button
+title={officialAvailability(session).label}
                                                     type="button"
                                                     onClick={() => startClassroom(session)}
                                                     disabled={
+    !officialAvailability(session).canStart ||
                                                         isBusy ||
                                                         Boolean(actionSessionId) ||
                                                         Boolean(activeConnection)
                                                     }
-                                                    className="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                                    className="fta-official-start-button flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
                                                 >
 
                                                     {isBusy
                                                         ? "Starting classroom..."
-                                                        : "Start Classroom"
+                                                        : officialAvailability(session).canStart
+    ? "Start Classroom"
+    : officialAvailability(session).label
                                                     }
 
                                                 </button>
+</>
 
                                             )}
 

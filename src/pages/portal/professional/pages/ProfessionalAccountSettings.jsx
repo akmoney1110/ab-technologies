@@ -152,7 +152,7 @@ function SettingRow({ item, detail, onClick }) {
   );
 }
 
-export default function ProfessionalAccountSettings() {
+export default function ProfessionalAccountSettings({ loginPath = "/academy/login" } = {}) {
   const [account, setAccount] = useState(null);
   const [section, setSection] = useState("overview");
   const [photo, setPhoto] = useState("");
@@ -411,7 +411,7 @@ export default function ProfessionalAccountSettings() {
 
       clearSession();
 
-      window.location.assign("/academy/login");
+      window.location.assign(loginPath);
     });
   }
 

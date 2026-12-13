@@ -1,0 +1,226 @@
+.taw {
+    display: grid;
+    gap: 24px;
+    color: #172b45;
+    min-width: 0;
+}
+
+.taw-hero {
+    background: linear-gradient(120deg, #10254c, #203e66);
+    color: white;
+    border-radius: 18px;
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.taw-hero small {
+    color: #e0c17d;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.taw-hero h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 750;
+    margin: 10px 0;
+}
+
+.taw-hero p {
+    color: #d6e0ef;
+}
+
+.taw-hero img {
+    width: 90px;
+    max-width: 22%;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.taw-stats,
+.taw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 16px;
+}
+
+.taw-stats article,
+.taw-card,
+.taw-empty {
+    background: white;
+    border: 1px solid #e0e6ef;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 3px 12px #10254c08;
+}
+
+.taw-stats article {
+    display: grid;
+    gap: 12px;
+}
+
+.taw-stats svg {
+    color: #a78646;
+}
+
+.taw-stats span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.taw-stats strong {
+    font-size: 30px;
+    color: #10254c;
+}
+
+.taw-card h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.taw-card small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.taw-card-stats {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.taw-card-stats span,
+.taw button,
+.taw-search,
+.taw summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.taw-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.taw button,
+.taw select,
+.taw input {
+    border: 1px solid #d8e0eb;
+    border-radius: 8px;
+    padding: 11px 14px;
+    background: white;
+    color: #10254c;
+    font-size: 13px;
+}
+
+.taw button {
+    cursor: pointer;
+    font-weight: 650;
+}
+
+.taw button:hover {
+    background: #10254c;
+    color: white;
+}
+
+.taw-search {
+    margin-bottom: 22px;
+}
+
+.taw-search input {
+    flex: 1;
+    min-width: 0;
+}
+
+.taw-table-scroll {
+    overflow-x: auto;
+}
+
+.taw table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.taw th {
+    background: #f0f4f9;
+    color: #475569;
+    font-size: 12px;
+    padding: 14px;
+}
+
+.taw td {
+    padding: 17px 14px;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 13px;
+}
+
+.taw td small {
+    display: block;
+    margin-top: 5px;
+}
+
+.taw details {
+    border: 1px solid #e1e7ef;
+    border-radius: 9px;
+    margin: 12px 0;
+    padding: 14px;
+}
+
+.taw summary {
+    cursor: pointer;
+    font-weight: 650;
+}
+
+.taw details details {
+    margin-left: 12px;
+}
+
+.taw-lesson p {
+    margin: 12px 0;
+    color: #475569;
+}
+
+.taw-profile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.taw-profile dt {
+    color: #64748b;
+}
+
+.taw-profile dd {
+    font-weight: 650;
+}
+
+.taw-empty {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+@media (max-width: 600px) {
+    .taw-hero {
+        padding: 22px;
+    }
+
+    .taw-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .taw-card {
+        padding: 15px;
+    }
+
+    .taw-toolbar select {
+        width: 100%;
+    }
+}

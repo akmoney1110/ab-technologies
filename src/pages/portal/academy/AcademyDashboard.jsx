@@ -1,3 +1,5 @@
+import DashboardAnnouncements from "./director/DashboardAnnouncements";
+import StudentFaculty from "./StudentFaculty";
 import { API_BASE_URL } from "../../../config/site.js";
 // PROMOTION_DASHBOARD_V2
 import PendingPromotionCard from "./PendingPromotionCard";
@@ -660,6 +662,8 @@ export default function AcademyDashboard() {
                 <button type="button" onClick={() => setRefreshKey(v => v + 1)} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium dark:border-white/10 dark:bg-[#0b1728]"><RefreshCw size={15} /> Refresh</button>
             </header>
             <SpecializationNotice />
+<DashboardAnnouncements />
+            
 
             {(dashboard?.pending_promotions || []).map(promotion => (
                 <PendingPromotionCard
@@ -673,7 +677,7 @@ export default function AcademyDashboard() {
             <section className="relative isolate overflow-hidden rounded-2xl bg-[#10254C] p-6 text-white sm:p-8">
                 <img alt="" aria-hidden="true" src={`${import.meta.env.BASE_URL}branding/780A0664-DCB9-47E9-8522-CB1E1AA1F8CB.PNG`} className="pointer-events-none absolute -right-12 -top-20 -z-10 w-96 opacity-10" />
                 <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-                    <div><div className="flex flex-wrap items-center gap-3 text-xs text-[#E4CFA8]"><span className="uppercase tracking-[.18em]">Current academic placement</span><span className="rounded border border-white/20 px-2 py-1">{enrollmentStatus}</span></div><h2 className="mt-3 text-3xl font-semibold sm:text-4xl">{level}</h2><p className="mt-2 text-sm text-slate-200">{programme}</p><div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-200"><span>{currentTerm}</span><span>{academicYear}</span><span>{learningMode}</span></div><div className="mt-6 flex flex-wrap gap-2"><button onClick={() => navigate('/portal/academy/lessons')} className="inline-flex items-center gap-2 rounded-lg bg-[#C4A265] px-4 py-3 text-sm font-bold text-[#091831]">{dashboard?.read_only ? 'Review completed Form' : 'Continue learning'}<ArrowRight size={16} /></button><button onClick={() => navigate('/portal/academy/examinations')} className="rounded-lg border border-white/30 px-4 py-3 text-sm">Examination centre</button></div></div>
+                    <div><div className="flex flex-wrap items-center gap-3 text-xs text-[#E4CFA8]"><span className="uppercase tracking-[.18em]">Current academic placement</span><span className="rounded border border-white/20 px-2 py-1">{enrollmentStatus}</span></div><h2 className="mt-3 text-3xl font-semibold sm:text-4xl">{level}</h2><p className="mt-2 text-sm text-slate-200">{programme}</p><div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-200"><span>{currentTerm}</span><span>{academicYear}</span><span>{learningMode}</span><StudentFaculty compact form={level} term={dashboard?.current_term?.term_number} /></div><div className="mt-6 flex flex-wrap gap-2"><button onClick={() => navigate('/portal/academy/lessons')} className="inline-flex items-center gap-2 rounded-lg bg-[#C4A265] px-4 py-3 text-sm font-bold text-[#091831]">{dashboard?.read_only ? 'Review completed Form' : 'Continue learning'}<ArrowRight size={16} /></button><button onClick={() => navigate('/portal/academy/examinations')} className="rounded-lg border border-white/30 px-4 py-3 text-sm">Examination centre</button></div></div>
                     <ProgressRing progress={progressPercentage} />
                 </div>
             </section>

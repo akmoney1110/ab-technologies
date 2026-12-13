@@ -1,3 +1,4 @@
+import AnnouncementInbox from "../pages/portal/academy/director/AnnouncementInbox";
 import {
     createContext,
     useContext,
@@ -542,6 +543,7 @@ export default function AcademySessionProvider({ children }) {
                 style={blocked ? { display: "none" } : undefined}
                 aria-hidden={blocked ? true : undefined}
             >
+                {protectedRoute && authorized && !blocked && location.pathname.startsWith("/portal/academy") && !location.pathname.startsWith("/portal/academy/director") && <AnnouncementInbox/>}
                 {(!protectedRoute || authorized)
                     ? children
                     : null}

@@ -1,0 +1,41 @@
+.fta-classroom-availability {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.fta-classroom-availability strong {
+    font-size: 12px;
+    font-weight: 700;
+    color: #10254c;
+}
+
+.fta-classroom-availability small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.fta-classroom-availability.ready {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+}
+
+.fta-classroom-availability.ready strong {
+    color: #166534;
+}
+
+.fta-official-start-button:disabled {
+    cursor: not-allowed !important;
+    opacity: 0.5 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}

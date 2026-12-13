@@ -1,3 +1,6 @@
+import WalletConversion from "./WalletConversion";
+import DirectorUSDPolicy from "./DirectorUSDPolicy";
+import PartnerProfile from "../referral/PartnerProfile";
 import DirectorFulfillment from "./DirectorFulfillment";
 import DirectorWithdrawalQueue from "./DirectorWithdrawalQueue";
 import WithdrawalPanel from "./WithdrawalPanel";
@@ -99,7 +102,7 @@ function Empty({ title, description }) {
     );
 }
 
-function WalletCard({ wallet, currency, onWithdraw }) {
+function WalletCard({ wallet, currency, onWithdraw, globalPartner }) {
     return (
         <section className="fta-fin-wallet">
             <div className="fta-fin-wallet-top">
@@ -107,7 +110,7 @@ function WalletCard({ wallet, currency, onWithdraw }) {
                     <span>AVAILABLE BALANCE</span>
 
                     <h2>
-                        {money(wallet?.available, currency)}
+                        {money(wallet?.withdrawable ?? wallet?.available, currency)}
                     </h2>
                 </div>
 
@@ -116,7 +119,7 @@ function WalletCard({ wallet, currency, onWithdraw }) {
 
             <div className="fta-fin-wallet-details">
                 <div>
-                    <span>Pending balance</span>
+                    <span>Pending balance {wallet?.pending_on_hold ? "(held)" : ""}</span>
                     <strong>
                         {money(wallet?.pending, currency)}
                     </strong>
@@ -146,8 +149,9 @@ function WalletCard({ wallet, currency, onWithdraw }) {
                 Withdraw funds
             </button>
 
+            {Number(wallet?.frozen_available)>0 && <p>Restricted balance: {money(wallet.frozen_available,currency)}</p>}
             <small>
-                Withdrawals require verified bank details and your security PIN. Eligible payments are processed automatically.
+                {globalPartner && currency === "USD" ? "USD payouts are not enabled yet. Your USD earnings remain recorded in your wallet." : "Withdrawals require verified bank details and your security PIN. Eligible payments are processed automatically."}
             </small>
         </section>
     );
@@ -268,7 +272,9 @@ export default function FinanceWorkspace({
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    const [currency, setCurrency] = useState("NGN");
+    const [selectedCurrency, setCurrency] = useState(type === "referral" ? "USD" : "NGN");
+    const visibleCurrencies = type === "referral" ? (data?.visible_currencies || ["USD"]) : ["NGN", "USD"];
+    const currency = visibleCurrencies.includes(selectedCurrency) ? selectedCurrency : visibleCurrencies[0];
     const [tab, setTab] = useState("overview");
     const [revision, setRevision] = useState(0);
     const [busy, setBusy] = useState(false);
@@ -363,11 +369,12 @@ export default function FinanceWorkspace({
         ["earnings", "Earnings history"],
         ["withdrawals", "Withdrawals"],
         ["bank", "Bank accounts"],
+        ...(type === "referral" ? [["profile", "My profile"]] : []),
     ];
 
     return (
         <div className={`fta-finance ${type === "referral" ? "partner-premium" : ""}`}>
-            {type === "referral" && <aside className="partner-rail"><Link to="/portal/academy/referral" className="partner-identity"><img src="/branding/crestfirst.JPG" alt="First Tech Academy"/><span>First Tech Academy<small>PARTNER PROGRAMME</small></span></Link><small className="partner-rail-label">WORKSPACE</small>{tabs.map(([key,label],i)=>{const NavIcon=[Wallet,History,ArrowUpRight,Landmark][i];return <button key={key} className={tab===key?"selected":""} aria-current={tab===key?"page":undefined} onClick={()=>setTab(key)}><NavIcon size={19}/>{label}</button>})}<a href="https://firsttechacademy.com">Academy website <ArrowUpRight size={15}/></a><button
+            {type === "referral" && <aside className="partner-rail"><Link to="/portal/academy/referral" className="partner-identity"><img src="/branding/crestfirst.JPG" alt="First Tech Academy"/><span>First Tech Academy<small>PARTNER PROGRAMME</small></span></Link><small className="partner-rail-label">WORKSPACE</small>{tabs.map(([key,label],i)=>{const NavIcon=[Wallet,History,ArrowUpRight,Landmark,Users][i];return <button key={key} className={tab===key?"selected":""} aria-current={tab===key?"page":undefined} onClick={()=>setTab(key)}><NavIcon size={19}/>{label}</button>})}<a href="https://firsttechacademy.com">Academy website <ArrowUpRight size={15}/></a><button
         type="button"
         className="partner-signout"
         onClick={handlePartnerLogout}
@@ -416,18 +423,18 @@ export default function FinanceWorkspace({
             <section className="fta-fin-heading">
                 <div>
                     <p>{config.eyebrow}</p>
-                    <h1>{config.title}</h1>
+                    <h1>{tab === "profile" ? "My profile" : config.title}</h1>
                     <span>{config.description}</span>
                 </div>
 
                 <div className="fta-fin-currencies">
-                    {["NGN", "USD"].map(item => (
+                    {visibleCurrencies.map(item => (
                         <button
                             key={item}
                             className={currency === item ? "active" : ""}
                             onClick={() => setCurrency(item)}
                         >
-                            {item}
+                            {type === "referral" ? (item === "USD" ? "USD · US Dollar" : "NGN · Nigerian Naira") : item}
                         </button>
                     ))}
                 </div>
@@ -458,7 +465,7 @@ export default function FinanceWorkspace({
 
             {!loading && data && (
                 <>
-                    {type === "referral" && (
+                    {type === "referral" && tab !== "profile" && (
                         <section className="fta-fin-panel">
                             {!data.registered ? (
                                 <>
@@ -545,6 +552,7 @@ export default function FinanceWorkspace({
                         ))}
                     </nav>
 
+                    {type === "referral" && tab === "profile" && <PartnerProfile data={data} onBank={() => setTab("bank")} />}
                     {tab === "overview" && (
                         <>
                             {type === "academy" && institution && (
@@ -588,9 +596,11 @@ export default function FinanceWorkspace({
                                 <WalletCard
                                     wallet={wallet}
                                     currency={currency}
+                                    globalPartner={type === "referral"}
                                     onWithdraw={() => setTab("withdrawals")}
                                 />
 
+                                {currency === "USD" && wallet?.id && <WalletConversion wallet={wallet} onRefresh={() => setRevision(v => v + 1)} />}
                                 <section className="fta-fin-panel">
                                     <h2>Financial overview</h2>
                                     {type === "referral" && <><Metric icon={TrendingUp} label="Estimated earnings" value={wallet?.estimated_earnings == null ? "—" : money(wallet.estimated_earnings,currency)} note="Provisional · not withdrawable"/><p className="fta-fin-notice">Estimated earnings are not available for withdrawal until financial clearance.</p></>}
@@ -775,12 +785,13 @@ export default function FinanceWorkspace({
                         </section>
                     )}
 
-                    {type === "academy" && tab === "withdrawals" && <DirectorWithdrawalQueue onRefresh={() => setRevision(v => v + 1)} />}
+                    {type === "academy" && tab === "withdrawals" && <DirectorUSDPolicy />}
+{type === "academy" && tab === "withdrawals" && <DirectorWithdrawalQueue onRefresh={() => setRevision(v => v + 1)} />}
 {type === "academy" && tab === "withdrawals" && <DirectorFulfillment onRefresh={() => setRevision(v => v + 1)} />}
                     {(tab === "withdrawals" || tab === "bank") && (
                         <section className="fta-fin-panel">
                             <h2>{tab === "bank" ? "Bank accounts" : "Withdrawals"}</h2>
-                            <WithdrawalPanel key={`${wallet?.id}-${tab}`} wallet={wallet} currency={currency} mode={tab} onRefresh={() => setRevision(v => v + 1)} />
+                            {type === "referral" && currency === "USD" ? <p>International USD payouts are not enabled yet. No payout account is required at this time.</p> : <WithdrawalPanel key={`${wallet?.id}-${tab}`} wallet={wallet} currency={currency} mode={tab} onRefresh={() => setRevision(v => v + 1)} />}
                         </section>
                     )}
                 </>

@@ -1,0 +1,204 @@
+.ftp,
+.ftp-workspace {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+    width: 100%;
+}
+
+.ftp-banner {
+    background: linear-gradient(125deg, #0b1935, #183764);
+    color: white;
+    border-radius: 15px;
+    padding: clamp(20px, 4vw, 35px);
+    border-bottom: 3px solid #c5a366;
+}
+
+.ftp-banner small {
+    color: #e3c78c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.ftp-banner h2 {
+    color: white;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    margin: 12px 0 8px;
+}
+
+.ftp-banner p {
+    color: #d4deee;
+    font-size: 13px;
+}
+
+.ftp-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 18px;
+}
+
+.ftp-card {
+    background: white;
+    border: 1px solid #e0e6ef;
+    border-radius: 14px;
+    padding: clamp(16px, 3vw, 24px);
+    min-width: 0;
+    box-shadow: 0 4px 16px #10254c05;
+}
+
+.ftp-card h2,
+.ftp-card h3 {
+    color: #10254c;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.ftp-card small {
+    display: block;
+    margin-top: 12px;
+    color: #9a793e;
+    font-weight: 700;
+}
+
+.ftp-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.ftp-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ftp-instructions {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ftp-actions,
+.ftp-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ftp-actions {
+    margin-top: 22px;
+}
+
+.ftp button,
+.ftp-workspace button.ftp-primary,
+.ftp-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    background: white;
+    color: #10254c;
+    padding: 11px 15px;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.ftp button.ftp-primary {
+    background: #10254c;
+    border-color: #10254c;
+    color: white;
+}
+
+.ftp button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.ftp-stats {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.ftp-stats > div {
+    background: #f7f9fc;
+    border: 1px solid #e3e8f0;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.ftp-stats small {
+    color: #64748b;
+    font-size: 11px;
+    margin: 0;
+}
+
+.ftp-stats strong {
+    display: block;
+    color: #10254c;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.ftp-table-scroll {
+    overflow-x: auto;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.ftp-table-scroll table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.ftp-table-scroll th {
+    background: #f3f6fa;
+    color: #10254c;
+    font-size: 11px;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.ftp-table-scroll td,
+.ftp-table-scroll th {
+    padding: 14px;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.ftp-table-scroll td {
+    color: #334155;
+    font-size: 13px;
+}
+
+.ftp-safety {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f7f9fc;
+    border: 1px solid #dce4ef;
+    border-left: 3px solid #b58b43;
+    color: #334155;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.ftp-note {
+    margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+    .ftp-actions button {
+        width: 100%;
+    }
+}

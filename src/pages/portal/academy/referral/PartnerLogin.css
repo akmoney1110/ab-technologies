@@ -1,0 +1,471 @@
+/* First Tech Academy — Partner authentication V2 */
+
+.fta-login.fta-partner-login-v2 {
+    --navy: #10254c;
+    --gold: #c5a365;
+    --muted: #69778c;
+    --line: #dfe5ed;
+
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    background: #fff;
+    color: var(--navy);
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+}
+
+/* Institutional branding */
+
+.fta-partner-login-v2.fta-login .fta-login-brand {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(32px, 4.5vw, 72px);
+    gap: 48px;
+    background: linear-gradient(
+        155deg,
+        #0b1c39 0%,
+        #10254c 60%,
+        #1c375e 100%
+    );
+    color: #fff;
+    border-right: 2px solid #c5a365;
+}
+
+.fta-partner-login-v2 .fta-login-brand::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 100px,
+        rgba(197,163,101,.035) 101px,
+        transparent 102px
+    );
+    pointer-events: none;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-watermark {
+    width: 85%;
+    height: 70%;
+    left: 12%;
+    top: 18%;
+    opacity: .055;
+    object-fit: contain;
+}
+
+.fta-partner-login-v2 .fta-login-identity {
+    gap: 15px;
+    align-items: center;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-identity img {
+    width: 64px;
+    height: 58px;
+    border-radius: 7px;
+    padding: 5px;
+    background: white;
+    flex-shrink: 0;
+}
+
+.fta-partner-login-v2 .fta-login-identity strong {
+    color: white;
+    font-size: clamp(12px, 1.25vw, 17px);
+    font-weight: 650;
+    letter-spacing: .035em;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-identity small {
+    color: #d9bc85;
+    font-size: 10px;
+    letter-spacing: .2em;
+    margin-top: 6px;
+}
+
+.fta-partner-login-v2 .fta-login-message {
+    max-width: 510px;
+    margin: auto 0;
+}
+
+.fta-partner-login-v2 .fta-login-message::before {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 2px;
+    background: #c5a365;
+    margin-bottom: 24px;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-message > span {
+    color: #d9bc85;
+    font-size: 10px;
+    letter-spacing: .22em;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-message h2 {
+    color: white;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(34px, 3.5vw, 56px);
+    line-height: 1.18;
+    letter-spacing: -1.5px;
+    margin: 24px 0;
+    text-wrap: balance;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-message p {
+    color: #bdc9dc;
+    font-size: 15px;
+    line-height: 1.85;
+    max-width: 370px;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-brand-footer {
+    color: #b9c6da;
+    border-top: 1px solid #c5a36540;
+    font-size: 11px;
+    padding-top: 22px;
+}
+
+.fta-partner-login-v2 .fta-login-brand-footer span {
+    color: #d9bc85;
+}
+
+/* Authentication area */
+
+.fta-partner-login-v2.fta-login .fta-login-main {
+    position: relative;
+    min-width: 0;
+    background: #fcfdfe;
+    color: var(--navy);
+    padding: 32px clamp(28px, 5vw, 90px);
+    gap: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-main::before {
+    display: none;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-back {
+    align-self: flex-end;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    gap: 7px;
+}
+
+.fta-partner-login-v2 .fta-login-back:hover {
+    color: var(--navy);
+}
+
+.fta-partner-login-v2.fta-login .fta-login-form-wrap {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding: 20px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-kicker {
+    color: #92713d;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    font-weight: 700;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-main h1 {
+    color: var(--navy);
+    font-size: clamp(32px, 3vw, 44px);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -1.7px;
+    margin: 17px 0 12px;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-intro {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 30px;
+}
+
+.fta-partner-login-v2.fta-login form label {
+    color: #263b59;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+/* Inputs */
+
+.fta-partner-login-v2.fta-login .fta-login-field {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 53px;
+    padding: 0 14px;
+    margin-bottom: 22px;
+    border: 1px solid #d6dee9;
+    border-radius: 7px;
+    background: #fff;
+    color: #8591a3;
+    box-shadow: 0 1px 2px rgba(16,37,76,.025);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.fta-partner-login-v2 .fta-login-field > svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-field input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 15px 0;
+    color: var(--navy);
+    font-size: 14px;
+    border: 0;
+    background: transparent;
+    outline: none;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-field input::placeholder {
+    color: #8c97a8;
+    opacity: 1;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-field:focus-within {
+    border-color: #b99a63;
+    box-shadow: 0 0 0 3px #c5a36520;
+}
+
+.fta-partner-login-v2 .fta-login-field button {
+    color: #758398;
+    flex-shrink: 0;
+}
+
+/* Recovery and sign-in controls */
+
+.fta-partner-login-v2.fta-login .fta-recovery-link {
+    color: #10254c;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fta-partner-login-v2 .fta-recovery-link:hover {
+    text-decoration: underline;
+}
+
+.fta-partner-login-v2.fta-login .fta-forgot {
+    margin: -10px 0 19px auto;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-submit {
+    width: 100%;
+    min-height: 54px;
+    border: 1px solid #10254c;
+    border-radius: 7px;
+    background: #10254c;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .05px;
+    box-shadow: 0 4px 12px rgba(16,37,76,.10);
+}
+
+.fta-partner-login-v2.fta-login .fta-login-submit:hover:not(:disabled) {
+    background: #1d3a65;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.fta-partner-login-v2.fta-login .fta-login-spinner {
+    border-color: #ffffff50;
+    border-top-color: white;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-registration {
+    margin-top: 28px;
+}
+
+.fta-partner-login-v2 .fta-login-registration-divider {
+    color: #7b8799;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-register-button {
+    min-height: 49px;
+    border: 1px solid #c5a365;
+    border-radius: 7px;
+    background: transparent;
+    color: #10254c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-register-button:hover {
+    background: #f8f4ec;
+}
+
+.fta-partner-login-v2 .fta-login-registration > p {
+    color: #7b8799;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+/* Security and institutional footer */
+
+.fta-partner-login-v2.fta-login .fta-login-note {
+    border-top: 1px solid #e4e8ee;
+    color: #788598;
+    font-size: 11px;
+    line-height: 1.65;
+    padding-top: 18px;
+    margin-top: 25px;
+    justify-content: center;
+}
+
+.fta-partner-login-v2 .fta-login-note p {
+    margin: 0;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-note svg {
+    color: #9d804a;
+    width: 18px;
+    height: 18px;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-main footer {
+    color: #8994a5;
+    font-size: 11px;
+    text-align: center;
+}
+
+.fta-partner-login-v2.fta-login .fta-login-error {
+    font-size: 13px;
+    border-radius: 7px;
+    line-height: 1.6;
+}
+
+.fta-partner-login-v2.fta-login .fta-recovery-meta {
+    color: #69778c;
+}
+
+.fta-partner-login-v2.fta-login .fta-otp-cells span {
+    border: 1px solid #d6dee9;
+    border-radius: 7px;
+    background: white;
+}
+
+.fta-partner-login-v2.fta-login .fta-strength span {
+    background: #e3e8ef;
+}
+
+.fta-partner-login-v2.fta-login .fta-strength .filled {
+    background: #b99a63;
+}
+
+.fta-partner-login-v2 :focus-visible {
+    outline: 2px solid #b99a63;
+    outline-offset: 3px;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+    .fta-login.fta-partner-login-v2 {
+        grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-brand {
+        padding: 30px;
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-main {
+        padding: 28px 34px;
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-message h2 {
+        font-size: 36px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    .fta-login.fta-partner-login-v2 {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-brand {
+        padding: 25px;
+        gap: 30px;
+        border-right: 0;
+        border-bottom: 2px solid #c5a365;
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-identity img {
+        width: 48px;
+        height: 45px;
+    }
+
+    .fta-partner-login-v2 .fta-login-message::before {
+        display: none;
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-message h2 {
+        font-size: clamp(27px,6vw,36px);
+        margin: 12px 0 4px;
+        letter-spacing: -.7px;
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-message p,
+    .fta-partner-login-v2.fta-login .fta-login-brand-footer {
+        display: none;
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-main {
+        padding: 24px;
+        gap: 24px;
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-form-wrap {
+        margin: 0 auto;
+        padding: 6px 0;
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-main h1 {
+        font-size: 34px;
+    }
+
+    .fta-partner-login-v2.fta-login .fta-login-field input {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fta-partner-login-v2 * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

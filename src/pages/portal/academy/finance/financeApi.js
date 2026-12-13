@@ -29,7 +29,7 @@ export async function financeRequest(path, options = {}) {
         throw new Error(
             typeof data?.detail === "string"
                 ? data.detail
-                : `Financial request failed (${response.status}).`
+                : Array.isArray(data) ? data.map(String).join("; ") : data && typeof data === "object" ? Object.entries(data).map(([k,v])=>`${k}: ${Array.isArray(v)?v.join("; "):String(v)}`).join("; ") : `Financial request failed (${response.status}).`
         );
     }
 

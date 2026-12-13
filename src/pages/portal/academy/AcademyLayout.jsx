@@ -36,6 +36,7 @@ import {
     Sparkles,
 } from "lucide-react";
 
+import { Video as ClassroomIcon, CalendarDays as TimetableIcon } from "lucide-react";
 const navigation = [
 
     // FTA_STUDENT_REFERRAL_MENU_V1
@@ -59,6 +60,9 @@ const navigation = [
                 path: "/portal/academy",
                 icon: LayoutDashboard,
             },
+            { label: "Live Classrooms", path: "/portal/academy/classrooms", icon: ClassroomIcon },
+            { label: "My Timetable", path: "/portal/academy/timetable", icon: TimetableIcon },
+            { label: "My Faculty", path: "/portal/academy/faculty", icon: GraduationCap },
             {
                 label: "My Lessons",
                 path: "/portal/academy/lessons",

@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import {
     ArrowRight,
@@ -17,6 +17,7 @@ import {
 } from "../../../../config/site.js";
 
 import "./partnerRegistration.css";
+import "./partnerPremium.css";
 
 const BRAND = `${import.meta.env.BASE_URL}branding/`;
 
@@ -35,6 +36,7 @@ const FIELDS = [
 
 export default function PartnerRegistration() {
 
+    const location = useLocation();
     const [form, setForm] = useState({
         first_name: "",
         last_name: "",
@@ -139,8 +141,9 @@ export default function PartnerRegistration() {
         }
     }
 
+    if (location.pathname.replace(/\/+$/, "") === "/referral") return <main className="partner-landing"><header><Link to="/referral" className="partner-identity"><img src="/branding/crestfirst.JPG" alt="First Tech Academy"/><span>First Tech Academy<small>PARTNER PROGRAMME</small></span></Link><Link className="partner-action" to="/referral/login">Partner sign in <ArrowRight size={17}/></Link></header><section className="partner-hero"><div><small>THE FIRST TECH ACADEMY PARTNER PROGRAMME</small><h1>Connections that<br/>create opportunity.</h1><p>Introduce learners to practical technology education and earn commissions on eligible net tuition payments.</p><Link className="partner-action gold" to="/referral/register">Become a partner <ArrowRight size={18}/></Link></div></section><section className="partner-landing-body"><small>PARTNERSHIP REWARDS</small><h2>Grow with the academy.</h2><div className="partner-benefit-grid">{[["15%","Self-paced tuition"],["10%","Live teacher tuition"],["Free","Partner registration"]].map(([v,l])=><article key={l}><strong>{v}</strong><h3>{l}</h3><p>{v === "Free" ? "No academic enrollment required." : "On eligible net tuition, subject to financial clearance."}</p></article>)}</div><h2>From introduction to impact.</h2><div className="partner-benefit-grid">{["Create your partner account","Share your personal referral link","Track eligible earnings and withdrawals"].map((v,i)=><article key={v}><small>0{i+1}</small><h3>{v}</h3></article>)}</div><Link className="partner-action" to="/referral/register">Start your application <ArrowRight size={18}/></Link></section><footer>First Tech Academy · Education. simplified.</footer></main>;
     return (
-        <main className="fta-partner-registration">
+        <main className="fta-partner-registration partner-auth">
 
             <aside className="fta-partner-brand">
 

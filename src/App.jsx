@@ -1,8 +1,13 @@
+// FTA_TEACHER_TIMETABLE_V1
+import TeacherTimetable from "./pages/portal/academy/teacher/TeacherTimetable.jsx";
+// FTA_TEACHER_PROFILE_ROUTE_V1
+import TeacherProfile from "./pages/portal/academy/teacher/TeacherProfile.jsx";
 import TeacherRecruitment from "./pages/recruitment/TeacherRecruitment";
 // FTA_PARTNER_REGISTRATION_ROUTES_V1
 import PartnerRegistration from "./pages/portal/academy/referral/PartnerRegistration.jsx";
 // FTA_FINANCE_WORKSPACE_V1
 import FinanceWorkspace from "./pages/portal/academy/finance/FinanceWorkspace.jsx";
+import DirectorWorkspace from "./pages/portal/academy/director/DirectorWorkspace.jsx";
 // FTA_PRO_WORKSPACE_V1
 import ProfessionalWorkspace from "./pages/portal/professional/ProfessionalWorkspace.jsx";
 import AcademyGuestGuard from "./security/AcademyGuestGuard.jsx";
@@ -68,6 +73,8 @@ import ProcurementTracking from "./components/ProcurementTracking";
 
 import AcademyLayout from "./pages/portal/academy/AcademyLayout";
 import AcademyProfile from "./pages/portal/academy/AcademyProfile";
+import StudentSchedule from "./pages/portal/academy/StudentSchedule";
+import StudentFaculty from "./pages/portal/academy/StudentFaculty";
 
 import AcademyDashboard from "./pages/portal/academy/AcademyDashboard";
 import AcademyTuition from "./pages/portal/academy/AcademyTuition";
@@ -996,10 +1003,33 @@ function AppContent() {
             element={<FinanceWorkspace type="referral" />}
         />
 
+        <Route path="/portal/academy/finance" element={<Navigate to="/portal/academy/director/finance" replace />} />
+        <Route path="/portal/academy/director" element={<DirectorWorkspace />} />
+        <Route path="/portal/academy/director/profile" element={<DirectorWorkspace />} />
+        {/* FTA_EXAM_CENTRE_V1 */}
+        <Route path="/portal/academy/director/announcements" element={<DirectorWorkspace/>} />
+        <Route path="/portal/academy/director/examinations" element={<DirectorWorkspace />} />
         <Route
-            path="/portal/academy/finance"
-            element={<FinanceWorkspace type="academy" />}
+          path="/portal/academy/director/tuition"
+          element={<DirectorWorkspace />}
         />
+
+<Route
+  path="/portal/academy/director/curriculum"
+  element={<DirectorWorkspace />}
+/>
+<Route path="/portal/academy/director/professional" element={<DirectorWorkspace/>}/>
+
+        <Route path="/portal/academy/director/finance" element={<DirectorWorkspace />} />
+<Route path="/portal/academy/director/approvals" element={<DirectorWorkspace />} />
+<Route path="/portal/academy/director/students" element={<DirectorWorkspace />} />
+<Route path="/portal/academy/director/teachers" element={<DirectorWorkspace />} />
+<Route path="/portal/academy/director/appointments" element={<DirectorWorkspace />} />
+<Route path="/portal/academy/director/timetable" element={<DirectorWorkspace />} />
+
+
+
+        <Route path="/academy/director/login" element={<AcademyLogin directorMode />} />
 
 
         <Route path="/portal/academy/professional" element={<ProfessionalWorkspace />} />
@@ -1361,6 +1391,9 @@ function AppContent() {
           element={<AcademyLayout />}
         >
           <Route path="profile" element={<AcademyProfile />} />
+          <Route path="classrooms" element={<StudentSchedule classrooms />} />
+          <Route path="timetable" element={<StudentSchedule />} />
+          <Route path="faculty" element={<StudentFaculty />} />
 
           {/* ========================================
                       STUDENT DASHBOARD
@@ -1618,6 +1651,9 @@ function AppContent() {
             <TeacherAcademyLayout />
           }
         >
+          <Route path="profile" element={<TeacherProfile />} />
+          <Route path="timetable" element={<TeacherTimetable />} />
+
 
           {/* ========================================
                       TEACHER DASHBOARD

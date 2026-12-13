@@ -1,16 +1,19 @@
+import "./referral/PartnerLogin.css";
+// FTA_PARTNER_LOGIN_V2
 // FTA_REFERRAL_LOGIN_V1
 import { API_BASE_URL, ACADEMY_PUBLIC_URL } from "../../../config/site.js";
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
 import './AcademyLogin.css';
+import './referral/partnerPremium.css';
 import AcademySecurityScreen from '../../../security/AcademySecurityScreen';
 
 const API = (API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const BRAND = `${import.meta.env.BASE_URL}branding/`;
 const ROLES = new Set(['STUDENT', 'TEACHER', 'ADMIN', 'SUPER_ADMIN', 'REFERRAL_PARTNER']);
 
-export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerMode = false }) {
+export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerMode = false, directorMode = false }) {
     const navigate = useNavigate();
     const [form, setForm] = useState({ email: '', password: '' });
     const [visible, setVisible] = useState(false);
@@ -45,6 +48,7 @@ export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerM
             if (data.device_token) localStorage.setItem(deviceKey, data.device_token);
             else if (stage === 'setup' || stage === 'otp') localStorage.removeItem(deviceKey);
             const role = String(data.user?.role || '').toUpperCase();
+            if (directorMode && role !== 'SUPER_ADMIN') throw new Error('Director access is restricted to authorized administrators.');
             if (!ROLES.has(role)) throw new Error('This account is not authorized to access the Academic Portal.');
             if (!data.access || !data.refresh) throw new Error('Invalid authentication response.');
             setChallenge(null); setStage(''); setCode(''); setConfirmPin(''); setConfirming(false);
@@ -57,6 +61,7 @@ export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerM
             });
 
             let destination = adminPath;
+            if (role === 'SUPER_ADMIN') destination = '/portal/academy/director';
 
             if (role === 'REFERRAL_PARTNER') {
                 destination = '/portal/academy/referral';
@@ -125,12 +130,14 @@ export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerM
             <button type="button" className="fta-secure-signout" disabled={loading} onClick={restartLogin}><ArrowLeft size={16}/> Back to sign in</button>
         </>}
     >{(stage === 'otp' || (stage === 'setup' && confirming)) && <label className="fta-security-trust"><input type="checkbox" checked={remember} disabled={loading} onChange={e => setRemember(e.target.checked)}/> Trust this private device for 30 days</label>}</AcademySecurityScreen>;
-    return <main className="fta-login">
+    return <main className={`fta-login ${partnerMode ? "partner-auth fta-partner-login-v2" : ""}`}>
         <aside className="fta-login-brand">
             <img className="fta-login-watermark" src={`${BRAND}780A0664-DCB9-47E9-8522-CB1E1AA1F8CB.PNG`} alt="" />
-            <div className="fta-login-identity"><img src={`${BRAND}83AFE3E8-538C-4555-83CD-5DF49CDB5705.PNG`} alt="First Tech Academy" /><div><strong>FIRST TECH ACADEMY</strong><small>{partnerMode ? 'PARTNER PORTAL' : 'ACADEMIC PORTAL'}</small></div></div>
-            <div className="fta-login-message"><span>KNOWLEDGE · PRACTICE · EXCELLENCE</span><h2>{partnerMode ? 'Your network. Greater opportunities.' : 'Your future in technology starts here.'}</h2><p>Learn. Build. Innovate.</p></div>
-            <div className="fta-login-brand-footer">First Tech Academy <span>Academic access</span></div>
+            <div className="fta-login-identity"><img src={`${BRAND}83AFE3E8-538C-4555-83CD-5DF49CDB5705.PNG`} alt="First Tech Academy" /><div><strong>FIRST TECH ACADEMY</strong><small>{directorMode ? 'OFFICE OF THE DIRECTOR' : partnerMode ? 'PARTNER PORTAL' : 'ACADEMIC PORTAL'}</small></div></div>
+            <div className="fta-login-message"><span>{partnerMode
+        ? "PARTNERSHIP & GROWTH"
+        : "KNOWLEDGE · PRACTICE · EXCELLENCE"}</span><h2>{directorMode ? 'Leadership. Integrity. Excellence.' : partnerMode ? 'Connect people. Create opportunity. Grow with us.' : 'Your future in technology starts here.'}</h2><p>{partnerMode ? 'A rewarding partnership built around education, opportunity and shared success.' : 'Learn. Build. Innovate.'}</p></div>
+            <div className="fta-login-brand-footer">First Tech Academy <span>{partnerMode ? 'Partner access' : 'Academic access'}</span></div>
         </aside>
         <section className="fta-login-main">
             <a
@@ -142,8 +149,10 @@ export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerM
             </a>
             <div className="fta-login-form-wrap">
                 {recover ? <Recovery initialEmail={form.email} onBack={email => { setForm({ email, password: "" }); setVisible(false); setError(""); setRecover(false); }} /> : <>
-                    <div className="fta-login-kicker"><ShieldCheck size={18} /> {partnerMode ? 'PARTNER ACCESS' : 'ACADEMIC ACCESS'}</div>
-                    <h1>Welcome back.</h1><p className="fta-login-intro">Sign in to your First Tech Academy account.</p>
+                    <div className="fta-login-kicker"><ShieldCheck size={18} /> {directorMode ? 'RESTRICTED DIRECTOR ACCESS' : partnerMode ? 'PARTNER ACCESS' : 'ACADEMIC ACCESS'}</div>
+                    <h1>Welcome back.</h1><p className="fta-login-intro">{partnerMode
+        ? "Sign in to manage your referrals, earnings and partner account."
+        : "Sign in to your First Tech Academy account."}</p>
                     {error && <div className="fta-login-error" role="alert">{error}</div>}
                     <form onSubmit={e => submit(e)} aria-busy={loading}>
                         <label htmlFor="fta-login-email">Email address</label>
@@ -151,13 +160,15 @@ export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerM
                         <label htmlFor="fta-login-password">Password</label>
                         <div className="fta-login-field"><Lock size={19} /><input id="fta-login-password" name="password" type={visible ? 'text' : 'password'} autoComplete="current-password" placeholder="Enter your password" required disabled={loading} value={form.password} onChange={change} /><button type="button" aria-label={visible ? 'Hide password' : 'Show password'} onClick={() => setVisible(v => !v)}>{visible ? <EyeOff size={19} /> : <Eye size={19} />}</button></div>
                         <button type="button" className="fta-recovery-link fta-forgot" disabled={loading} onClick={() => { setError(""); setForm(old => ({ ...old, password: "" })); setRecover(true); }}>Forgot password?</button>
-                        <button className="fta-login-submit" type="submit" disabled={loading}>{loading ? <><span className="fta-login-spinner" /> Signing in…</> : <>{partnerMode ? 'Sign in as partner' : 'Sign in to Academy'} <ArrowRight size={19} /></>}</button>
+                        <button className="fta-login-submit" type="submit" disabled={loading}>{loading ? <><span className="fta-login-spinner" /> Signing in…</> : <>{partnerMode ? 'Sign in to partner workspace' : 'Sign in to Academy'} <ArrowRight size={19} /></>}</button>
                     </form></>}
                 
-                {!recover && (
+                {!recover && !directorMode && (
                     <div className="fta-login-registration">
                         <div className="fta-login-registration-divider">
-                            <span>New to First Tech Academy?</span>
+                            <span>{partnerMode
+        ? "Not yet a partner?"
+        : "New to First Tech Academy?"}</span>
                         </div>
 
                         <Link
@@ -169,12 +180,16 @@ export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerM
                         </Link>
 
                         <p>
-                            Begin your journey in technology education.
+                            {partnerMode
+        ? "Join our partnership programme and help create new opportunities."
+        : "Begin your journey in technology education."}
                         </p>
                     </div>
                 )}
 
-                <div className="fta-login-note"><ShieldCheck size={20} /><p>For students, teachers, referral partners and authorized academy administrators.</p></div>
+                <div className="fta-login-note"><ShieldCheck size={20} /><p>{partnerMode
+        ? "Secure access to your First Tech Academy partner account."
+        : "For students, teachers, referral partners and authorized academy administrators."}</p></div>
             </div>
             <footer>© {new Date().getFullYear()} First Tech Academy</footer>
         </section>

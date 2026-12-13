@@ -107,10 +107,12 @@ export default function AcademyGuestGuard({ children }) {
                     return;
                 }
 
-                if (
-                    role === "ADMIN" ||
-                    role === "SUPER_ADMIN"
-                ) {
+                if (role === "SUPER_ADMIN") {
+                    finish("redirect", "/portal/academy/director");
+                    return;
+                }
+
+                if (role === "ADMIN") {
                     finish("redirect", "/portal/dashboard");
                     return;
                 }

@@ -1,0 +1,401 @@
+.dap {
+  --dap-navy: #102344;
+  --dap-gold: #b59b62;
+  --dap-border: #e2e7ef;
+  display: grid;
+  gap: 22px;
+  color: #17243c;
+}
+
+.dap * { box-sizing: border-box; }
+
+.dap h1,
+.dap h2,
+.dap h3,
+.dap h4,
+.dap p { margin: 0; }
+
+.dap p {
+  color: #657287;
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+.dap-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 36px;
+  border-radius: 18px;
+  background: linear-gradient(125deg,#0c1b35,#19375e);
+  color: white;
+}
+
+.dap-hero small {
+  color: #d5bf88;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dap-hero h1 {
+  font-size: clamp(25px,3vw,36px);
+  margin: 12px 0;
+}
+
+.dap-hero p { color: #cbd5e5; }
+
+.dap-hero svg {
+  color: #d5bf88;
+  flex-shrink: 0;
+}
+
+.dap-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dap button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border: 1px solid var(--dap-border);
+  border-radius: 9px;
+  background: white;
+  color: var(--dap-navy);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dap button:hover:not(:disabled) {
+  border-color: var(--dap-gold);
+}
+
+.dap button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.dap button.dap-selected,
+.dap button.dap-primary {
+  background: var(--dap-navy);
+  color: white;
+  border-color: var(--dap-navy);
+}
+
+.dap-panel {
+  display: grid;
+  gap: 22px;
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--dap-border);
+  border-radius: 16px;
+  min-width: 0;
+}
+
+.dap-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dap-heading h2 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.dap-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dap-metrics {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+
+.dap-metrics article {
+  padding: 20px;
+  background: #f7f9fc;
+  border: 1px solid var(--dap-border);
+  border-radius: 12px;
+}
+
+.dap-metrics span {
+  display: block;
+  color: #657287;
+  font-size: 12px;
+}
+
+.dap-metrics strong {
+  display: block;
+  font-size: 32px;
+  margin-top: 12px;
+}
+
+.dap-table { overflow-x: auto; }
+
+.dap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.dap th,
+.dap td {
+  border-bottom: 1px solid #edf0f5;
+  padding: 15px;
+  vertical-align: middle;
+}
+
+.dap thead th {
+  background: #f5f7fa;
+  color: #657287;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.dap td > small {
+  display: block;
+  margin-top: 6px;
+  color: #657287;
+}
+
+.dap-slot {
+  min-width: 150px;
+  display: grid;
+  gap: 10px;
+}
+
+.dap-vacant,
+.dap-occupied {
+  display: inline-block;
+  width: fit-content;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.dap-vacant {
+  color: #95651a;
+  background: #fff5df;
+}
+
+.dap-occupied {
+  color: #236642;
+  background: #e8f4ed;
+}
+
+.dap-permissions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.dap-permissions span {
+  background: #f1f4f8;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 10px;
+}
+
+.dap-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.dap-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8,20,39,.65);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.dap-dialog {
+  width: min(680px,100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 26px;
+  background: white;
+  border-radius: 17px;
+  display: grid;
+  gap: 20px;
+}
+
+.dap-dialog form {
+  display: grid;
+  gap: 17px;
+}
+
+.dap-dialog label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dap-dialog input,
+.dap-dialog select,
+.dap-dialog textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--dap-border);
+  border-radius: 8px;
+  background: #fafbfd;
+  color: #17243c;
+  font: inherit;
+}
+
+.dap-dialog textarea {
+  resize: vertical;
+}
+
+.dap-dialog fieldset {
+  border: 1px solid var(--dap-border);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.dap-dialog legend {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dap-dialog label.dap-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+
+.dap-checkbox input {
+  width: auto;
+  accent-color: var(--dap-navy);
+}
+
+.dap-context {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #f2f5fa;
+}
+
+.dap-impact {
+  display: grid;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid var(--dap-border);
+  border-radius: 12px;
+}
+
+.dap-impact h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.dap-impact h4 { font-size: 13px; }
+
+.dap-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+}
+
+.dap-impact-grid > div {
+  padding: 12px;
+  background: #f5f7fa;
+  border-radius: 8px;
+}
+
+.dap-impact-grid strong {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+.dap-impact-grid small {
+  color: #657287;
+  font-size: 11px;
+}
+
+.dap-finance-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.dap-notice {
+  border-left: 3px solid var(--dap-gold);
+  padding: 12px;
+  background: #faf8f2;
+}
+
+.dap-error,
+.dap-success {
+  padding: 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.dap-error {
+  background: #fff1f2;
+  color: #9b2437;
+  border: 1px solid #f1ccd2;
+}
+
+.dap-success {
+  background: #eaf5ef;
+  color: #236642;
+  border: 1px solid #c9e5d5;
+}
+
+.dap-empty {
+  text-align: center;
+  padding: 24px;
+}
+
+@media(max-width:650px) {
+
+  .dap-panel { padding: 15px; }
+  .dap-hero { padding: 24px; }
+  .dap-hero > svg { display: none; }
+
+  .dap-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .dap-dialog { padding: 18px; }
+  .dap-overlay { padding: 10px; }
+
+  .dap-impact-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
