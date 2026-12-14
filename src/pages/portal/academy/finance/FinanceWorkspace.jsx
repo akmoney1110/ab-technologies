@@ -1,3 +1,4 @@
+import "./teacherEarningsPremium.css";
 import AcademyWorkspaceSwitcher from "../../../../security/AcademyWorkspaceSwitcher.jsx";
 import WalletConversion from "./WalletConversion";
 import DirectorUSDPolicy from "./DirectorUSDPolicy";
@@ -404,7 +405,7 @@ export default function FinanceWorkspace({
     ];
 
     return (
-        <div className={`fta-finance ${type === "referral" ? "partner-premium" : ""}`}>
+        <div className={`fta-finance ${type === "referral" ? "partner-premium" : type === "teacher" ? "teacher-finance-premium" : ""}`}>
             {type === "referral" && <aside className="partner-rail"><Link to="/portal/academy/referral" className="partner-identity"><img src="/branding/crestfirst.JPG" alt="First Tech Academy"/><span>First Tech Academy<small>PARTNER PROGRAMME</small></span></Link><small className="partner-rail-label">WORKSPACE</small>{tabs.map(([key,label],i)=>{const NavIcon=[Wallet,History,ArrowUpRight,Landmark,Users][i];return <button key={key} className={tab===key?"selected":""} aria-current={tab===key?"page":undefined} onClick={()=>setTab(key)}><NavIcon size={19}/>{label}</button>})}<a href="https://firsttechacademy.com">Academy website <ArrowUpRight size={15}/></a><button
         type="button"
         className="partner-signout"
@@ -454,8 +455,10 @@ export default function FinanceWorkspace({
             <section className="fta-fin-heading">
                 <div>
                     <p>{config.eyebrow}</p>
-                    <h1>{tab === "profile" ? "My profile" : config.title}</h1>
-                    <span>{config.description}</span>
+                    <h1>{tab === "profile" ? "My profile" : type === "teacher" ? "Earnings Centre" : config.title}</h1>
+                    <span>{type === "teacher"
+        ? "Manage your teaching income, commissions and payments."
+        : config.description}</span>
                 </div>
 
                 <div className="fta-fin-currencies">
@@ -465,7 +468,7 @@ export default function FinanceWorkspace({
                             className={currency === item ? "active" : ""}
                             onClick={() => setCurrency(item)}
                         >
-                            {type === "referral" ? (item === "USD" ? "USD · US Dollar" : "NGN · Nigerian Naira") : item}
+                            {["referral", "teacher"].includes(type) ? (item === "USD" ? "USD · US Dollar" : "NGN · Nigerian Naira") : item}
                         </button>
                     ))}
                 </div>
@@ -577,7 +580,14 @@ export default function FinanceWorkspace({
                                 key={key}
                                 onClick={() => setTab(key)}
                                 className={tab === key ? "active" : ""}
+                                aria-current={tab === key ? "page" : undefined}
                             >
+                                {type === "teacher" && (
+                                    key === "overview" ? <Wallet size={17}/> :
+                                    key === "earnings" ? <History size={17}/> :
+                                    key === "withdrawals" ? <ArrowUpRight size={17}/> :
+                                    <Landmark size={17}/>
+                                )}
                                 {label}
                             </button>
                         ))}
@@ -675,53 +685,62 @@ export default function FinanceWorkspace({
                                         </>
                                     )}
 
-                                    {type === "teacher" && (
-                                        <>
-                                            <Metric
-                                                icon={TrendingUp}
-                                                label="Estimated earnings"
-                                                value={
-                                                    wallet?.estimated_earnings == null
-                                                        ? "Unavailable"
-                                                        : money(wallet.estimated_earnings, currency)
-                                                }
-                                                note="Provisional · Not withdrawable"
-                                            />
+                                    
+{type === "teacher" && (
+    <div className="tf-quick-overview">
+        <div className="tf-secure-label">
+            <ShieldCheck size={17}/>
+            Faculty financial services
+        </div>
 
-                                            {wallet?.estimation_complete === false && (
-                                                <p className="fta-fin-notice">
-                                                    Some eligible payments are still
-                                                    being evaluated. This estimate
-                                                    may be incomplete.
-                                                </p>
-                                            )}
+        <div className="tf-overview-title">
+            Your financial workspace
+        </div>
 
-                                            <p className="fta-fin-notice">
-                                                Estimated commissions become
-                                                pending earnings after financial
-                                                reconciliation. The entire funded
-                                                commission becomes eligible for automatic
-                                                release after 14 days, subject to
-                                                financial clearance and Director holds.
-                                            </p>
+        <p>
+            Manage your teaching income and payment
+            destinations securely.
+        </p>
 
-                                            <Metric
-                                                icon={GraduationCap}
-                                                label="Teacher commission pool"
-                                                value="30%"
-                                                note="Shared among eligible teachers"
-                                            />
+        <div className="tf-quick-actions">
+            <button type="button" onClick={() => setTab("earnings")}>
+                <History size={21}/>
+                <span>
+                    <strong>Earnings history</strong>
+                    <small>View commission breakdown</small>
+                </span>
+                <ArrowUpRight size={16}/>
+            </button>
 
-                                            <Metric
-                                                icon={Clock3}
-                                                label="Commission basis"
-                                                value="Paid enrollment"
-                                                note="Automatic release after 14 days"
-                                            />
-                                        </>
-                                    )}
+            <button type="button" onClick={() => setTab("withdrawals")}>
+                <Wallet size={21}/>
+                <span>
+                    <strong>Withdrawals</strong>
+                    <small>Manage your payments</small>
+                </span>
+                <ArrowUpRight size={16}/>
+            </button>
 
-                                    {type === "academy" && institution && (
+            <button type="button" onClick={() => setTab("bank")}>
+                <Landmark size={21}/>
+                <span>
+                    <strong>Bank accounts</strong>
+                    <small>Manage payment destinations</small>
+                </span>
+                <ArrowUpRight size={16}/>
+            </button>
+        </div>
+
+        {wallet?.estimation_complete === false && (
+            <p className="fta-fin-notice">
+                Some payments are still being evaluated.
+                Estimated earnings may be incomplete.
+            </p>
+        )}
+    </div>
+)}
+
+{type === "academy" && institution && (
                                         <>
                                             <Metric
                                                 icon={GraduationCap}
@@ -794,56 +813,90 @@ export default function FinanceWorkspace({
                                 </section>
                             )}
 
-                            {type === "teacher" && (
-                                <section className="fta-fin-panel">
-                                    <div className="fta-fin-panel-heading">
-                                        <h2>Automatic commission release</h2>
-                                        <span className="fta-fin-status">{currency}</span>
-                                    </div>
+                            
+{type === "teacher" && (
+    <section className="fta-fin-panel tf-release-panel">
+        <div className="fta-fin-panel-heading">
+            <div>
+                <div className="tf-eyebrow">COMMISSION MANAGEMENT</div>
+                <h2>Pending commissions</h2>
+            </div>
 
-                                    <div className="fta-fin-metrics">
-                                        <Metric
-                                            icon={Clock3}
-                                            label="Holding period"
-                                            value="14 days"
-                                            note="From original funded credit"
-                                        />
-                                        <Metric
-                                            icon={GraduationCap}
-                                            label="Commission released"
-                                            value="100%"
-                                            note="No installments"
-                                        />
-                                        <Metric
-                                            icon={Wallet}
-                                            label="Pending earnings"
-                                            value={money(wallet?.pending, currency)}
-                                            note="Academic and professional"
-                                        />
-                                    </div>
+            <span className="tf-release-label">
+                <Clock3 size={15}/>
+                Automatic release
+            </span>
+        </div>
 
-                                    <p className="fta-fin-notice">
-                                        No attendance verification, teaching
-                                        fulfillment or manual teaching approval
-                                        is required. Eligible earnings are
-                                        released automatically after 14 days.
-                                        Financial restrictions may delay release.
-                                    </p>
+        <div className="tf-release-flow">
+            <div>
+                <span><ShieldCheck size={20}/></span>
+                <strong>Funded credit</strong>
+                <small>Payment reconciled</small>
+            </div>
 
-                                    <EarningsTable
-                                        earnings={(wallet?.earnings || []).filter(
-                                            item => [
-                                                "PENDING",
-                                                "PENDING_FULFILLMENT",
-                                                "FULFILLED"
-                                            ].includes(item.status)
-                                        )}
-                                        currency={currency}
-                                    />
-                                </section>
-                            )}
+            <div>
+                <span><Clock3 size={20}/></span>
+                <strong>14-day period</strong>
+                <small>Automatic holding period</small>
+            </div>
 
-                            <section className="fta-fin-panel">
+            <div>
+                <span><Wallet size={20}/></span>
+                <strong>Wallet release</strong>
+                <small>Full eligible commission</small>
+            </div>
+        </div>
+
+        <p className="tf-release-note">
+            Funded commissions are released after 14 days,
+            subject to financial clearance and Director holds.
+        </p>
+
+        {(wallet?.earnings || []).some(item =>
+            ["PENDING", "PENDING_FULFILLMENT", "FULFILLED"].includes(item.status)
+        ) ? (
+            <EarningsTable
+                earnings={(wallet?.earnings || []).filter(item =>
+                    ["PENDING", "PENDING_FULFILLMENT", "FULFILLED"].includes(item.status)
+                )}
+                currency={currency}
+            />
+        ) : (
+            <div className="tf-empty-state">
+                <div className="tf-empty-icon">
+                    <Clock3 size={24}/>
+                </div>
+                <div>
+                    <strong>No pending commissions to display</strong>
+                    <p>New funded commissions will appear here.</p>
+                </div>
+            </div>
+        )}
+    </section>
+)}
+
+{type === "teacher" ? (
+<section className="fta-fin-panel tf-estimates-panel">
+    <div className="fta-fin-panel-heading">
+        <div>
+            <div className="tf-eyebrow">PAYMENT RECONCILIATION</div>
+            <h2>Estimated earnings</h2>
+        </div>
+        <TrendingUp size={22}/>
+    </div>
+
+    <p>
+        Provisional commissions awaiting financial reconciliation.
+        These amounts cannot yet be withdrawn.
+    </p>
+
+    <EarningsTable
+        earnings={wallet?.estimated_transactions || []}
+        currency={currency}
+    />
+</section>
+) : (<section className="fta-fin-panel">
                                 <h2>Pending and estimated earnings</h2>
 
 <p className="fta-fin-notice">
@@ -865,7 +918,7 @@ export default function FinanceWorkspace({
     ]}
     currency={currency}
 />
-</section>
+</section>)}
                         </>
                     )}
 
@@ -874,12 +927,20 @@ export default function FinanceWorkspace({
                             <h2>Earnings History &amp; Breakdown</h2>
 
 <p className="fta-fin-notice">
-    Historical commission records, not current available funds.
-    Released earnings may already have been withdrawn.
-    Check your wallet balance for funds available to withdraw.
+    Previously released commissions. These records are not your current wallet balance.
 </p>
 
-                            <EarningsTable history={true}
+                            
+{type === "teacher" ? (
+    <EarningsTable
+        history={true}
+        earnings={(wallet?.earnings || []).filter(
+            item => item.status === "AVAILABLE"
+        )}
+        currency={currency}
+    />
+) : (
+<EarningsTable history={true}
                                 earnings={
                                         ["referral", "teacher"].includes(type)
                                             ? [
@@ -890,6 +951,8 @@ export default function FinanceWorkspace({
                                     }
                                 currency={currency}
                             />
+)}
+
                         </section>
                     )}
 
