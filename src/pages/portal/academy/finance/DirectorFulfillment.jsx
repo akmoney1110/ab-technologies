@@ -1,9 +1,94 @@
-import {useEffect,useState,useRef} from 'react';
-import {financeRequest} from './financeApi';
-export default function DirectorFulfillment({onRefresh}) {
- const [data,D]=useState(null),[selected,S]=useState(null),[evidence,V]=useState(''),[pin,P]=useState(''),[error,E]=useState(''),[notice,N]=useState(''),[busy,B]=useState(false); const lock=useRef(false);
- async function load(){D(await financeRequest('director/fulfillment/'))}
- useEffect(()=>{load().catch(e=>E(e.message))},[]);
- async function approve(){if(lock.current||!selected||evidence.trim().length<20||!/^\d{6}$/.test(pin))return;lock.current=true;B(true);E('');N('');try{await financeRequest(`director/fulfillment/${selected.kind}/${selected.id}/`,{method:'POST',body:JSON.stringify({evidence,pin})});S(null);V('');N('Earnings released to available balance.');await load();onRefresh?.()}catch(e){E(e.message)}finally{P('');B(false);lock.current=false}}
- return <section className="fta-fin-panel fta-withdrawal"><h2>Teaching fulfillment</h2><p>Review individual LIVE NGN entitlements before releasing earnings.</p><button disabled={busy} onClick={()=>load().catch(e=>E(e.message))}>Refresh</button>{error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}{!data&&!error&&<p>Loading…</p>}{data&&['academic','professional'].map(kind=><section key={kind}><h3>{kind==='academic'?'Academic terms':'Professional courses'} ({data[kind+'_count']})</h3>{data[kind].map(r=><article className="fta-withdrawal-row" key={r.id}><div><strong>{r.title}{r.term?` · Term ${r.term}`:''}</strong><p>{r.teacher} · ₦{r.amount} · {r.status} · #{r.id}</p></div><button disabled={busy} onClick={()=>{S({...r,kind});V('');P('')}}>Review fulfillment</button></article>)}</section>)}{selected&&<fieldset disabled={busy}><legend>Release teaching earnings</legend><p>{selected.title} · {selected.teacher} · ₦{selected.amount}</p><label>Fulfillment evidence<textarea maxLength={4000} value={evidence} onChange={e=>V(e.target.value)}/></label><label>Director PIN<input type="password" inputMode="numeric" maxLength={6} value={pin} onChange={e=>P(e.target.value)}/></label><button disabled={evidence.trim().length<20||!/^\d{6}$/.test(pin)} onClick={approve}>Approve and release</button><button onClick={()=>{S(null);P('');V('')}}>Cancel</button></fieldset>}</section>
+import { useEffect, useState } from "react";
+import { financeRequest } from "./financeApi";
+
+function money(amount, currency) {
+    if (!["NGN", "USD"].includes(currency)) return "Currency unavailable";
+    return new Intl.NumberFormat("en", {
+        style: "currency",
+        currency
+    }).format(Number(amount));
+}
+
+export default function DirectorFulfillment() {
+    const [data, setData] = useState(null);
+    const [error, setError] = useState("");
+    const [revision, setRevision] = useState(0);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        let active = true;
+        setLoading(true);
+        setError("");
+
+        financeRequest("director/fulfillment/")
+            .then(result => {
+                if (active) setData(result);
+            })
+            .catch(err => {
+                if (active) setError(err.message);
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
+
+        return () => { active = false; };
+    }, [revision]);
+
+    return (
+        <section className="fta-fin-panel fta-withdrawal">
+            <div className="fta-fin-panel-heading">
+                <h2>Automatic teacher commission release</h2>
+                <span className="fta-fin-status">14-day policy</span>
+            </div>
+
+            <p>
+                Funded academic and professional teacher commissions
+                become eligible for automatic release after 14 days.
+                Use Financial Control to suspend or restore payments.
+            </p>
+
+            <button
+                disabled={loading}
+                onClick={() => setRevision(v => v + 1)}
+            >
+                Refresh pending commissions
+            </button>
+
+            {error && <p role="alert">{error}</p>}
+            {loading && <p>Loading pending commissions...</p>}
+
+            {!loading && !error && data &&
+                ["academic", "professional"].map(kind => (
+                    <section key={kind}>
+                        <h3>
+                            {kind === "academic"
+                                ? "Academic commissions"
+                                : "Professional commissions"}
+                            {" "}({data[kind + "_count"]})
+                        </h3>
+
+                        {(data[kind] || []).map(row => (
+                            <article
+                                className="fta-withdrawal-row"
+                                key={row.id}
+                            >
+                                <div>
+                                    <strong>
+                                        {row.title}
+                                        {row.term ? ` · Term ${row.term}` : ""}
+                                    </strong>
+                                    <p>{row.teacher}</p>
+                                    <p>{money(row.amount, row.currency)}</p>
+                                    <small>Pending automatic release</small>
+                                </div>
+                            </article>
+                        ))}
+
+                        {!data[kind]?.length &&
+                            <p>No pending commissions.</p>}
+                    </section>
+                ))
+            }
+        </section>
+    );
 }
