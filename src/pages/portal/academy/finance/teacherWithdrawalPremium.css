@@ -1,0 +1,733 @@
+/* FIRST TECH ACADEMY — FACULTY PAYMENT SERVICES */
+
+.tf-payments {
+    --tf-navy: #142743;
+    --tf-gold: #c6a363;
+    --tf-muted: #64748b;
+    --tf-border: #e5eaf1;
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    color: var(--tf-navy);
+}
+
+.tf-payments * {
+    box-sizing: border-box;
+}
+
+.tf-payment-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.tf-payment-heading > svg {
+    color: #aa884b;
+    flex-shrink: 0;
+}
+
+.tf-payment-heading span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 750;
+    color: #92713b;
+}
+
+.tf-payment-heading h3 {
+    font-size: clamp(21px, 2.5vw, 27px);
+    font-weight: 750;
+    letter-spacing: -.7px;
+    margin: 7px 0;
+}
+
+.tf-payment-heading p {
+    margin: 0;
+    color: var(--tf-muted);
+    font-size: 13px;
+}
+
+.tf-withdraw-summary {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 15px;
+}
+
+.tf-withdraw-balance {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    background: linear-gradient(135deg,#0b192f,#203b5e);
+    color: white;
+    border-radius: 18px;
+}
+
+.tf-withdraw-balance > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #d6b77b;
+}
+
+.tf-withdraw-balance small {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.tf-withdraw-balance h3 {
+    font-size: clamp(27px,3vw,38px);
+    font-weight: 650;
+    margin: 18px 0 10px;
+    color: white;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.tf-payments .tf-withdraw-balance p {
+    color: #b9c9df;
+    font-size: 11px;
+}
+
+.tf-payment-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+    padding: 22px;
+    background: #f8f9fc;
+    border: 1px solid var(--tf-border);
+    border-radius: 16px;
+}
+
+.tf-payment-stat svg {
+    color: #a48145;
+}
+
+.tf-payment-stat small {
+    font-size: 12px;
+    color: var(--tf-muted);
+}
+
+.tf-payment-stat strong {
+    font-size: clamp(20px,2vw,27px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.tf-payment-form {
+    min-width: 0;
+    display: grid;
+    gap: 19px;
+    padding: 25px;
+    border: 1px solid var(--tf-border);
+    border-radius: 16px;
+    background: #fafbfd;
+}
+
+.tf-payment-form legend {
+    padding: 0 10px;
+    font-size: 16px;
+    font-weight: 750;
+    color: var(--tf-navy);
+}
+
+.tf-form-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 15px;
+}
+
+.tf-payments label {
+    display: grid;
+    gap: 9px;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 650;
+    color: #34445d;
+}
+
+.tf-payments input,
+.tf-payments select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    background: white;
+    color: var(--tf-navy);
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.tf-payments input:focus,
+.tf-payments select:focus {
+    border-color: #b58c43;
+    box-shadow: 0 0 0 3px #c6a36320;
+}
+
+.tf-amount-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    background: white;
+    overflow: hidden;
+}
+
+.tf-amount-input > span {
+    padding-left: 15px;
+    font-size: 19px;
+    color: #92713b;
+}
+
+.tf-amount-input input {
+    border: 0;
+    box-shadow: none;
+}
+
+.tf-amount-input:focus-within {
+    border-color: #b58c43;
+    box-shadow: 0 0 0 3px #c6a36320;
+}
+
+.tf-payment-primary,
+.tf-payment-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 47px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tf-payment-primary {
+    background: #142743;
+    color: white;
+    border: 1px solid #142743;
+}
+
+.tf-payment-secondary {
+    background: white;
+    color: #142743;
+    border: 1px solid #dce3ed;
+}
+
+.tf-payment-primary:hover:not(:disabled) {
+    background: #294564;
+}
+
+.tf-payments button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.tf-form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tf-form-actions button {
+    flex: 1;
+}
+
+.tf-pin-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11px !important;
+    color: var(--tf-muted);
+    margin: 0;
+}
+
+.tf-payment-warning,
+.tf-payment-notice,
+.tf-payment-error {
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.tf-payment-warning {
+    background: #faf4e7;
+    color: #87662d;
+}
+
+.tf-payment-notice,
+.tf-payment-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tf-payment-notice {
+    background: #edf7f1;
+    color: #286447;
+}
+
+.tf-payment-error {
+    background: #fff0f1;
+    color: #a93442;
+}
+
+.tf-validation {
+    color: #a93442;
+    font-size: 11px;
+}
+
+.tf-history {
+    min-width: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--tf-border);
+}
+
+.tf-history-filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+}
+
+.tf-history-filters button {
+    padding: 10px 15px;
+    border-radius: 9px;
+    background: #f4f6f9;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.tf-history-filters button.active {
+    background: #142743;
+    color: white;
+}
+
+.tf-history-list {
+    display: grid;
+    gap: 12px;
+}
+
+.tf-transaction {
+    border: 1px solid var(--tf-border);
+    border-radius: 15px;
+    background: white;
+    overflow: hidden;
+}
+
+.tf-transaction-main {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+}
+
+.tf-transaction-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #f4efe5;
+    color: #98763c;
+}
+
+.tf-transaction-icon.success {
+    background: #eaf5ef;
+    color: #287653;
+}
+
+.tf-transaction-icon.failed,
+.tf-transaction-icon.reversed {
+    background: #fff0f1;
+    color: #a93442;
+}
+
+.tf-transaction-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.tf-transaction-title strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tf-transaction-title small {
+    display: block;
+    font-size: 11px;
+    color: var(--tf-muted);
+    margin-top: 6px;
+}
+
+.tf-transaction-value {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    text-align: right;
+    min-width: 0;
+}
+
+.tf-transaction-value > strong {
+    font-size: 19px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.tf-transaction-status {
+    display: inline-flex;
+    border-radius: 6px;
+    padding: 5px 9px;
+    background: #faf2df;
+    color: #92713b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.tf-transaction-status.success {
+    background: #eaf5ef;
+    color: #287653;
+}
+
+.tf-transaction-status.failed,
+.tf-transaction-status.reversed,
+.tf-transaction-status.rejected {
+    background: #fff0f1;
+    color: #a93442;
+}
+
+.tf-transaction-status.cancelled {
+    background: #eef1f5;
+    color: #64748b;
+}
+
+.tf-transaction-details {
+    border-top: 1px solid #edf0f5;
+}
+
+.tf-transaction-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 20px;
+    font-size: 11px;
+    font-weight: 650;
+    color: #64748b;
+    cursor: pointer;
+    list-style: none;
+}
+
+.tf-transaction-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.tf-transaction-details[open] summary svg {
+    transform: rotate(180deg);
+}
+
+.tf-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 17px;
+    padding: 18px 20px;
+    background: #f8f9fc;
+}
+
+.tf-detail-grid small,
+.tf-detail-grid strong {
+    display: block;
+}
+
+.tf-detail-grid small {
+    color: var(--tf-muted);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.tf-detail-grid strong {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.tf-cancel-area {
+    display: grid;
+    gap: 12px;
+    padding: 18px 20px;
+}
+
+.tf-cancel-button {
+    padding: 12px;
+    border-radius: 9px;
+    background: #fff0f1;
+    color: #a93442;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tf-payment-empty {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 45px 20px;
+    background: #f8f9fc;
+    border: 1px dashed #dce3ed;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.tf-payment-empty svg {
+    color: #b58c43;
+}
+
+.tf-payment-empty strong {
+    font-size: 14px;
+}
+
+.tf-bank-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+}
+
+.tf-bank-card {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    padding: 25px;
+    border-radius: 19px;
+    background: linear-gradient(135deg,#0b192f,#142743,#2b4567);
+    color: white;
+}
+
+.tf-bank-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #d6b77b;
+    margin-bottom: 25px;
+}
+
+.tf-bank-top span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background: #ffffff12;
+    border-radius: 7px;
+    color: #d6e3ed;
+    font-size: 10px;
+}
+
+.tf-bank-card small {
+    display: block;
+    color: #b8c9df;
+    font-size: 9px;
+    letter-spacing: 1.1px;
+}
+
+.tf-bank-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin: 7px 0 17px;
+}
+
+.tf-bank-number {
+    font-size: clamp(20px,2.4vw,26px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 26px;
+    overflow-wrap: anywhere;
+}
+
+.tf-bank-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 17px;
+    border-top: 1px solid #ffffff20;
+}
+
+.tf-bank-bottom strong {
+    display: block;
+    font-size: 13px;
+    margin-top: 7px;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.tf-bank-bottom > span {
+    color: #d6b77b;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.tf-add-bank {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 25px;
+    border: 1px dashed #c6a363;
+    border-radius: 19px;
+    background: #faf9f6;
+    color: #142743;
+    cursor: pointer;
+}
+
+.tf-add-bank > span {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    background: #eee6d6;
+    border-radius: 15px;
+    color: #98763c;
+}
+
+.tf-add-bank strong {
+    font-size: 15px;
+}
+
+.tf-add-bank small {
+    font-size: 12px;
+    color: var(--tf-muted);
+}
+
+.tf-add-bank:hover {
+    background: #f5efe3;
+}
+
+.tf-verified-name {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    border-radius: 12px;
+    background: #edf7f1;
+    color: #286447;
+}
+
+.tf-verified-name small,
+.tf-verified-name strong {
+    display: block;
+}
+
+.tf-verified-name small {
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.tf-security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid var(--tf-border);
+    border-radius: 14px;
+    background: #f8f9fc;
+}
+
+.tf-security-note svg {
+    color: #a48145;
+    flex-shrink: 0;
+}
+
+.tf-security-note strong {
+    font-size: 13px;
+}
+
+.tf-security-note p,
+.tf-payment-help {
+    font-size: 12px;
+    color: var(--tf-muted);
+    line-height: 1.7;
+    margin: 6px 0 0;
+}
+
+@media(max-width:1050px) {
+    .tf-withdraw-summary {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .tf-withdraw-balance {
+        grid-column: 1/-1;
+    }
+
+    .tf-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    .tf-payments {
+        gap: 19px;
+    }
+
+    .tf-bank-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-payment-form {
+        padding: 16px;
+    }
+
+    .tf-payment-stat {
+        padding: 16px;
+    }
+
+    .tf-transaction-main {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .tf-transaction-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .tf-transaction-title strong {
+        font-size: 12px;
+    }
+
+    .tf-transaction-title small {
+        font-size: 10px;
+    }
+
+    .tf-transaction-value > strong {
+        font-size: 15px;
+    }
+
+    .tf-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-history-filters button {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .tf-form-actions {
+        flex-direction: column;
+    }
+}
