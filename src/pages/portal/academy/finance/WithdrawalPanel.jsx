@@ -57,7 +57,7 @@ export default function WithdrawalPanel({wallet,currency,mode,onRefresh}) {
     })
     .sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
 
- const premium = wallet?.kind === 'TEACHER';
+ const premium = ['TEACHER', 'REFERRAL'].includes(wallet?.kind);
 
  if(premium && supported) return (
     <div className="tf-payments">
@@ -251,7 +251,7 @@ export default function WithdrawalPanel({wallet,currency,mode,onRefresh}) {
             <>
                 <div className="tf-payment-heading">
                     <div>
-                        <span>FACULTY PAYMENTS</span>
+                        <span>{wallet?.kind === 'REFERRAL' ? 'PARTNER PAYMENTS' : 'FACULTY PAYMENTS'}</span>
                         <h3>Manage withdrawals</h3>
                         <p>Request payments and track your transactions.</p>
                     </div>
