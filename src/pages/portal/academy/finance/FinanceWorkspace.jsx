@@ -1,3 +1,4 @@
+import AcademyWorkspaceSwitcher from "../../../../security/AcademyWorkspaceSwitcher.jsx";
 import WalletConversion from "./WalletConversion";
 import DirectorUSDPolicy from "./DirectorUSDPolicy";
 import PartnerProfile from "../referral/PartnerProfile";
@@ -397,7 +398,7 @@ export default function FinanceWorkspace({
                     </div>
                 </div>
 
-                <div className="partner-header-actions">
+                <div className="partner-header-actions">{type === "referral" && <AcademyWorkspaceSwitcher/>}
                 {type === "referral" && (
                     <button
                         type="button"

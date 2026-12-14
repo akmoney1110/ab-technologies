@@ -979,7 +979,7 @@ function AppContent() {
         <Route path="/teacher" element={<TeacherRecruitment />} />
         <Route path="/teacher/register" element={<TeacherRecruitment />} />
         <Route path="/teacher/application" element={<TeacherRecruitment tracking />} />
-        <Route path="/teacher/login" element={<Navigate to="/academy/login" replace />} />
+        <Route path="/teacher/login" element={<AcademyLogin teacherMode />} />
 
         <Route
             path="/referral"

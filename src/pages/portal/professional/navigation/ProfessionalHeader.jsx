@@ -1,3 +1,4 @@
+import AcademyWorkspaceSwitcher from "../../../../security/AcademyWorkspaceSwitcher.jsx";
 // FTA_HEADER_PHOTOGRAPH_V1
 import useAccountPhoto from
     "../services/useAccountPhoto.js";
@@ -189,7 +190,7 @@ export default function ProfessionalHeader({
           </div>
         </div>
 
-        <div className="fph-actions">
+        <div className="fph-actions"><AcademyWorkspaceSwitcher/>
 
           <button
             className="fph-icon"

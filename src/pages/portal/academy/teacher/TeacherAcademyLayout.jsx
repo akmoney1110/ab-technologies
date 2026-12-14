@@ -1,3 +1,6 @@
+import AcademyWorkspaceSwitcher from "../../../../security/AcademyWorkspaceSwitcher.jsx";
+import {useAcademySession} from "../../../../security/AcademySessionProvider.jsx";
+import {Handshake} from "lucide-react";
 // FTA_TEACHER_TIMETABLE_V1
 import { CalendarDays as TimetableIcon } from "lucide-react";
 // FTA_FACULTY_NAV_PHOTO_V1
@@ -31,6 +34,7 @@ import {
 
 // FTA_UNIFIED_FACULTY_NAVIGATION
 const navigation = [
+    {label: "Referral Programme", path: "/portal/academy/referral", icon: Handshake},
 
     {
         label: "Overview",
@@ -87,6 +91,7 @@ const navigation = [
 ];
 
 export default function TeacherAcademyLayout() {
+    const security = useAcademySession();
     const photo = useAccountPhoto();
     const navigate = useNavigate();
     const location = useLocation();
@@ -116,13 +121,7 @@ export default function TeacherAcademyLayout() {
         .map((part) => part[0].toUpperCase())
         .join("");
 
-    const handleLogout = () => {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("refresh_token");
-        localStorage.removeItem("ab_user");
-
-        navigate("/academy/login", { replace: true });
-    };
+    const handleLogout = () => security?.logout().catch(e => window.alert(e.message));
 
     const closeMobileMenu = () => {
         setMobileMenuOpen(false);
@@ -150,6 +149,7 @@ export default function TeacherAcademyLayout() {
                     </div>
                 </div>
 
+                <AcademyWorkspaceSwitcher/>
                 <button
                     type="button"
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -287,7 +287,7 @@ export default function TeacherAcademyLayout() {
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3"><AcademyWorkspaceSwitcher/>
                         <div className="text-right">
                             <p className="text-sm font-semibold text-slate-800">
                                 {fullName}

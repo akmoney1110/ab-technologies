@@ -1,3 +1,4 @@
+import AcademyWorkspaceSwitcher from "../../../security/AcademyWorkspaceSwitcher.jsx";
 import { Users as ReferralMenuIcon } from "lucide-react";
 import { API_BASE_URL } from "../../../config/site.js";
 // FTA_HEADER_LOCK_V2
@@ -139,6 +140,103 @@ export default function AcademyLayout() {
 
     const academySecurity = useAcademySession();
 
+    // FTA_LEARNING_MODE_NAVIGATION_V1
+    const [learningMode, setLearningMode] = useState(null);
+
+    useEffect(() => {
+        if (academySecurity?.state !== "active") {
+            setLearningMode(null);
+            return;
+        }
+
+        const controller = new AbortController();
+        let requestId = 0;
+
+        async function loadLearningMode() {
+            const id = ++requestId;
+            const token = localStorage.getItem("access_token");
+
+            if (!token) {
+                setLearningMode(null);
+                return;
+            }
+
+            try {
+                const base = (API_BASE_URL || "http://127.0.0.1:8000")
+                    .replace(/\/$/, "");
+
+                const response = await fetch(
+                    `${base}/api/learning/student/my-enrollment/`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                            "Content-Type": "application/json",
+                        },
+                        signal: controller.signal,
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Enrollment unavailable");
+                }
+
+                const data = await response.json();
+
+                if (controller.signal.aborted || id !== requestId) return;
+
+                const mode = data.enrolled === true
+                    ? data.enrollment?.learning_mode
+                    : null;
+
+                setLearningMode(
+                    typeof mode === "string"
+                        ? mode.trim().toUpperCase().replace(/[ -]+/g, "_")
+                        : null
+                );
+            } catch {
+                if (!controller.signal.aborted && id === requestId) {
+                    setLearningMode(null);
+                }
+            }
+        }
+
+        loadLearningMode();
+
+        window.addEventListener(
+            "academy:progression-updated",
+            loadLearningMode
+        );
+
+        window.addEventListener("focus", loadLearningMode);
+
+        return () => {
+            controller.abort();
+
+            window.removeEventListener(
+                "academy:progression-updated",
+                loadLearningMode
+            );
+
+            window.removeEventListener("focus", loadLearningMode);
+        };
+    }, [academySecurity?.state, location.pathname]);
+
+    const isLiveTeacher = learningMode === "LIVE_TEACHER";
+
+    const visibleNavigation = navigation
+        .map(section => ({
+            ...section,
+            items: section.items.filter(item =>
+                isLiveTeacher ||
+                ![
+                    "/portal/academy/classrooms",
+                    "/portal/academy/timetable",
+                ].includes(item.path)
+            ),
+        }))
+        .filter(section => section.items.length > 0);
+
+
     const logout = async () => {
         try {
             await academySecurity.logout();
@@ -149,7 +247,7 @@ export default function AcademyLayout() {
 
     const closeSidebar = () => setSidebarOpen(false);
 
-    const currentPage = navigation
+    const currentPage = visibleNavigation
         .flatMap((section) => section.items)
         .find((item) =>
             item.path === "/portal/academy"
@@ -241,7 +339,7 @@ export default function AcademyLayout() {
 
                 {/* Navigation */}
                 <nav className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-5">
-                    {navigation.map((section) => (
+                    {visibleNavigation.map((section) => (
                         <div key={section.title}>
                             <p className="mb-2 px-3 text-[10px] font-bold tracking-[0.16em] text-[#B4C1D6]">
                                 {section.title}
@@ -438,6 +536,7 @@ export default function AcademyLayout() {
                             </div>
                         </button>
                     </div>
+                    <AcademyWorkspaceSwitcher/>
                 </header>
 
                 {/* Page content */}

@@ -1,3 +1,4 @@
+import AcademyWorkspaceSwitcher from "../../../../security/AcademyWorkspaceSwitcher.jsx";
 import DirectorProfile from "./DirectorProfile";
 import DirectorWaivers from "./DirectorWaivers";
 import DirectorAnnouncements from "./DirectorAnnouncements";
@@ -53,18 +54,18 @@ const professionalPage = location.pathname.endsWith('/professional');
  if(!eligible)return <Navigate to="/academy/director/login" replace/>;
  const institution=data?.currencies?.find(x=>x.currency===currency),wallet=institution?.academy_wallets?.find(x=>x.currency===currency);
  const metrics=[['Gross revenue',institution?.gross_revenue,Landmark],['Reconciled revenue',institution?.reconciled_revenue,ShieldCheck],['Available academy balance',wallet?.available,Wallet],['Pending academy earnings',wallet?.pending,Wallet]];
- return <div className="fd-shell"><DirectorSidebar menu={menu} close={()=>setMenu(false)} session={session} crest={crest}/><main className="fd-main"><header className="fd-header"><button className="fd-menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Menu/></button><div><b>Executive administration</b><small>Institutional management</small></div><span className="fd-identity"><ShieldCheck size={19}/> {user.full_name||user.first_name||user.email||'Director'}</span></header><div className="fd-content">{location.pathname.endsWith("/profile") ? <DirectorProfile/> : location.pathname.endsWith("/announcements") ? <DirectorAnnouncements/> : examPage ? <DirectorExaminationCentre/> : loading?<p role="status">Verifying institutional access…</p>:error?<section className="fd-panel" role="alert"><h2>Unable to access institutional data</h2><p>{error}</p><button onClick={()=>refresh(x=>x+1)}>Retry</button><Link to="/academy/director/login">Sign in again</Link></section>:data&& (tuitionPage ? <><DirectorWaivers/><DirectorTuition/></> : 
- professionalPage ? <DirectorProfessional/> : curriculumPage ? <DirectorCurriculum/> : 
-    
-    
+ return <div className="fd-shell"><DirectorSidebar menu={menu} close={()=>setMenu(false)} session={session} crest={crest}/><main className="fd-main"><header className="fd-header"><button className="fd-menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Menu/></button><div><b>Executive administration</b><small>Institutional management</small></div><span className="fd-identity"><ShieldCheck size={19}/> {user.full_name||user.first_name||user.email||'Director'}</span><AcademyWorkspaceSwitcher/></header><div className="fd-content">{location.pathname.endsWith("/profile") ? <DirectorProfile/> : location.pathname.endsWith("/announcements") ? <DirectorAnnouncements/> : examPage ? <DirectorExaminationCentre/> : loading?<p role="status">Verifying institutional access…</p>:error?<section className="fd-panel" role="alert"><h2>Unable to access institutional data</h2><p>{error}</p><button onClick={()=>refresh(x=>x+1)}>Retry</button><Link to="/academy/director/login">Sign in again</Link></section>:data&& (tuitionPage ? <><DirectorWaivers/><DirectorTuition/></> :
+ professionalPage ? <DirectorProfessional/> : curriculumPage ? <DirectorCurriculum/> :
+
+
     timetablePage
       ? <DirectorTimetable/>
       : appointmentsPage
       ? <DirectorAppointments/>
-    
+
       : studentsPage
       ? <DirectorPeople key="students" role="STUDENT"/>
-    
+
       : teachersPage
       ? <DirectorPeople key="teachers" role="TEACHER"/>
       : approvals

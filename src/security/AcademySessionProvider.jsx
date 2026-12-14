@@ -98,7 +98,8 @@ export default function AcademySessionProvider({ children }) {
         navigate(
             window.location.pathname.startsWith("/portal/academy/director")
                 ? "/academy/director/login"
-                : "/academy/login", {
+                : window.location.pathname.startsWith("/portal/academy/teacher") ? "/teacher/login"
+                : window.location.pathname.startsWith("/portal/academy/referral") ? "/referral/login" : "/academy/login", {
             replace: true
         });
     }, [navigate, transition]);
@@ -287,7 +288,8 @@ export default function AcademySessionProvider({ children }) {
             navigate(
             window.location.pathname.startsWith("/portal/academy/director")
                 ? "/academy/director/login"
-                : "/academy/login", {
+                : window.location.pathname.startsWith("/portal/academy/teacher") ? "/teacher/login"
+                : window.location.pathname.startsWith("/portal/academy/referral") ? "/referral/login" : "/academy/login", {
                 replace: true
             });
 
@@ -417,7 +419,8 @@ export default function AcademySessionProvider({ children }) {
                 navigate(
             window.location.pathname.startsWith("/portal/academy/director")
                 ? "/academy/director/login"
-                : "/academy/login", {
+                : window.location.pathname.startsWith("/portal/academy/teacher") ? "/teacher/login"
+                : window.location.pathname.startsWith("/portal/academy/referral") ? "/referral/login" : "/academy/login", {
                     replace: true
                 });
 

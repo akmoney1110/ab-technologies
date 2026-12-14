@@ -13,7 +13,7 @@ const API = (API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const BRAND = `${import.meta.env.BASE_URL}branding/`;
 const ROLES = new Set(['STUDENT', 'TEACHER', 'ADMIN', 'SUPER_ADMIN', 'REFERRAL_PARTNER']);
 
-export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerMode = false, directorMode = false }) {
+export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerMode = false, directorMode = false, teacherMode = false }) {
     const navigate = useNavigate();
     const [form, setForm] = useState({ email: '', password: '' });
     const [visible, setVisible] = useState(false);
@@ -48,6 +48,7 @@ export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerM
             if (data.device_token) localStorage.setItem(deviceKey, data.device_token);
             else if (stage === 'setup' || stage === 'otp') localStorage.removeItem(deviceKey);
             const role = String(data.user?.role || '').toUpperCase();
+            if (teacherMode && role !== 'TEACHER') throw new Error('Faculty access requires an authorized teacher account.');
             if (directorMode && role !== 'SUPER_ADMIN') throw new Error('Director access is restricted to authorized administrators.');
             if (!ROLES.has(role)) throw new Error('This account is not authorized to access the Academic Portal.');
             if (!data.access || !data.refresh) throw new Error('Invalid authentication response.');
@@ -67,7 +68,7 @@ export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerM
                 destination = '/portal/academy/referral';
             }
             if (role === 'TEACHER') destination = '/portal/academy/teacher';
-            if (role === 'STUDENT') {
+            if (role === 'STUDENT' && !partnerMode) {
                 const professional = await fetch(
                     `${API}/api/learning/professional/preview/`,
                     {
@@ -133,7 +134,7 @@ export default function AcademyLogin({ adminPath = '/portal/dashboard', partnerM
     return <main className={`fta-login ${partnerMode ? "partner-auth fta-partner-login-v2" : ""}`}>
         <aside className="fta-login-brand">
             <img className="fta-login-watermark" src={`${BRAND}780A0664-DCB9-47E9-8522-CB1E1AA1F8CB.PNG`} alt="" />
-            <div className="fta-login-identity"><img src={`${BRAND}83AFE3E8-538C-4555-83CD-5DF49CDB5705.PNG`} alt="First Tech Academy" /><div><strong>FIRST TECH ACADEMY</strong><small>{directorMode ? 'OFFICE OF THE DIRECTOR' : partnerMode ? 'PARTNER PORTAL' : 'ACADEMIC PORTAL'}</small></div></div>
+            <div className="fta-login-identity"><img src={`${BRAND}83AFE3E8-538C-4555-83CD-5DF49CDB5705.PNG`} alt="First Tech Academy" /><div><strong>FIRST TECH ACADEMY</strong><small>{directorMode ? 'OFFICE OF THE DIRECTOR' : teacherMode ? 'FACULTY PORTAL' : partnerMode ? 'PARTNER PORTAL' : 'ACADEMIC PORTAL'}</small></div></div>
             <div className="fta-login-message"><span>{partnerMode
         ? "PARTNERSHIP & GROWTH"
         : "KNOWLEDGE · PRACTICE · EXCELLENCE"}</span><h2>{directorMode ? 'Leadership. Integrity. Excellence.' : partnerMode ? 'Connect people. Create opportunity. Grow with us.' : 'Your future in technology starts here.'}</h2><p>{partnerMode ? 'A rewarding partnership built around education, opportunity and shared success.' : 'Learn. Build. Innovate.'}</p></div>
