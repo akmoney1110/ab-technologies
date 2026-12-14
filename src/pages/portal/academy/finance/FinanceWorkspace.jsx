@@ -143,13 +143,23 @@ function WalletCard({ wallet, currency, onWithdraw, globalPartner }) {
 
             <button
                 className="fta-fin-gold-button"
-                disabled={currency !== "NGN" || !wallet?.withdrawals_enabled || !wallet?.id}
+                disabled={
+                    currency !== "NGN" ||
+                    !wallet?.withdrawals_enabled ||
+                    !wallet?.id ||
+                    wallet?.is_active !== true ||
+                    wallet?.financially_suspended ||
+                    Number(wallet?.withdrawable ?? 0) < 50
+                }
                 onClick={onWithdraw}
             >
                 <ArrowUpRight size={18} />
                 Withdraw funds
             </button>
 
+            {currency === "NGN" && (
+                <p>Minimum withdrawal: {money(50, currency)}</p>
+            )}
             {Number(wallet?.frozen_available)>0 && <p>Restricted balance: {money(wallet.frozen_available,currency)}</p>}
             <small>
                 {globalPartner && currency === "USD" ? "USD payouts are not enabled yet. Your USD earnings remain recorded in your wallet." : "Withdrawals require verified bank details and your security PIN. Eligible payments are processed automatically."}
@@ -158,7 +168,7 @@ function WalletCard({ wallet, currency, onWithdraw, globalPartner }) {
     );
 }
 
-function EarningsTable({ earnings, currency }) {
+function EarningsTable({ earnings, currency, history = false }) {
     if (!earnings?.length) {
         return (
             <Empty
@@ -175,22 +185,42 @@ function EarningsTable({ earnings, currency }) {
                     <tr>
                         <th>Description</th>
                         <th>Date</th>
-                        <th>Amount</th>
-                        <th>Status</th>
+                        <th>{history ? "Amount earned" : "Amount"}</th>
+                        {!history && <th>Status</th>}
                     </tr>
                 </thead>
 
                 <tbody>
                     {earnings.map(item => (
                         <tr key={item.reference}>
-                            <td>{item.description}</td>
+                            <td>
+                                {item.description}
+                                {!history && item.release_due_at && (
+                                    <div style={{marginTop: 6, fontSize: 12}}>
+                                        {item.status === "AVAILABLE"
+                                            ? `Released: ${date(item.released_at)}`
+                                            : `Release eligible: ${new Date(item.release_due_at).toLocaleString()}`}
+                                    </div>
+                                )}
+                            </td>
                             <td>{date(item.created_at)}</td>
                             <td>{money(item.amount, currency)}</td>
-                            <td>
+                            {!history && (<td>
                                 <span className="fta-fin-status">
-                                    {item.status}
+                                    {({
+                                        HOLDING_PERIOD: "14-day holding period",
+                                        ON_HOLD: "On financial hold",
+                                        AWAITING_RELEASE: "Awaiting automatic release",
+                                        AWAITING_CREDIT: "Awaiting funded credit",
+                                        PENDING_FULFILLMENT: "Pending automatic release",
+                                        FULFILLED: "Awaiting financial release",
+                                        AVAILABLE: "Released to wallet",
+                                        PENDING: "Pending approval",
+                                        AWAITING_SETTLEMENT: "Awaiting settlement",
+                                        REVERSED: "Reversed"
+                                    })[item.status === "AVAILABLE" ? "AVAILABLE" : (item.display_status || item.status)] || item.display_status || item.status} 
                                 </span>
-                            </td>
+                            </td>)}
                         </tr>
                     ))}
                 </tbody>
@@ -367,7 +397,7 @@ export default function FinanceWorkspace({
 
     const tabs = [
         ["overview", "Overview"],
-        ["earnings", "Earnings history"],
+        ["earnings", "Earnings History & Breakdown"],
         ["withdrawals", "Withdrawals"],
         ["bank", "Bank accounts"],
         ...(type === "referral" ? [["profile", "My profile"]] : []),
@@ -651,7 +681,6 @@ export default function FinanceWorkspace({
                                                 icon={TrendingUp}
                                                 label="Estimated earnings"
                                                 value={
-                                                    currency !== "NGN" ||
                                                     wallet?.estimated_earnings == null
                                                         ? "Unavailable"
                                                         : money(wallet.estimated_earnings, currency)
@@ -659,8 +688,7 @@ export default function FinanceWorkspace({
                                                 note="Provisional · Not withdrawable"
                                             />
 
-                                            {currency === "NGN" &&
-                                             wallet?.estimation_complete === false && (
+                                            {wallet?.estimation_complete === false && (
                                                 <p className="fta-fin-notice">
                                                     Some eligible payments are still
                                                     being evaluated. This estimate
@@ -671,9 +699,10 @@ export default function FinanceWorkspace({
                                             <p className="fta-fin-notice">
                                                 Estimated commissions become
                                                 pending earnings after financial
-                                                reconciliation. Teaching fulfillment
-                                                and financial approval are required
-                                                before withdrawal.
+                                                reconciliation. The entire funded
+                                                commission becomes eligible for automatic
+                                                release after 14 days, subject to
+                                                financial clearance and Director holds.
                                             </p>
 
                                             <Metric
@@ -687,7 +716,7 @@ export default function FinanceWorkspace({
                                                 icon={Clock3}
                                                 label="Commission basis"
                                                 value="Paid enrollment"
-                                                note="Subject to teaching fulfillment"
+                                                note="Automatic release after 14 days"
                                             />
                                         </>
                                     )}
@@ -765,37 +794,92 @@ export default function FinanceWorkspace({
                                 </section>
                             )}
 
-                            <section className="fta-fin-panel">
-                                <h2>Recent earnings</h2>
+                            {type === "teacher" && (
+                                <section className="fta-fin-panel">
+                                    <div className="fta-fin-panel-heading">
+                                        <h2>Automatic commission release</h2>
+                                        <span className="fta-fin-status">{currency}</span>
+                                    </div>
 
-                                <EarningsTable
-                                    earnings={
-                                        ["referral", "teacher"].includes(type)
-                                            ? [
-                                                ...(wallet?.estimated_transactions || []),
-                                                ...(wallet?.earnings || [])
-                                            ]
-                                            : wallet?.earnings
-                                    }
-                                    currency={currency}
-                                />
-                            </section>
+                                    <div className="fta-fin-metrics">
+                                        <Metric
+                                            icon={Clock3}
+                                            label="Holding period"
+                                            value="14 days"
+                                            note="From original funded credit"
+                                        />
+                                        <Metric
+                                            icon={GraduationCap}
+                                            label="Commission released"
+                                            value="100%"
+                                            note="No installments"
+                                        />
+                                        <Metric
+                                            icon={Wallet}
+                                            label="Pending earnings"
+                                            value={money(wallet?.pending, currency)}
+                                            note="Academic and professional"
+                                        />
+                                    </div>
+
+                                    <p className="fta-fin-notice">
+                                        No attendance verification, teaching
+                                        fulfillment or manual teaching approval
+                                        is required. Eligible earnings are
+                                        released automatically after 14 days.
+                                        Financial restrictions may delay release.
+                                    </p>
+
+                                    <EarningsTable
+                                        earnings={(wallet?.earnings || []).filter(
+                                            item => [
+                                                "PENDING",
+                                                "PENDING_FULFILLMENT",
+                                                "FULFILLED"
+                                            ].includes(item.status)
+                                        )}
+                                        currency={currency}
+                                    />
+                                </section>
+                            )}
+
+                            <section className="fta-fin-panel">
+                                <h2>Pending and estimated earnings</h2>
+
+<p className="fta-fin-notice">
+    Released commissions are recorded under Earnings History &amp;
+    Breakdown. Your wallet displays your actual available balance.
+</p>
+
+<EarningsTable
+    earnings={[
+        ...(wallet?.estimated_transactions || []),
+        ...(wallet?.earnings || []).filter(item =>
+            type !== "teacher" &&
+            [
+                "PENDING",
+                "PENDING_FULFILLMENT",
+                "FULFILLED"
+            ].includes(item.status)
+        )
+    ]}
+    currency={currency}
+/>
+</section>
                         </>
                     )}
 
-                    {type === "teacher" && tab === "earnings" && (
-                        <section>
-                            <h2>Academic term entitlements</h2>
-                            {(data?.academic_terms?.[currency]?.terms || []).map(item => (
-                                <p key={item.id}>{item.level__name} — Term {item.term_number} · {money(item.amount, currency)} · {item.status.replaceAll("_", " ")}</p>
-                            ))}
-                        </section>
-                    )}
                     {tab === "earnings" && (
                         <section className="fta-fin-panel">
-                            <h2>Earnings history</h2>
+                            <h2>Earnings History &amp; Breakdown</h2>
 
-                            <EarningsTable
+<p className="fta-fin-notice">
+    Historical commission records, not current available funds.
+    Released earnings may already have been withdrawn.
+    Check your wallet balance for funds available to withdraw.
+</p>
+
+                            <EarningsTable history={true}
                                 earnings={
                                         ["referral", "teacher"].includes(type)
                                             ? [
