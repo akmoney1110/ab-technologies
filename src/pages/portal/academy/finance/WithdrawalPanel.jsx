@@ -1,3 +1,4 @@
+import {MoreVertical, Trash2, X} from 'lucide-react';
 import {
     Wallet, Landmark, ShieldCheck, ArrowUpRight,
     History, Clock3, CheckCircle2, AlertCircle,
@@ -11,6 +12,8 @@ export default function WithdrawalPanel({wallet,currency,mode,onRefresh}) {
  const [banks,B]=useState([]),[recipients,R]=useState([]),[history,H]=useState([]),[bank,S]=useState(''),[account,A]=useState(''),[name,N]=useState(''),[pin,P]=useState(''),[recipient,T]=useState(''),[amount,M]=useState(''),[busy,U]=useState(false),[error,E]=useState(''),[notice,Q]=useState('');
  const [filter,setFilter]=useState('ALL');
  const [adding,setAdding]=useState(false);
+ const [removing,setRemoving]=useState(null);
+
  const pending=useRef(null), lock=useRef(false);
  const base=`wallets/${wallet?.id}/`;
  const supported=currency==='NGN' && wallet?.environment==='LIVE' && !!wallet?.id;
@@ -94,6 +97,29 @@ export default function WithdrawalPanel({wallet,currency,mode,onRefresh}) {
                                     <ShieldCheck size={14}/>
                                     Saved account
                                 </span>
+
+                                <details className="tf-bank-menu">
+                                    <summary aria-label="Bank account options">
+                                        <MoreVertical size={20}/>
+                                    </summary>
+
+                                    <div className="tf-bank-menu-options">
+                                        <button
+                                            type="button"
+                                            disabled={busy}
+                                            onClick={e=>{
+                                                e.currentTarget.closest('details').open=false;
+                                                P('');
+                                                E('');
+                                                Q('');
+                                                setRemoving(r);
+                                            }}
+                                        >
+                                            <Trash2 size={16}/>
+                                            Remove bank account
+                                        </button>
+                                    </div>
+                                </details>
                             </div>
 
                             <small>BANK NAME</small>
@@ -234,6 +260,124 @@ export default function WithdrawalPanel({wallet,currency,mode,onRefresh}) {
                             to save the account.
                         </p>
                     </fieldset>
+                )}
+
+                {removing && (
+                    <div className="tf-remove-overlay">
+                        <section
+                            className="tf-remove-dialog"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="tf-remove-title"
+                        >
+                            <div className="tf-remove-header">
+                                <div className="tf-remove-icon">
+                                    <Trash2 size={25}/>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    aria-label="Close confirmation"
+                                    disabled={busy}
+                                    onClick={()=>{
+                                        setRemoving(null);
+                                        P('');
+                                        E('');
+                                    }}
+                                >
+                                    <X size={22}/>
+                                </button>
+                            </div>
+
+                            <h3 id="tf-remove-title">
+                                Remove bank account?
+                            </h3>
+
+                            <p>
+                                This account will no longer be available
+                                for future withdrawals. Your previous
+                                transaction records will be preserved.
+                            </p>
+
+                            <div className="tf-remove-account">
+                                <Landmark size={23}/>
+                                <div>
+                                    <strong>{removing.bank_name}</strong>
+                                    <small>
+                                        •••• {removing.account_last_four}
+                                        {' · '}{removing.account_name}
+                                    </small>
+                                </div>
+                            </div>
+
+                            <label>
+                                Security PIN
+                                <input
+                                    autoFocus
+                                    type="password"
+                                    inputMode="numeric"
+                                    autoComplete="off"
+                                    maxLength={6}
+                                    disabled={busy}
+                                    placeholder="Enter your six-digit PIN"
+                                    value={pin}
+                                    onChange={e=>P(
+                                        e.target.value.replace(/\\D/g,'')
+                                    )}
+                                />
+                            </label>
+
+                            {error && (
+                                <div
+                                    className="tf-payment-error"
+                                    role="alert"
+                                >
+                                    {error}
+                                </div>
+                            )}
+
+                            <div className="tf-remove-actions">
+                                <button
+                                    type="button"
+                                    className="tf-payment-secondary"
+                                    disabled={busy}
+                                    onClick={()=>{
+                                        setRemoving(null);
+                                        P('');
+                                        E('');
+                                    }}
+                                >
+                                    Cancel
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="tf-remove-confirm"
+                                    disabled={busy||!validPin}
+                                    onClick={()=>action(async()=>{
+                                        await post(
+                                            base+'recipients/remove/',
+                                            {recipient_id:removing.id}
+                                        );
+
+                                        R(rows=>rows.filter(
+                                            r=>r.id!==removing.id
+                                        ));
+
+                                        if(String(recipient)===String(removing.id)){
+                                            T('');
+                                        }
+
+                                        setRemoving(null);
+                                        Q('Bank account removed successfully.');
+                                    })}
+                                >
+                                    <Trash2 size={16}/>
+                                    {busy?'Removing…':'Remove account'}
+                                </button>
+                            </div>
+                        </section>
+                    </div>
                 )}
 
                 <div className="tf-security-note">
