@@ -601,7 +601,30 @@ export default function FinanceWorkspace({
                                     onWithdraw={() => setTab("withdrawals")}
                                 />
 
-                                {currency === "USD" && wallet?.id && <WalletConversion wallet={wallet} onRefresh={() => setRevision(v => v + 1)} />}
+                                {currency === "USD" &&
+                                    wallet?.id &&
+                                    wallet.is_active === true &&
+                                    visibleCurrencies.includes("NGN") &&
+                                    (
+                                        type === "academy"
+                                            ? data?.currencies?.find(
+                                                item => item.currency === "NGN"
+                                              )?.academy_wallets
+                                            : data?.wallets
+                                    )?.some(item =>
+                                        item.currency === "NGN" &&
+                                        item.kind === wallet.kind &&
+                                        item.environment === "LIVE" &&
+                                        item.is_active === true &&
+                                        item.withdrawals_enabled === true &&
+                                        !item.financially_suspended
+                                    ) && (
+                                        <WalletConversion
+                                            key={wallet.id}
+                                            wallet={wallet}
+                                            onRefresh={() => setRevision(v => v + 1)}
+                                        />
+                                    )}
                                 <section className="fta-fin-panel">
                                     <h2>Financial overview</h2>
                                     {type === "referral" && <><Metric icon={TrendingUp} label="Estimated earnings" value={wallet?.estimated_earnings == null ? "—" : money(wallet.estimated_earnings,currency)} note="Provisional · not withdrawable"/><p className="fta-fin-notice">Estimated earnings are not available for withdrawal until financial clearance.</p></>}
