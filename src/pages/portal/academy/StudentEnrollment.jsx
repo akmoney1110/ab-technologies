@@ -1,3 +1,5 @@
+import { useAcademySession } from "../../../security/AcademySessionProvider";
+import { LogOut as EnrollmentLogoutIcon } from "lucide-react";
 import { API_BASE_URL } from "../../../config/site.js";
 import Form6CNetwork from './Form6CNetwork';
 import Form6BHardware from './Form6BHardware';
@@ -40,6 +42,53 @@ const BRAND_LOGOS = {
     ACADEMY: `${import.meta.env.BASE_URL}branding/83AFE3E8-538C-4555-83CD-5DF49CDB5705.PNG`,
     PROFESSIONAL: `${import.meta.env.BASE_URL}branding/780A0664-DCB9-47E9-8522-CB1E1AA1F8CB.PNG`,
 };
+
+
+// FTA_ENROLLMENT_LOGOUT_V1
+function EnrollmentLogout({ disabled }) {
+    const security = useAcademySession();
+    const [signingOut, setSigningOut] = useState(false);
+    const [logoutError, setLogoutError] = useState("");
+
+    async function signOut() {
+        if (signingOut || disabled || !security?.logout) return;
+
+        if (!window.confirm(
+            "Are you sure you want to log out? Your saved application will remain available."
+        )) return;
+
+        setSigningOut(true);
+        setLogoutError("");
+
+        try {
+            await security.logout();
+            window.location.replace("/academy/login");
+        } catch (error) {
+            setLogoutError(
+                error.message || "Unable to sign out. Please try again."
+            );
+        } finally {
+            setSigningOut(false);
+        }
+    }
+
+    return (
+        <div className="fta-enrollment-logout">
+            <button
+                type="button"
+                onClick={signOut}
+                disabled={disabled || signingOut || !security?.logout}
+                className="fta-enrollment-logout-button"
+            >
+                <EnrollmentLogoutIcon size={17}/>
+                <span>{signingOut ? "Signing out..." : "Logout"}</span>
+            </button>
+            {logoutError && (
+                <p role="alert">{logoutError}</p>
+            )}
+        </div>
+    );
+}
 
 function BrandLogo({ division, className = '' }) {
     return <img key={division} className={className} src={BRAND_LOGOS[division]}
@@ -2363,6 +2412,7 @@ export default function StudentEnrollment() {
             aria-busy={busy}
         >
             <header className="fta-institution">
+                <EnrollmentLogout disabled={busy}/>
                 <BrandLogo division={division} className="fta-watermark" />
                 <div className="fta-brand-lockup">
                     <BrandLogo division={division} className="fta-brand-logo" />

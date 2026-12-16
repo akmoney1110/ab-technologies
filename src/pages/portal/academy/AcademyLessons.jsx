@@ -63,15 +63,38 @@ function stats(lessons) {
     const inProgress = available.filter(l => lessonStatus(l) === "in_progress").length;
     return { total, available: available.length, upcoming: total - available.length, completed, inProgress, remaining: available.length - completed, percentage: available.length ? Math.round(completed / available.length * 100) : 0 };
 }
-// Show outline titles for upcoming modules/lessons, never unlock them here.
-// The backend must send preview-only records with no unpublished content.
-const visibleCurriculum = items => array(items).map(subject => ({
-    ...subject,
-    modules: array(subject.modules).map(module => ({
-        ...module,
-        lessons: array(module.lessons),
-    })),
-}));
+// FTA_PUBLISHED_CURRICULUM_ONLY_V1
+// Display only officially published curriculum content.
+// Preserve all existing academic access restrictions.
+
+const visibleCurriculum = items => array(items)
+    .filter(subject => subject && subject.is_published !== false)
+    .map(subject => {
+        const modules = array(subject.modules)
+            .filter(module => module?.is_published === true)
+            .map(module => {
+                const lessons = array(module.lessons)
+                    .filter(lesson => lesson?.is_published === true);
+
+                return {
+                    ...module,
+                    lessons,
+                    total_lessons: lessons.length,
+                };
+            })
+            .filter(module => module.lessons.length > 0);
+
+        return {
+            ...subject,
+            modules,
+            total_modules: modules.length,
+            total_lessons: modules.reduce(
+                (total, module) => total + module.lessons.length,
+                0
+            ),
+        };
+    })
+    .filter(subject => subject.modules.length > 0);
 
 function allSubjectLessons(subject) {
     return array(subject.modules).flatMap(m => array(m.lessons).map(l => ({
