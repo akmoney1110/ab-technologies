@@ -38,6 +38,8 @@ import {
 } from "lucide-react";
 
 import { Video as ClassroomIcon, CalendarDays as TimetableIcon } from "lucide-react";
+import { Wallet as TuitionMenuIcon } from "lucide-react";
+
 const navigation = [
 
     // FTA_STUDENT_REFERRAL_MENU_V1
@@ -88,6 +90,17 @@ const navigation = [
                 label: "Assessments",
                 path: "/portal/academy/assessments",
                 icon: Brain,
+            },
+        ],
+    },
+    // FTA_TUITION_NAVIGATION_V1
+    {
+        title: "FINANCIAL SERVICES",
+        items: [
+            {
+                label: "Tuition & Payments",
+                path: "/portal/academy/tuition",
+                icon: TuitionMenuIcon,
             },
         ],
     },

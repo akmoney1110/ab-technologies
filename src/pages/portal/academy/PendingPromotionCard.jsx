@@ -119,22 +119,16 @@ export default function PendingPromotionCard({ promotion }) {
                 <button
                     type="button"
                     onClick={() => {
-                        const reference = promotion.application_reference;
-
                         navigate(
-                            "/portal/academy/tuition" +
-                            (reference
-                                ? "?application=" + encodeURIComponent(reference)
-                                : "")
+                            "/portal/academy/promotion-enrollment?promotion=" +
+                            encodeURIComponent(promotion.promotion_id)
                         );
                     }}
                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800"
                 >
                     <CreditCard size={17} />
 
-                    {promotion.application_status === "PAYMENT_REQUIRED"
-                        ? "Complete Tuition Payment"
-                        : "Complete Enrollment"}
+                    {`Continue to ${promotion.level_name} Enrollment`}
 
                     <ArrowRight size={16} />
                 </button>

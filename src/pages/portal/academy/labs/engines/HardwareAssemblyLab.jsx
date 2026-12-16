@@ -33,6 +33,18 @@ import {
 } from "lucide-react";
 
 import "./HardwareAssemblyLab.css";
+import AssemblyScene from "./AssemblyScene";
+import photo_motherboard from "../../hardware-assets/item-05.webp";
+import photo_cpu from "../../hardware-assets/item-06.webp";
+import photo_ram from "../../hardware-assets/item-07.webp";
+import photo_storage from "../../hardware-assets/item-08.webp";
+import photo_power_supply from "../../hardware-assets/item-10.webp";
+import photo_cooling_fan from "../../hardware-assets/item-11.webp";
+import photo_monitor from "../../hardware-assets/item-01.webp";
+import photo_keyboard from "../../hardware-assets/item-03.webp";
+import photo_mouse from "../../hardware-assets/item-04.webp";
+// FTA_ASSEMBLY_V4
+const ASSEMBLY_PHOTOS = {motherboard:photo_motherboard,cpu:photo_cpu,ram:photo_ram,storage:photo_storage,power_supply:photo_power_supply,cooling_fan:photo_cooling_fan,monitor:photo_monitor,keyboard:photo_keyboard,mouse:photo_mouse};
 
 /* ============================================================
    COMPONENT DEFINITIONS
@@ -776,6 +788,9 @@ function ComponentGraphic({
     id,
     className = "",
 }) {
+    if (ASSEMBLY_PHOTOS[id] && !className.includes("hal-slot-graphic")) {
+        return <img className={`fta7-photo ${className}`} src={ASSEMBLY_PHOTOS[id]} alt={COMPONENT_MAP[id]?.name || id} draggable={false} />;
+    }
     if (id === "motherboard") {
         return (
             <svg
@@ -1530,6 +1545,7 @@ function ComputerCase({
                 </span>
             </div>
 
+            <details className="fta7-inspect"><summary>Inspect the computer in 3D · rotate and zoom</summary><AssemblyScene installed={installed} /></details>
             <div className="hal-case">
                 <div className="hal-case-top">
                     <div className="hal-case-vents">
@@ -1934,6 +1950,21 @@ function AssemblyActivity({
    ACTIVITY 3 — INTERNAL CABLE CONNECTIONS
 ============================================================ */
 
+function CablePicture({id, socket=false}) {
+    const count = {motherboard_power:24,cpu_power:8,storage_data:7,storage_power:15,cpu_fan:4,front_panel:2}[id] || 2;
+    const rows = id === "motherboard_power" || id === "cpu_power" ? 2 : 1;
+    const cols = count / rows;
+    const w = Math.max(42, cols * 7 + 12);
+    const x = 90-w/2;
+    return <svg viewBox="0 0 180 100" className="fta7-cable-picture" aria-hidden="true">
+        {!socket && <><path d="M90 54 C90 90 20 95 20 61 S44 25 62 44" fill="none" stroke="#111820" strokeWidth="12" strokeLinecap="round"/><path d="M90 54 C90 90 20 95 20 61 S44 25 62 44" fill="none" stroke="#56616b" strokeWidth="2"/></>}
+        <rect x={x-3} y="18" width={w+6} height="42" rx="5" fill="#10151b" stroke="#7b8792" strokeWidth="2"/>
+        <rect x={x} y="22" width={w} height="32" rx="3" fill="#343d46"/>
+        {Array.from({length:count},(_,i)=><g key={i}><rect x={x+6+(i%cols)*7} y={28+Math.floor(i/cols)*12} width="5" height="8" rx="1" fill="#10151b"/><rect x={x+7+(i%cols)*7} y={30+Math.floor(i/cols)*12} width="3" height="4" fill="#c5a66b"/></g>)}
+        <rect x="81" y="13" width="18" height="6" rx="2" fill="#68727d"/>
+    </svg>;
+}
+
 function CableActivity({
     state,
     disabled,
@@ -1986,7 +2017,7 @@ function CableActivity({
                                             item.color,
                                     }}
                                 >
-                                    <Cable size={26} />
+                                    <CablePicture id={item.id} />
                                 </div>
 
                                 <div>
@@ -2079,36 +2110,7 @@ function CableActivity({
                                         )
                                     }
                                 >
-                                    <div
-                                        className="hal-port-shape"
-                                        style={{
-                                            "--port-color":
-                                                item.color,
-                                        }}
-                                    >
-                                        {Array.from(
-                                            {
-                                                length:
-                                                    item.id ===
-                                                        "motherboard_power"
-                                                        ? 24
-                                                        : item.id ===
-                                                            "cpu_power"
-                                                            ? 8
-                                                            : 6,
-                                            },
-                                            (
-                                                _,
-                                                index
-                                            ) => (
-                                                <span
-                                                    key={
-                                                        index
-                                                    }
-                                                />
-                                            )
-                                        )}
-                                    </div>
+                                    <CablePicture id={item.id} socket />
 
                                     <strong>
                                         {item.to}
@@ -2152,7 +2154,7 @@ function CableActivity({
                                         cable.color,
                                 }}
                             >
-                                <Cable size={80} />
+                                <CablePicture id={cable.id} />
                             </div>
 
                             <h3>{cable.name}</h3>
@@ -2280,7 +2282,7 @@ function PeripheralActivity({
                                         )
                                     }
                                 >
-                                    <Icon size={40} />
+                                    <ComponentGraphic id={item.id} />
 
                                     <strong>
                                         {item.name}
@@ -3893,14 +3895,15 @@ export default function HardwareAssemblyLab({
             <header className="hal-header">
                 <div className="hal-header-main">
                     <div className="hal-brand-icon">
-                        <Cpu size={30} />
+                        <img src="/branding/logofirst.JPG" alt="First Tech Academy" />
                     </div>
 
                     <div>
                         <span className="hal-eyebrow">
-                            AB TECH BRIDGE ACADEMY
+                            FIRST TECH ACADEMY · HARDWARE LABORATORY
                         </span>
 
+                        <small className="fta7-motto">Education. simplified.</small>
                         <h1>
                             {configuration.title ||
                                 "Desktop Computer Assembly Laboratory"}

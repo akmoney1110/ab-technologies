@@ -28,6 +28,7 @@ import {
     BookOpen,
 } from "lucide-react";
 
+import DiscoveryDevice3D from "./DiscoveryDevice3D";
 import "./ComputerDiscoveryLab.css";
 
 /* ============================================================
@@ -1649,48 +1650,13 @@ function ComputerViewer({
             </div>
 
             <div className="cd-scene">
-                <svg
-                    viewBox="0 0 640 410"
-                    preserveAspectRatio="xMidYMid meet"
-                    className="cd-computer-svg"
-                    aria-label={
-                        `Interactive ${device.title}`
-                    }
-                >
-                    {device.id === "desktop" && (
-                        <DesktopModel
-                            selected={selectedPart}
-                            powered={powered}
-                            onSelect={onSelect}
-                        />
-                    )}
-
-                    {device.id === "laptop" && (
-                        <LaptopModel
-                            selected={selectedPart}
-                            powered={powered}
-                            onSelect={onSelect}
-                        />
-                    )}
-
-                    {device.id === "tablet" && (
-                        <MobileModel
-                            phone={false}
-                            selected={selectedPart}
-                            powered={powered}
-                            onSelect={onSelect}
-                        />
-                    )}
-
-                    {device.id === "smartphone" && (
-                        <MobileModel
-                            phone
-                            selected={selectedPart}
-                            powered={powered}
-                            onSelect={onSelect}
-                        />
-                    )}
-                </svg>
+                
+                <DiscoveryDevice3D
+                    device={device.id}
+                    powered={powered}
+                    selected={selectedPart}
+                    onSelect={onSelect}
+                />
             </div>
 
             <div className="cd-viewer-controls">
@@ -2455,8 +2421,7 @@ export default function ComputerDiscoveryLab({
         },
     ];
 
-    const ObjectIcon =
-        currentObject.icon;
+    
 
     /* ========================================================
        RENDER
@@ -2989,16 +2954,12 @@ export default function ComputerDiscoveryLab({
                             className="cd-object-visual"
                             key={currentObject.id}
                         >
-                            {ObjectIcon ? (
-                                <ObjectIcon
-                                    size={110}
-                                    strokeWidth={1.25}
-                                />
-                            ) : (
-                                <span className="cd-object-emoji">
-                                    {currentObject.emoji}
-                                </span>
-                            )}
+                            
+                            <DiscoveryDevice3D
+                                device={currentObject.id}
+                                powered={false}
+                            />
+    
                         </div>
 
                         <h3>

@@ -2451,3 +2451,107 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* ============================================================
+   INTERACTIVE 3D EQUIPMENT
+   Computer Discovery Laboratory
+============================================================ */
+
+.cd-3d-viewer {
+    position: relative;
+    width: 100%;
+    height: clamp(300px, 48cqi, 520px);
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #34465a 0%,
+            #192637 48%,
+            #0b1422 100%
+        );
+}
+
+.cd-3d-viewer canvas {
+    display: block;
+    outline: none;
+    touch-action: none;
+    cursor: grab;
+}
+
+.cd-3d-viewer canvas:active {
+    cursor: grabbing;
+}
+
+.cd-3d-controls {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+}
+
+.cd-3d-controls button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+    background: rgba(10,20,35,.85);
+    color: #e2e8f0;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+}
+
+.cd-3d-controls button:hover {
+    background: #334155;
+    border-color: #c5a66b;
+    color: #ffffff;
+}
+
+.cd-3d-controls button:focus-visible {
+    outline: 2px solid #c5a66b;
+    outline-offset: 3px;
+}
+
+.cd-3d-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    color: #cbd5e1;
+    pointer-events: none;
+}
+
+.cd-lab .cd-object-visual {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    padding: 0;
+    overflow: hidden;
+}
+
+.cd-object-visual .cd-3d-viewer {
+    height: clamp(260px, 42cqi, 400px);
+}
+
+.cd-object-visual .cd-3d-controls svg {
+    width: 18px;
+    height: 18px;
+}
+
+@container (max-width: 480px) {
+    .cd-3d-viewer {
+        height: 310px;
+    }
+
+    .cd-3d-controls button {
+        width: 34px;
+        height: 34px;
+    }
+}

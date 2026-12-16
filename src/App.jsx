@@ -78,6 +78,7 @@ import StudentFaculty from "./pages/portal/academy/StudentFaculty";
 
 import AcademyDashboard from "./pages/portal/academy/AcademyDashboard";
 import AcademyTuition from "./pages/portal/academy/AcademyTuition";
+import AcademyPromotionEnrollment from "./pages/portal/academy/AcademyPromotionEnrollment";
 
 import StudentRegistration from "./pages/portal/academy/StudentRegistration";
 
@@ -1410,6 +1411,10 @@ function AppContent() {
             path="tuition"
             element={<AcademyTuition />}
           />
+        <Route
+            path="promotion-enrollment"
+            element={<AcademyPromotionEnrollment />}
+        />
 
 
           {/* ========================================

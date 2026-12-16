@@ -1,3 +1,28 @@
+import {fta4ct3Definitions} from "./form4c/term3/Workspace";
+import {fta4ct2Definitions} from "./form4c/term2/Workspace";
+import {fta4ct1Definitions} from "./form4c/term1/Workspace";
+import {fta4bt3Definitions} from "./form4b/term3/Workspace";
+import {fta4bt2Definitions} from "./form4b/term2/Workspace";
+import {fta4bt1Definitions} from "./form4b/term1/Workspace";
+import {fta4at3Definitions} from "./form4a/term3/Workspace";
+import {fta4at2Definitions} from "./form4a/term2/Workspace";
+import {fta4at1Definitions} from "./form4a/term1/Workspace";
+import {fta3t3Definitions} from "./form3/term3/Workspace";
+import {fta3t2Definitions} from "./form3/term2/Workspace";
+import {fta3t1Definitions} from "./form3/term1/Workspace";
+import {fta2t3Definitions} from "./form2/term3/Workspace";
+import {fta2t2Definitions} from "./form2/term2/Workspace";
+import {ftaAcademyCloudReady} from "./form2/term1/AcademyCloudLab";
+import {ftaFileTransferReady} from "./form2/term1/FileTransferLab";
+import {mobileDataReady} from "./form2/term1/MobileDataLab";
+import {wifiReady} from "./form2/term1/WifiLab";
+import {ipReady} from "./form2/term1/IPLab";
+import {domainReady} from "./form2/term1/DomainLab";
+import {urlReady} from "./form2/term1/UrlLab";
+import {searchReady} from "./form2/term1/SearchLab";
+import {browserReady} from "./form2/term1/BrowserLab";
+import {websiteReady} from "./form2/term1/WebsiteLab";
+import {internetReady} from "./form2/term1/InternetLab";
 
 /* ============================================================
    AB TECH BRIDGE ACADEMY
@@ -1160,6 +1185,31 @@ MOBILE AND TABLET COMPUTERS
 
     ...createTerm2Definitions(defineLabEngine),
     ...createTerm3Definitions(defineLabEngine),
+    ...fta4ct3Definitions(defineLabEngine),
+    ...fta4ct2Definitions(defineLabEngine),
+    ...fta4ct1Definitions(defineLabEngine),
+    ...fta4bt3Definitions(defineLabEngine),
+    ...fta4bt2Definitions(defineLabEngine),
+    ...fta4bt1Definitions(defineLabEngine),
+    ...fta4at3Definitions(defineLabEngine),
+    ...fta4at2Definitions(defineLabEngine),
+    ...fta4at1Definitions(defineLabEngine),
+    ...fta3t3Definitions(defineLabEngine),
+    ...fta3t2Definitions(defineLabEngine),
+    ...fta3t1Definitions(defineLabEngine),
+    ...fta2t3Definitions(defineLabEngine),
+    ...fta2t2Definitions(defineLabEngine),
+    academy_cloud_studio: defineLabEngine({id:"academy_cloud_studio",name:"Cloud Computing Laboratory",workspaceKey:"academy_cloud_studio",initialState:{events:[],answers:{}},ready:ftaAcademyCloudReady,category:"software",level:"Form 2",term:1,lesson:11,version:1,enabled:true}),
+    file_transfer_studio: defineLabEngine({id:"file_transfer_studio",name:"File Transfer Laboratory",workspaceKey:"file_transfer_studio",initialState:{events:[],answers:{}},ready:ftaFileTransferReady,category:"software",level:"Form 2",term:1,lesson:10,version:1,enabled:true}),
+    mobile_data_connectivity: defineLabEngine({id:"mobile_data_connectivity",name:"Mobile Data Connectivity Laboratory",workspaceKey:"mobile_data_connectivity",initialState:{events:[],answers:{}},ready:mobileDataReady,category:"software",level:"Form 2",term:1,lesson:9,version:1,enabled:true}),
+    wifi_connectivity: defineLabEngine({id:"wifi_connectivity",name:"Wireless Connectivity Laboratory",workspaceKey:"wifi_connectivity",initialState:{events:[],answers:{}},ready:wifiReady,category:"software",level:"Form 2",term:1,lesson:8,version:1,enabled:true}),
+    ip_network: defineLabEngine({id:"ip_network",name:"IP Address Laboratory",workspaceKey:"ip_network",initialState:{events:[],answers:{}},ready:ipReady,category:"software",level:"Form 2",term:1,lesson:6,version:1,enabled:true}),
+    domain_dns: defineLabEngine({id:"domain_dns",name:"Domain & DNS Laboratory",workspaceKey:"domain_dns",initialState:{events:[],answers:{}},ready:domainReady,category:"software",level:"Form 2",term:1,lesson:6,version:1,enabled:true}),
+    url_exploration: defineLabEngine({id:"url_exploration",name:"Web Address Laboratory",workspaceKey:"url_exploration",initialState:{events:[],answers:{}},ready:urlReady,category:"software",level:"Form 2",term:1,lesson:5,version:1,enabled:true}),
+    search_research: defineLabEngine({id:"search_research",name:"Search & Research Laboratory",workspaceKey:"search_research",initialState:{events:[],answers:{}},ready:searchReady,category:"software",level:"Form 2",term:1,lesson:4,version:1,enabled:true}),
+    browser_mastery: defineLabEngine({id:"browser_mastery",name:"Browser Mastery Laboratory",workspaceKey:"browser_mastery",initialState:{events:[],answers:{}},ready:browserReady,category:"software",level:"Form 2",term:1,lesson:3,version:1,enabled:true}),
+    website_exploration: defineLabEngine({id:"website_exploration",name:"Website Exploration Laboratory",workspaceKey:"website_exploration",initialState:{events:[],answers:{}},ready:websiteReady,category:"software",level:"Form 2",term:1,lesson:2,version:1,enabled:true}),
+    internet_fundamentals: defineLabEngine({id:"internet_fundamentals",name:"Internet Connectivity Laboratory",workspaceKey:"internet_fundamentals",initialState:{events:[],answers:{}},ready:internetReady,category:"software",level:"Form 2",term:1,lesson:1,version:1,enabled:true}),
 
     /* ========================================================
        FUTURE LABORATORIES

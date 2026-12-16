@@ -31,6 +31,15 @@ import {
 } from "lucide-react";
 
 import "./HardwareInspectionLab.css";
+import hardware_monitor from "../../hardware-assets/item-01.webp";
+import hardware_system_unit from "../../hardware-assets/item-02.webp";
+import hardware_keyboard from "../../hardware-assets/item-03.webp";
+import hardware_mouse from "../../hardware-assets/item-04.webp";
+import hardware_motherboard from "../../hardware-assets/item-05.webp";
+import hardware_cpu from "../../hardware-assets/item-06.webp";
+import hardware_ram from "../../hardware-assets/item-07.webp";
+import hardware_storage from "../../hardware-assets/item-08.webp";
+import hardware_power_supply from "../../hardware-assets/item-10.webp";
 
 
 /* ============================================================
@@ -1080,7 +1089,7 @@ function DesktopModel({
                             fontSize="22"
                             fontWeight="700"
                         >
-                            AB Virtual OS
+                            First Tech Academy
                         </text>
 
                         <text
@@ -1968,212 +1977,40 @@ function SystemUnitModel({
    sections.
 ============================================================ */
 
-function ComponentVisual({
-    component,
-}) {
-    const Icon =
-        component.icon;
+
+// FTA_HARDWARE_VISUALS_V2
+
+const HARDWARE_PHOTOGRAPHS = {
+    monitor: hardware_monitor,
+    system_unit: hardware_system_unit,
+    keyboard: hardware_keyboard,
+    mouse: hardware_mouse,
+    motherboard: hardware_motherboard,
+    cpu: hardware_cpu,
+    ram: hardware_ram,
+    storage: hardware_storage,
+    power_supply: hardware_power_supply
+};
+
+function ComponentVisual({ component }) {
+    const image = HARDWARE_PHOTOGRAPHS[component.id];
+    const Icon = component.icon;
 
     return (
-        <div className="hi-component-visual">
-
-            {component.id === "cpu" ? (
-                <svg viewBox="0 0 220 160">
-                    <rect
-                        x="40"
-                        y="12"
-                        width="140"
-                        height="136"
-                        rx="6"
-                        fill="#176345"
-                        stroke="#86efac"
-                        strokeWidth="2"
-                    />
-
-                    {Array.from(
-                        { length: 14 },
-                        (_, index) => (
-                            <g key={index}>
-                                <rect
-                                    x={48 + index * 9}
-                                    y="17"
-                                    width="5"
-                                    height="10"
-                                    fill="#d4a84b"
-                                />
-
-                                <rect
-                                    x={48 + index * 9}
-                                    y="133"
-                                    width="5"
-                                    height="10"
-                                    fill="#d4a84b"
-                                />
-                            </g>
-                        )
-                    )}
-
-                    <rect
-                        x="56"
-                        y="29"
-                        width="108"
-                        height="102"
-                        rx="5"
-                        fill="#94a3b8"
-                        stroke="#e2e8f0"
-                        strokeWidth="3"
-                    />
-
-                    <rect
-                        x="65"
-                        y="38"
-                        width="90"
-                        height="84"
-                        rx="3"
-                        fill="#cbd5e1"
-                    />
-
-                    <text
-                        x="110"
-                        y="77"
-                        textAnchor="middle"
-                        fill="#334155"
-                        fontSize="22"
-                        fontWeight="800"
-                    >
-                        CPU
-                    </text>
-
-                    <text
-                        x="110"
-                        y="98"
-                        textAnchor="middle"
-                        fill="#475569"
-                        fontSize="10"
-                    >
-                        PROCESSOR
-                    </text>
-                </svg>
-            ) : component.id === "ram" ? (
-                <svg viewBox="0 0 240 120">
-                    <rect
-                        x="12"
-                        y="28"
-                        width="216"
-                        height="66"
-                        rx="4"
-                        fill="#166534"
-                        stroke="#86efac"
-                        strokeWidth="2"
-                    />
-
-                    {Array.from(
-                        { length: 8 },
-                        (_, index) => (
-                            <rect
-                                key={index}
-                                x={22 + index * 25}
-                                y="39"
-                                width="20"
-                                height="34"
-                                rx="2"
-                                fill="#111827"
-                                stroke="#64748b"
-                            />
-                        )
-                    )}
-
-                    {Array.from(
-                        { length: 29 },
-                        (_, index) => (
-                            <rect
-                                key={index}
-                                x={18 + index * 7}
-                                y="84"
-                                width="4"
-                                height="10"
-                                fill="#d4a84b"
-                            />
-                        )
-                    )}
-
-                    <rect
-                        x="122"
-                        y="84"
-                        width="7"
-                        height="12"
-                        fill="#101b2d"
-                    />
-                </svg>
-            ) : component.id === "storage" ? (
-                <svg viewBox="0 0 220 160">
-                    <rect
-                        x="35"
-                        y="12"
-                        width="150"
-                        height="135"
-                        rx="12"
-                        fill="#64748b"
-                        stroke="#cbd5e1"
-                        strokeWidth="3"
-                    />
-
-                    <rect
-                        x="47"
-                        y="25"
-                        width="126"
-                        height="104"
-                        rx="8"
-                        fill="#1e293b"
-                    />
-
-                    <text
-                        x="110"
-                        y="68"
-                        textAnchor="middle"
-                        fill="#f8fafc"
-                        fontSize="30"
-                        fontWeight="800"
-                    >
-                        SSD
-                    </text>
-
-                    <text
-                        x="110"
-                        y="89"
-                        textAnchor="middle"
-                        fill="#94a3b8"
-                        fontSize="11"
-                    >
-                        SOLID STATE DRIVE
-                    </text>
-
-                    <text
-                        x="110"
-                        y="112"
-                        textAnchor="middle"
-                        fill="#7dd3fc"
-                        fontSize="12"
-                    >
-                        512 GB
-                    </text>
-                </svg>
-            ) : (
-                <Icon
-                    size={94}
-                    strokeWidth={1.2}
-                    aria-hidden="true"
+        <div className="hi-component-visual hi-real-hardware">
+            {image ? (
+                <img
+                    src={image}
+                    alt={component.name}
+                    draggable={false}
+                    decoding="async"
                 />
+            ) : (
+                <Icon size={94} strokeWidth={1.2} />
             )}
-
         </div>
     );
 }
-
-
-/* ============================================================
-   COMPONENT INFORMATION PANEL
-============================================================ */
 
 function ComponentInformation({
     component,
@@ -4199,15 +4036,19 @@ export default function HardwareInspectionLab({
 
                 <div className="hi-header-content">
 
-                    <div className="hi-header-icon">
-                        <CircuitBoard size={28} />
+                    <div className="hi-header-icon hi-academy-logo">
+                        <img
+                            src="/branding/logofirst.JPG"
+                            alt="First Tech Academy"
+                        />
                     </div>
 
                     <div>
                         <span className="hi-eyebrow">
-                            Form 1 · Term 1 · Lesson 6
+                            First Tech Academy · Form 1 · Term 1 · Lesson 6
                         </span>
 
+                        <div className="hi-academy-motto">Education. simplified.</div>
                         <h1>
                             Computer Hardware Laboratory
                         </h1>

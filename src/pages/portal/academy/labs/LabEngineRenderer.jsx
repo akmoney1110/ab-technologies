@@ -1,3 +1,28 @@
+import {FTA4CT3_COMPONENTS} from "./form4c/term3/Workspace";
+import {FTA4CT2_COMPONENTS} from "./form4c/term2/Workspace";
+import {FTA4CT1_COMPONENTS} from "./form4c/term1/Workspace";
+import {FTA4BT3_COMPONENTS} from "./form4b/term3/Workspace";
+import {FTA4BT2_COMPONENTS} from "./form4b/term2/Workspace";
+import {FTA4BT1_COMPONENTS} from "./form4b/term1/Workspace";
+import {FTA4AT3_COMPONENTS} from "./form4a/term3/Workspace";
+import {FTA4AT2_COMPONENTS} from "./form4a/term2/Workspace";
+import {FTA4AT1_COMPONENTS} from "./form4a/term1/Workspace";
+import {FTA3T3_COMPONENTS} from "./form3/term3/Workspace";
+import {FTA3T2_COMPONENTS} from "./form3/term2/Workspace";
+import {FTA3T1_COMPONENTS} from "./form3/term1/Workspace";
+import {FTA2T3_COMPONENTS} from "./form2/term3/Workspace";
+import {FTA2T2_COMPONENTS} from "./form2/term2/Workspace";
+import AcademyCloudLab from "./form2/term1/AcademyCloudLab";
+import FileTransferLab from "./form2/term1/FileTransferLab";
+import MobileDataLab from "./form2/term1/MobileDataLab";
+import WifiLab from "./form2/term1/WifiLab";
+import IPLab from "./form2/term1/IPLab";
+import DomainLab from "./form2/term1/DomainLab";
+import UrlLab from "./form2/term1/UrlLab";
+import SearchLab from "./form2/term1/SearchLab";
+import BrowserLab from "./form2/term1/BrowserLab";
+import WebsiteLab from "./form2/term1/WebsiteLab";
+import InternetLab from "./form2/term1/InternetLab";
 
 import React, {
     Component,
@@ -146,6 +171,31 @@ const ENGINE_COMPONENTS = Object.freeze({
     peripherals: PeripheralsLab,
     ...TERM2_COMPONENTS,
     ...TERM3_COMPONENTS,
+    ...FTA4CT3_COMPONENTS,
+    ...FTA4CT2_COMPONENTS,
+    ...FTA4CT1_COMPONENTS,
+    ...FTA4BT3_COMPONENTS,
+    ...FTA4BT2_COMPONENTS,
+    ...FTA4BT1_COMPONENTS,
+    ...FTA4AT3_COMPONENTS,
+    ...FTA4AT2_COMPONENTS,
+    ...FTA4AT1_COMPONENTS,
+    ...FTA3T3_COMPONENTS,
+    ...FTA3T2_COMPONENTS,
+    ...FTA3T1_COMPONENTS,
+    ...FTA2T3_COMPONENTS,
+    ...FTA2T2_COMPONENTS,
+    academy_cloud_studio: AcademyCloudLab,
+    file_transfer_studio: FileTransferLab,
+    mobile_data_connectivity: MobileDataLab,
+    wifi_connectivity: WifiLab,
+    ip_network: IPLab,
+    domain_dns: DomainLab,
+    url_exploration: UrlLab,
+    search_research: SearchLab,
+    browser_mastery: BrowserLab,
+    website_exploration: WebsiteLab,
+    internet_fundamentals: InternetLab,
 
 
 

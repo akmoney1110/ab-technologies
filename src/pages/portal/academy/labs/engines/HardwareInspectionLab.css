@@ -1777,3 +1777,139 @@
         transition: none !important;
     }
 }
+
+/* FTA_HARDWARE_VISUALS_V2 */
+
+.hi-lab {
+    --hi-bg: #0b1930;
+    --hi-panel: #122139;
+    --hi-panel-light: #192b43;
+    --hi-border: #304158;
+    --hi-accent: #c5a66b;
+}
+
+.hi-header {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(120deg, #0b1930, #172c48);
+    border-bottom: 1px solid rgba(197,166,107,.35);
+    overflow: hidden;
+}
+
+.hi-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/branding/crestfirst.JPG")
+        no-repeat right 100px center / 220px;
+    opacity: .045;
+    pointer-events: none;
+}
+
+.hi-header .hi-academy-logo {
+    width: 68px;
+    height: 68px;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid #c5a66b;
+    border-radius: 12px;
+}
+
+.hi-academy-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.hi-academy-motto {
+    color: #c5a66b;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 5px 0 8px;
+}
+
+.hi-lab .hi-eyebrow {
+    color: #d7bb85;
+}
+
+.hi-lab .hi-real-hardware {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: clamp(180px, 25vw, 300px);
+    min-height: 180px;
+    padding: 16px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.hi-real-hardware img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    transition: transform .25s ease;
+}
+
+@media (hover: hover) {
+    .hi-real-hardware:hover img {
+        transform: scale(1.055);
+    }
+}
+
+.hi-classification-component {
+    padding: 18px;
+    border-radius: 14px;
+    border-color: #34465e;
+}
+
+.hi-classification-component .hi-real-hardware {
+    margin: 14px 0;
+    height: clamp(220px, 30vw, 340px);
+}
+
+.hi-category-option {
+    border-radius: 10px;
+    transition: border-color .18s, background .18s;
+}
+
+.hi-category-option:not(:disabled):hover {
+    border-color: #c5a66b;
+}
+
+.hi-category-option--selected {
+    border-color: #c5a66b !important;
+    background: rgba(197,166,107,.13) !important;
+}
+
+.hi-lab button:focus-visible {
+    outline-color: #c5a66b;
+}
+
+@media (max-width: 600px) {
+    .hi-header .hi-academy-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .hi-lab .hi-real-hardware {
+        height: 210px;
+        padding: 12px;
+    }
+
+    .hi-classification-component {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hi-real-hardware img {
+        transition: none;
+    }
+}

@@ -928,7 +928,7 @@ function ComputerWindow({
                 </div>
 
                 <span>
-                    AB Workplace Simulator
+                    First Tech Academy · Workplace Simulator
                 </span>
 
                 <Monitor size={16} />
@@ -1492,7 +1492,7 @@ function BankSimulator({
         >
             <div className="ca-bank-card">
                 <div className="ca-bank-card-top">
-                    <span>AB Training Bank</span>
+                    <span>FTA Training Bank</span>
 
                     <Wallet size={24} />
                 </div>
@@ -1861,7 +1861,7 @@ function SupermarketSimulator({
                     <div className="ca-receipt-title">
                         <ShoppingCart size={25} />
 
-                        <h3>AB Training Store</h3>
+                        <h3>FTA Training Store</h3>
 
                         <p>
                             Virtual sales receipt
@@ -2513,6 +2513,16 @@ export default function ComputerApplicationsLab({
 
             <header className="ca-hero">
                 <div className="ca-hero-content">
+                    <div className="ca-academy-brand">
+                        <img
+                            src="/branding/logofirst.JPG"
+                            alt="First Tech Academy"
+                        />
+                        <div>
+                            <strong>FIRST TECH ACADEMY</strong>
+                            <small>Education. simplified.</small>
+                        </div>
+                    </div>
                     <div className="ca-hero-badge">
                         <BookOpen size={15} />
 
@@ -2554,7 +2564,7 @@ export default function ComputerApplicationsLab({
                                 cy="60"
                                 r="50"
                                 fill="none"
-                                stroke="#67e8f9"
+                                stroke="#C5A66B"
                                 strokeWidth="9"
                                 strokeLinecap="round"
                                 strokeDasharray={

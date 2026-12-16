@@ -1,3 +1,4 @@
+import LearningStudio from "./LearningStudio";
 import { API_BASE_URL } from "../../../config/site.js";
 // FTA_LESSON_COMPACT_READER_V8
 // FTA_LESSON_NAV_SECURITY_V7
@@ -2976,7 +2977,7 @@ export default function StudentLessonPage() {
                         {/* LEARN */}
                         {visibleTab === "learn" && (
                             <div className="space-y-6">
-                                <TeachingReader key={lessonId} lesson={lesson} objectives={objectives} sections={readingSections} />
+                                <LearningStudio key={lessonId} lesson={lesson} objectives={objectives} sections={readingSections} renderSection={section => <SectionContent section={section} />} normalizeMediaUrl={normalizeMediaUrl} />
                             </div>
                         )}
 

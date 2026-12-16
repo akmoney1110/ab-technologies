@@ -25,8 +25,8 @@ const money = (amount, currency) =>
 
 const ROOT = "director/pricing/";
 
-// Enable only after production billing verification.
-const WRITE_ENABLED = false;
+// Authorized Director tuition management.
+const WRITE_ENABLED = true;
 
 export default function DirectorTuition() {
 

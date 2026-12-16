@@ -1,3 +1,4 @@
+import Form2InternetVisualExam from "./Form2InternetVisualExam";
 import React, { useMemo, useState } from 'react';
 import { Globe2, Wifi, WifiOff, Search, Download, Upload, FolderOpen, Cloud, Mail, Send, Paperclip, Video, MessageSquare, Users, Shield, KeyRound, AlertTriangle, HardDrive, CheckCircle2, Lock, Eye, FileText, Plus, Trash2 } from 'lucide-react';
 
@@ -101,6 +102,6 @@ function SafetyLab({ activity, configuration: c, value: v, onChange, readOnly })
   return <Unsupported activity={activity}/>;
 }
 
-export function Form2InternetEngine(props) { return <BrowserLab {...props} activity={props.configuration?.activity}/>; }
+export function Form2InternetEngine(props) { return <Form2InternetVisualExam {...props}/>; }
 export function Form2CommunicationEngine(props) { return <CommunicationLab {...props} activity={props.configuration?.activity}/>; }
 export function Form2SafetyEngine(props) { return <SafetyLab {...props} activity={props.configuration?.activity}/>; }

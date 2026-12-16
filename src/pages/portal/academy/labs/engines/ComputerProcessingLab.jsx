@@ -36,6 +36,8 @@ import {
 } from "lucide-react";
 
 import "./ComputerProcessingLab.css";
+import ProcessingHardwareScene from "./ProcessingHardwareScene";
+// FTA_PROCESSING_V3
 
 /* ============================================================
    LABORATORY WORKSPACE
@@ -814,12 +816,15 @@ export function processingPracticalReady(
         state.stage === 4 &&
 
         result !== null &&
-
         Number(state.first) === challenge.first &&
-
         Number(state.second) === challenge.second &&
-
         state.operation === challenge.operation &&
+
+        
+
+        
+
+        
 
         state.inputCompleted &&
 
@@ -1234,6 +1239,7 @@ function DataFlow({
 ============================================================ */
 
 function ComputerMonitor({
+    freePractice,
     state,
     challenge,
     disabled,
@@ -1308,8 +1314,11 @@ function ComputerMonitor({
 
                                 <div>
                                     <span className="cpl-os-logo">
-                                        AB
-                                    </span>
+        <img
+            src="/branding/logofirst.JPG"
+            alt="FTA"
+        />
+    </span>
 
                                     <span>
                                         Virtual Computer
@@ -1446,12 +1455,12 @@ function ComputerMonitor({
 
                                         <div className="cpl-calculator">
 
-                                            <div className="cpl-calculator-challenge">
+                                            <div className="cpl-calculator-challenge" hidden={freePractice}>
 
                                                 <Lightbulb size={17} />
 
                                                 <span>
-                                                    Calculate{" "}
+                                                    Guided task:{" "}
 
                                                     {challenge.first}
 
@@ -1754,7 +1763,7 @@ function ComputerMonitor({
 
                 <div className="cpl-monitor-bottom">
 
-                    <strong>AB</strong>
+                    <strong className="cpl-fta-device-brand">FIRST TECH ACADEMY</strong>
 
                     <span
                         className={
@@ -2337,6 +2346,7 @@ function SystemUnit({
 ============================================================ */
 
 function PracticalGuide({
+    freePractice,
     state,
     challenge,
     practicalReady,
@@ -2355,7 +2365,7 @@ function PracticalGuide({
             "You have successfully entered, processed, displayed, saved and retrieved information.";
 
         explanation =
-            "You can now complete the knowledge assessment.";
+            "You can complete the knowledge assessment or practise another calculation.";
 
     } else if (!state.poweredOn) {
 
@@ -2396,7 +2406,7 @@ function PracticalGuide({
         title = "Enter your input data";
 
         description =
-            `Enter ${challenge.first} as the first number and ${challenge.second} as the second number. Select ${OPERATION_LABELS[challenge.operation].toLowerCase()}, then send the data to memory.`;
+            freePractice ? "Enter any two numbers, choose an operation and send the data to memory." : `Enter ${challenge.first} and ${challenge.second}, choose ${OPERATION_LABELS[challenge.operation].toLowerCase()}, then send the data to memory.`;
 
         explanation =
             "Input is raw data or instructions supplied to a computer.";
@@ -2919,7 +2929,8 @@ function ProcessingAssessment({
    MAIN COMPUTER PROCESSING LABORATORY
 ============================================================ */
 
-export default function ComputerProcessingLab({
+function ProcessingWorkspace({
+    freePractice = false,
     state,
     onChange,
     configuration = {},
@@ -2960,8 +2971,8 @@ export default function ComputerProcessingLab({
     );
 
     const challenge = useMemo(
-        () => normalizeChallenge(configuration),
-        [configuration]
+        () => normalizeChallenge(freePractice ? {challenge: {first: s.first, second: s.second, operation: s.operation}} : configuration),
+        [configuration, freePractice, s.first, s.second, s.operation]
     );
 
     const connected =
@@ -2982,13 +2993,13 @@ export default function ComputerProcessingLab({
     const practicalReady =
         processingPracticalReady(
             s,
-            configuration
+            freePractice ? {challenge} : configuration
         );
 
     const ready =
         processingReady(
             s,
-            configuration
+            freePractice ? {challenge} : configuration
         );
 
     const answeredCount =
@@ -3335,34 +3346,10 @@ export default function ComputerProcessingLab({
             return;
         }
 
-        // --------------------------------------------
-        // This is a guided experiment.
-        // Require the assigned challenge.
-        // --------------------------------------------
-
-        if (
-            Number(s.first) !== challenge.first ||
-            Number(s.second) !== challenge.second
-        ) {
-
-            setError(
-                `For this experiment, enter ${challenge.first} as the first number and ${challenge.second} as the second number.`
-            );
-
+        if (!freePractice && (Number(s.first) !== challenge.first || Number(s.second) !== challenge.second || s.operation !== challenge.operation)) {
+            setError(`For the guided experiment, enter ${challenge.first} ${challenge.operation} ${challenge.second}. Switch to Free practice to use other numbers.`);
             return;
         }
-
-        if (
-            s.operation !== challenge.operation
-        ) {
-
-            setError(
-                `Select ${OPERATION_LABELS[challenge.operation].toLowerCase()} for this experiment.`
-            );
-
-            return;
-        }
-
         update({
             stage: 1,
 
@@ -3597,6 +3584,24 @@ export default function ComputerProcessingLab({
        RESET
     ======================================================== */
 
+    function handleNewCalculation() {
+        if (locked || !practicalReady) {
+            return;
+        }
+
+        setShowFile(false);
+        setSelectedComponent(null);
+        setActiveInput("first");
+        setError("");
+
+        update({
+            ...EMPTY_PROCESSING,
+            poweredOn: true,
+            activeSection: "practical",
+            assessment: { ...s.assessment },
+        });
+    }
+
     function handleReset() {
 
         if (locked) {
@@ -3625,74 +3630,38 @@ export default function ComputerProcessingLab({
     ======================================================== */
 
     return (
-        <section className="cpl-lab">
+        <section className="cpl-lab fta3-lab">
+
+            {freePractice && practicalReady && !locked && (
+                <div className="cpl-fta-repeat">
+                    <div>
+                        <strong>Experiment completed</strong>
+                        <span>
+                            Practise again using different numbers
+                            and operations.
+                        </span>
+                    </div>
+
+                    <LabButton
+                        variant="secondary"
+                        onClick={handleNewCalculation}
+                    >
+                        <RotateCcw size={17} />
+                        New calculation
+                    </LabButton>
+                </div>
+            )}
+
 
             {/* ================================================
                 HERO
             ================================================ */}
 
-            <div className="cpl-hero">
-
-                <div className="cpl-hero-content">
-
-                    <div className="cpl-hero-label">
-
-                        <CircuitBoard size={17} />
-
-                        AB Tech Bridge Academy
-
-                    </div>
-
-                    <span className="cpl-hero-lesson">
-                        Form 1 · Term 1 · Lesson 3
-                    </span>
-
-                    <h1>
-                        How a Computer Works
-                    </h1>
-
-                    <p>
-                        Operate a virtual computer and
-                        discover how input becomes useful
-                        information through processing,
-                        output and storage.
-                    </p>
-
-                    <div className="cpl-hero-tags">
-
-                        <span>
-                            <Monitor size={15} />
-
-                            Interactive workstation
-                        </span>
-
-                        <span>
-                            <Cpu size={15} />
-
-                            Practical experiment
-                        </span>
-
-                        <span>
-                            <GraduationCap size={15} />
-
-                            Assessed activity
-                        </span>
-
-                    </div>
-
-                </div>
-
-                <div className="cpl-hero-visual">
-
-                    <div className="cpl-hero-orbit" />
-
-                    <div className="cpl-hero-orbit cpl-hero-orbit--second" />
-
-                    <Cpu size={75} />
-
-                </div>
-
-            </div>
+            <header className="fta3-header">
+                <img src="/branding/logofirst.JPG" alt="First Tech Academy" />
+                <div><small>FIRST TECH ACADEMY · FORM 1 / TERM 1 / LESSON 3</small>
+                <h1>How a Computer Works</h1><p>Education. simplified. · {freePractice ? "Free practice" : "Guided experiment"}</p></div>
+            </header>
 
             {/* ================================================
                 CONNECTION WARNING
@@ -3861,6 +3830,7 @@ export default function ComputerProcessingLab({
                     />
 
                     <PracticalGuide
+                        freePractice={freePractice}
                         state={s}
                         challenge={challenge}
                         practicalReady={practicalReady}
@@ -3916,7 +3886,8 @@ export default function ComputerProcessingLab({
 
                         </div>
 
-                        <div className="cpl-workstation-grid">
+                        <ProcessingHardwareScene state={s} onInspect={setSelectedComponent} onPower={handlePower} disabled={locked || (s.poweredOn && !s.storageCompleted)} />
+                        <div className="cpl-workstation-grid" data-stage={s.stage}>
 
                             {/* ================================
                                 DESKTOP WORKSPACE
@@ -3925,6 +3896,7 @@ export default function ComputerProcessingLab({
                             <div className="cpl-desktop">
 
                                 <ComputerMonitor
+                                    freePractice={freePractice}
                                     state={s}
                                     challenge={challenge}
                                     disabled={locked}
@@ -4003,7 +3975,7 @@ export default function ComputerProcessingLab({
                         LEARNING AND PRACTICAL EVIDENCE
                     ======================================== */}
 
-                    <div className="cpl-learning-grid">
+                    <details className="fta3-details"><summary>Explore components and experiment evidence</summary><div className="cpl-learning-grid">
 
                         <EvidenceChecklist
                             state={s}
@@ -4074,6 +4046,7 @@ export default function ComputerProcessingLab({
                         STORAGE EXPERIMENT RESULT
                     ======================================== */}
 
+                    </details>
                     {s.shutdownCompleted && (
 
                         <div className="cpl-panel">
@@ -4324,4 +4297,18 @@ export default function ComputerProcessingLab({
 
         </section>
     );
+}
+
+export default function ComputerProcessingLab(props) {
+    const [mode, setMode] = useState("guided");
+    const [practice, setPractice] = useState(() => ({...EMPTY_PROCESSING, assessment: {}}));
+    const free = mode === "free" && !props.disabled;
+    return <div className="fta3-shell">
+        {!props.disabled && <nav className="fta3-modes" aria-label="Laboratory mode">
+            <button type="button" aria-pressed={!free} onClick={() => setMode("guided")}>Guided experiment <small>Official progress</small></button>
+            <button type="button" aria-pressed={free} onClick={() => setMode("free")}>Free practice <small>Any numbers · not submitted</small></button>
+            {free && <button type="button" onClick={() => setPractice({...EMPTY_PROCESSING, assessment: {}})}>New calculation</button>}
+        </nav>}
+        {free ? <ProcessingWorkspace key="free" {...props} freePractice state={practice} onChange={setPractice} /> : <ProcessingWorkspace key="guided" {...props} />}
+    </div>;
 }

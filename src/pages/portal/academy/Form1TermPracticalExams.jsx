@@ -8,6 +8,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, AlertTriangle, Send, Loader2, Save, ShieldCheck, Monitor, FolderOpen, FileSpreadsheet, Maximize2, Minimize2, ZoomIn, ZoomOut, RotateCcw, Eye, EyeOff, ListChecks, X, WifiOff, ChevronRight, Info, Move, Expand, LockKeyhole } from 'lucide-react';
 import Form1PracticalLab from './Form1PracticalLab';
+import Form1Term1VisualExam from './Form1Term1VisualExam';
 
 const CATS = ['Input device', 'Output device', 'Storage device', 'Processing component'];
 const item = (id, label) => ({ id, label });
@@ -104,6 +105,8 @@ function ToolButton({ title, onClick, disabled, children, active = false }) {
   </button>;
 }
 function LabViewport({ task, value, onChange, readOnly, zoom, setZoom, immersive, setImmersive }) {
+  const VisualRenderer = String(task.task_id).startsWith('t1-') ? Form1Term1VisualExam : Form1PracticalLab;
+  
   const frameRef = useRef(null);
   const scrollerRef = useRef(null);
   const [showTips, setShowTips] = useState(false);
@@ -165,7 +168,7 @@ function LabViewport({ task, value, onChange, readOnly, zoom, setZoom, immersive
     <div ref={scrollerRef} className={cx('overflow-auto overscroll-contain bg-[radial-gradient(circle_at_50%_10%,#e0efff_0%,#f1f5f9_65%)]', immersive ? 'min-h-0 flex-1' : 'max-h-[720px] min-h-[440px]')}>
       <div style={{ width: zoom > 1 ? `${zoom * 100}%` : '100%', minWidth: 680, minHeight: 420 }} className="p-3 sm:p-5">
         <div style={{ zoom }} className="mx-auto max-w-[1400px] rounded-xl bg-white p-2 shadow-sm sm:p-4">
-          <Form1PracticalLab key={task.task_id} task={safeTask} configuration={safeTask.configuration} value={object(value)} onChange={onChange} readOnly={readOnly} />
+          <VisualRenderer key={task.task_id} task={safeTask} configuration={safeTask.configuration} value={object(value)} onChange={onChange} readOnly={readOnly} />
         </div>
       </div>
     </div>

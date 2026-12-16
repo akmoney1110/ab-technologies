@@ -70,7 +70,7 @@ const money = (amount, currency = "NGN") =>
         currency,
     }).format(Number(amount || 0));
 
-async function api(path, method = "GET", data) {
+export async function api(path, method = "GET", data) {
     const token = localStorage.getItem("access_token");
 
     if (!token) {
@@ -107,12 +107,12 @@ const PANEL =
     "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#101e32] sm:p-7";
 
 const PRIMARY =
-    "inline-flex items-center justify-center gap-2 rounded-xl bg-[#17365d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#254b78] disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex items-center justify-center gap-2 rounded-xl bg-[#10254C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#254b78] disabled:cursor-not-allowed disabled:opacity-50";
 
 const SECONDARY =
     "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold transition hover:bg-slate-50 disabled:opacity-50 dark:border-white/10 dark:hover:bg-white/5";
 
-export default function AcademyTuition() {
+export default function AcademyTuition({ promotionMode = false } = {}) {
     const navigate = useNavigate();
     const [params, setParams] = useSearchParams();
 
@@ -212,6 +212,10 @@ export default function AcademyTuition() {
 
         setApplications(available);
         setMode(available.find(item => String(item.reference) === reference)?.learning_mode || "");
+
+        if (promotionMode && !reference) {
+            throw new Error("A promotion application is required.");
+        }
 
         if (!reference) {
             const selected =
@@ -524,13 +528,13 @@ export default function AcademyTuition() {
                 </div>
 
                 <h1 className="mt-4 text-3xl font-bold">
-                    Tuition Payment Centre
+                    {promotionMode ? "Complete Your Next Form Enrollment" : "Tuition Payment Centre"}
                 </h1>
 
                 <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">
-                    Manage your academic tuition, payment plans,
-                    outstanding balances and secure transactions
-                    from one place.
+                    {promotionMode
+                        ? "Choose your learning experience, configure your tuition and securely activate your next Form."
+                        : "Manage your academic tuition, payment plans, outstanding balances and secure transactions from one place."}
                 </p>
             </section>
 
@@ -573,7 +577,7 @@ export default function AcademyTuition() {
 
                                 <div>
                                     <h2 className="text-xl font-bold">
-                                        Academic tuition account
+                                        {app.level_name || app.level?.name || "Academic tuition account"}
                                     </h2>
 
                                     <p className="mt-1 text-sm text-slate-500">
@@ -604,7 +608,7 @@ export default function AcademyTuition() {
 
                         <select
                             value={reference}
-                            disabled={busy}
+                            disabled={busy || promotionMode}
                             onChange={e =>
                                 setParams({ application: e.target.value })
                             }
@@ -679,7 +683,7 @@ export default function AcademyTuition() {
                                 {[["SELF_PACED", "Self-Paced", "Study independently at your own pace."], ["LIVE_TEACHER", "Live Teacher", "Learn with instructor-led live classrooms."]].map(([value, label, description]) => (
                                     <button key={value} disabled={busy} aria-pressed={mode === value}
                                         onClick={() => { setMode(value); setQuote(null); }}
-                                        className={"rounded-xl border p-5 text-left " + (mode === value ? "border-blue-600 ring-1 ring-blue-600" : "border-slate-200 dark:border-white/10")}>
+                                        className={"rounded-xl border p-5 text-left " + (mode === value ? "border-[#B58C43] ring-1 ring-[#B58C43] bg-[#C4A265]/5" : "border-slate-200 dark:border-white/10")}>
                                         <strong>{label}</strong>
                                         <p className="mt-2 text-sm text-slate-500">{description}</p>
                                     </button>
@@ -715,7 +719,7 @@ export default function AcademyTuition() {
                                                 className={
                                                     "rounded-xl border p-5 text-left transition " +
                                                     (plan === value
-                                                        ? "border-blue-600 ring-1 ring-blue-600"
+                                                        ? "border-[#B58C43] ring-1 ring-[#B58C43] bg-[#C4A265]/5"
                                                         : "border-slate-200 dark:border-white/10")
                                                 }
                                             >

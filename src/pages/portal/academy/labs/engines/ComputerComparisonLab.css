@@ -3316,3 +3316,27 @@
         animation: none !important;
     }
 }
+/* FTA_LESSON4_VISUALS */
+.cc-lab .cc-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#0b1930,#192d48);border:1px solid #c5a66b55;color:#fff;}
+.cc-lab .cc-hero:before{content:"";position:absolute;inset:0;background:url('/branding/crestfirst.JPG') right 30px center/190px auto no-repeat;opacity:.055;pointer-events:none;z-index:-1;}
+.cc-fta-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:#fff;}
+.cc-fta-brand img{width:52px;height:52px;object-fit:contain;background:white;border-radius:8px;padding:4px;}
+.cc-fta-brand strong,.cc-fta-brand small{display:block;}.cc-fta-brand strong{font-size:13px;letter-spacing:1.3px;}.cc-fta-brand small{color:#e1c78e;font-size:12px;margin-top:4px;}
+.cc-lab .cc-progress-fill{background:linear-gradient(90deg,#a8874d,#d8bc83);}
+.cc-lab .cc2-cable-tray,.cc-lab .cc2-system-workspace{border-radius:14px;padding:clamp(12px,2vw,20px);border-color:#aeb9c644;}
+.cc-lab .cc2-cable-card{background:linear-gradient(145deg,#26313d,#111820);border-color:#52606d;border-radius:10px;gap:6px;}
+.cc-lab .cc2-cable-card .cc2-connector{max-width:200px;filter:drop-shadow(0 5px 3px #0008);}
+.cc-lab .cc2-cable-card--selected{border-color:#d8bc83;box-shadow:0 0 0 2px #c5a66b55;}
+.cc-lab .cc2-cable-card--connected{border-color:#22a66b;}
+.cc-lab .cc2-rear-panel{border:5px solid #41474d;border-radius:9px;padding:12px;background:repeating-linear-gradient(90deg,#ffffff09 0 1px,transparent 1px 3px),linear-gradient(110deg,#92989d,#50565c 48%,#777e84);box-shadow:inset 0 0 0 2px #25292d,0 12px 24px #0004;}
+.cc-lab .cc2-rear-header,.cc-lab .cc2-rear-footer{background:#20272d;border-radius:5px;padding:10px;color:#f1f5f9;}
+.cc-lab .cc2-hardware-label{color:#e1c78e;}
+.cc-lab .cc2-psu{background:linear-gradient(145deg,#343a40,#15191d);border:2px solid #81878c;border-radius:5px;}
+.cc-lab .cc2-io-panel{background:repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 3px),linear-gradient(120deg,#9ca3a9,#535a60);border:2px solid #33393e;border-radius:5px;gap:7px;}
+.cc-lab .cc2-port-row{background:linear-gradient(145deg,#30383f,#1b2228);border:1px solid #727a81;border-radius:5px;padding:5px;}
+.cc-lab .cc2-port-row--target,.cc-lab .cc2-port-row--hovered{border-color:#e1c78e;box-shadow:0 0 0 2px #c5a66b88;}
+.cc-lab .cc2-port-row--connected{border-color:#42b883;}
+.cc-lab .cc2-port-socket-svg{width:clamp(64px,8vw,100px);filter:drop-shadow(0 2px 2px #0008);}
+.cc-lab .cc2-expansion-slot{background:repeating-linear-gradient(90deg,#161a1d 0 3px,#72787d 3px 6px);border:1px solid #343a40;}
+.cc-lab .cc2-port-attached .cc2-connector{max-width:100px;}
+@media(max-width:600px){.cc-fta-brand img{width:42px;height:42px;}.cc-lab .cc2-rear-panel{padding:8px;}.cc-lab .cc2-port-button{gap:8px;}}

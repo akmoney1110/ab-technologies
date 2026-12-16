@@ -2883,3 +2883,158 @@
         transition: none !important;
     }
 }
+
+/* FIRST TECH ACADEMY — LESSON 3 BRANDING */
+
+.cpl-lab .cpl-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 95% 5%,
+            rgba(197,166,107,.16),
+            transparent 55%
+        ),
+        linear-gradient(
+            125deg,
+            #081426,
+            #142b49
+        );
+    border: 1px solid rgba(197,166,107,.35);
+}
+
+.cpl-lab .cpl-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        url("/branding/crestfirst.JPG")
+        no-repeat right 40px center / 220px;
+    opacity: .045;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.cpl-fta-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.cpl-fta-brand img {
+    width: 58px;
+    height: 58px;
+    padding: 4px;
+    object-fit: contain;
+    background: white;
+    border-radius: 9px;
+}
+
+.cpl-fta-brand strong {
+    display: block;
+    color: #e2c58d;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .12em;
+}
+
+.cpl-fta-brand span {
+    display: block;
+    color: #e2e8f0;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.cpl-fta-brand small {
+    display: block;
+    color: #a8b9ce;
+    font-size: 9px;
+    letter-spacing: .1em;
+    margin-top: 7px;
+}
+
+.cpl-lab .cpl-os-logo {
+    overflow: hidden;
+    background: white;
+    border-radius: 5px;
+}
+
+.cpl-lab .cpl-os-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cpl-lab .cpl-fta-device-brand {
+    color: #c5a66b;
+    font-size: 8px;
+    letter-spacing: .12em;
+}
+
+.cpl-lab .cpl-button--primary {
+    background: #0b1930;
+    color: white;
+    border-color: #c5a66b;
+}
+
+.cpl-lab .cpl-button--primary:hover:not(:disabled) {
+    background: #203b5d;
+}
+
+.cpl-lab .cpl-operation-active {
+    background: #0b1930;
+    color: #e2c58d;
+    border-color: #c5a66b;
+}
+
+.cpl-lab .cpl-calculator-challenge {
+    background: #fffbf1;
+    border-color: #dfcda6;
+    color: #715b30;
+}
+
+.cpl-fta-repeat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px 20px;
+    background: #f8fafc;
+    border: 1px solid #c5a66b;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.cpl-fta-repeat strong {
+    display: block;
+    color: #0b1930;
+}
+
+.cpl-fta-repeat span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+    .cpl-fta-brand img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .cpl-fta-brand strong {
+        font-size: 10px;
+        letter-spacing: .07em;
+    }
+
+    .cpl-fta-brand small {
+        font-size: 8px;
+    }
+}
+
+/* FTA_PROCESSING_V3 */
+.fta3-shell{color:#10243b}.fta3-modes,.fta3-inspect{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.fta3-modes button,.fta3-inspect button,.fta3-scene-head button{font:inherit;cursor:pointer;border:1px solid #cbd5e1;border-radius:9px;background:white;color:#0b1930;padding:10px 15px}.fta3-modes button[aria-pressed=true]{background:#0b1930;color:#fff;border-color:#c5a66b}.fta3-modes small{display:block;font-size:11px;opacity:.8;margin-top:4px}.fta3-header{display:flex;align-items:center;gap:16px;padding:22px;border-radius:16px;background:linear-gradient(115deg,#0b1930,#203b5d);color:white;position:relative;overflow:hidden}.fta3-header img{width:64px;height:64px;object-fit:contain;background:white;border-radius:9px;padding:5px}.fta3-header small{color:#e2c58d;font-size:10px;letter-spacing:.1em}.fta3-header h1{color:white;font-size:clamp(22px,4vw,34px);margin:5px 0}.fta3-header p{color:#dbe5f0;margin:0}.fta3-lab .cpl-guide{border:1px solid #c5a66b;background:#fffbf2;color:#10243b}.fta3-lab .cpl-guide h3,.fta3-lab .cpl-guide p{color:#10243b}.fta3-lab .cpl-button--primary{background:#0b1930;color:white;border-color:#c5a66b}.fta3-scene{border:1px solid #cbd5e1;border-radius:14px;background:#fff;padding:12px;margin:12px 0;color:#10243b}.fta3-scene-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.fta3-canvas{height:clamp(260px,40vw,440px);overflow:hidden;border-radius:10px;margin-top:10px}.fta3-scene p{font-size:12px;color:#526174;margin:8px 0}.fta3-details{margin:14px 0}.fta3-details summary{cursor:pointer;padding:14px;background:#edf2f7;border-radius:10px;color:#10243b}.fta3-lab .cpl-workstation-grid{gap:18px}.fta3-lab .cpl-workstation-grid[data-stage="0"] .cpl-keyboard,.fta3-lab .cpl-workstation-grid[data-stage="1"] .cpl-cpu-controls,.fta3-lab .cpl-workstation-grid[data-stage="3"] .cpl-storage-panel{outline:2px solid #c5a66b;outline-offset:3px}.fta3-lab .cpl-calculator-challenge[hidden]{display:none}.fta3-inspect button:disabled{opacity:.45;cursor:not-allowed}@media(max-width:600px){.fta3-header{padding:14px;gap:10px}.fta3-header img{width:44px;height:44px}.fta3-modes button{flex:1}.fta3-canvas{height:280px}}

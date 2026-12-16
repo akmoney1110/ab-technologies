@@ -40,6 +40,12 @@ import {
 } from "lucide-react";
 
 import "./StorageLab.css";
+import StorageHardware3D from "./StorageHardware3D";
+import hddPhoto from "../../hardware-assets/item-09.webp";
+import ssdPhoto from "../../hardware-assets/item-08.webp";
+import usbPhoto from "../../hardware-assets/item-13.webp";
+// FTA_STORAGE_V3
+const storagePhotos = {hdd:hddPhoto,ssd:ssdPhoto,usb_flash_drive:usbPhoto};
 
 // ============================================================
 // STORAGE DEVICE DEFINITIONS
@@ -817,7 +823,7 @@ function useStorageWorkspace(
 // DETAILED STORAGE DEVICE ILLUSTRATIONS
 // ============================================================
 
-function StorageDeviceModel({ device }) {
+function StorageDeviceDiagram({ device }) {
     const id = device.id;
 
     return (
@@ -1373,6 +1379,16 @@ function StorageDeviceModel({ device }) {
 // REUSABLE DEVICE SELECTOR
 // ============================================================
 
+function StorageDeviceModel({device}) {
+    return <StorageHardware3D key={device.id} device={device} photo={storagePhotos[device.id]} fallback={<StorageDeviceDiagram device={device}/>}/>;
+}
+function StorageThumbnail({device}) {
+    return <span className="sl-hardware-thumb">{storagePhotos[device.id] ? <img src={storagePhotos[device.id]} alt=""/> : <StorageDeviceDiagram device={device}/>}</span>;
+}
+function StoragePortVisual({id}) {
+ const contacts = id === "sata" ? 22 : id === "m2" ? 30 : id === "usb" ? 4 : 9;
+ return <svg viewBox="0 0 120 55" aria-hidden="true" className="sl-port-art"><rect x="3" y="5" width="114" height="45" rx="4" fill="#78828d"/><rect x="8" y="10" width="104" height="35" rx="2" fill="#15191e"/><rect x="13" y="28" width="94" height="10" fill={id === "usb" ? "#2463a5" : "#33383d"}/>{Array.from({length:contacts},(_,i)=><rect key={i} x={15+i*90/contacts} y="29" width={Math.max(1,65/contacts)} height="8" fill="#d4b16a"/>)}{id === "sata" && <><rect x="43" y="10" width="8" height="35" fill="#78828d"/><path d="M12 17 V26 H22 M56 17 V26 H66" stroke="#555e65" strokeWidth="4" fill="none"/></>}{id === "m2" && <rect x="87" y="22" width="5" height="18" fill="#15191e"/>}</svg>;
+}
 function DeviceSelector({
     selectedDevice,
     inspectedDevices,
@@ -1416,7 +1432,7 @@ function DeviceSelector({
                     >
                         <div className="sl-device-card-top">
                             <span className="sl-device-icon">
-                                <Icon size={25} />
+                                <StorageThumbnail device={device}/>
                             </span>
 
                             {inspected && (
@@ -1811,12 +1827,7 @@ function ConnectActivity({
                                             )
                                         }
                                     >
-                                        <span className="sl-port-icon">
-                                            <Icon
-                                                size={
-                                                    25
-                                                }
-                                            />
+                                        <span className="sl-port-icon"><StoragePortVisual id={port.id}/>
                                         </span>
 
                                         <span>
@@ -2054,7 +2065,7 @@ function FileManagerActivity({
                                         )
                                     }
                                 >
-                                    <Icon size={20} />
+                                    <StorageThumbnail device={item}/>
 
                                     <span>
                                         <strong>
@@ -3866,15 +3877,15 @@ export default function StorageLab({
             <header className="sl-header">
                 <div className="sl-header-main">
                     <span className="sl-header-icon">
-                        <HardDrive size={30} />
+                        <img src="/branding/logofirst.JPG" alt="First Tech Academy"/>
                     </span>
 
                     <div>
                         <span className="sl-eyebrow">
-                            Form 1 • Term 1 •
-                            Computer Studies
+                            FIRST TECH ACADEMY • Form 1 • Term 1
                         </span>
 
+                        <small className="sl-motto">Education. simplified.</small>
                         <h1>
                             {config.title ||
                                 "Computer Storage Laboratory"}

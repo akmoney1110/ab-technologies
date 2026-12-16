@@ -2050,3 +2050,266 @@
         animation: none !important;
     }
 }
+
+/* FTA PREMIUM VISUAL UPGRADE */
+
+.ca-lab {
+    --fta-navy: #0b1930;
+    --fta-gold: #c5a66b;
+    --fta-grey: #f1f4f8;
+
+    font-family: Inter, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    container-type: inline-size;
+}
+
+.ca-lab .ca-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 95% 0%,
+            rgba(197,166,107,.18),
+            transparent 55%
+        ),
+        linear-gradient(
+            125deg,
+            #071323,
+            #102642
+        );
+    border: 1px solid rgba(197,166,107,.35);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(11,25,48,.14);
+}
+
+.ca-lab .ca-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/branding/crestfirst.JPG")
+        no-repeat right 120px center / 230px;
+    opacity: .035;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.ca-academy-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.ca-academy-brand img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 9px;
+    background: #fff;
+    padding: 4px;
+}
+
+.ca-academy-brand strong {
+    display: block;
+    color: #e2c58d;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .13em;
+}
+
+.ca-academy-brand small {
+    display: block;
+    color: #cbd5e1;
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.ca-lab .ca-hero-badge {
+    background: rgba(197,166,107,.10);
+    border-color: rgba(197,166,107,.3);
+    color: #e2c58d;
+}
+
+.ca-lab .ca-tabs {
+    background: #fff;
+    border: 1px solid #dce3eb;
+    padding: 7px;
+    border-radius: 12px;
+}
+
+.ca-lab .ca-tab {
+    border-radius: 8px;
+    color: #526174;
+}
+
+.ca-lab .ca-tab-active {
+    background: #0b1930;
+    color: #fff;
+}
+
+.ca-lab .ca-tab-active svg {
+    color: #c5a66b;
+}
+
+.ca-lab .ca-workplace-button {
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #dce3eb;
+    box-shadow: 0 3px 12px rgba(11,25,48,.04);
+}
+
+.ca-lab .ca-workplace-active {
+    border-color: #c5a66b;
+    box-shadow: 0 0 0 1px #c5a66b;
+    background: #fffcf6;
+}
+
+.ca-lab .ca-panel {
+    border: 1px solid #dce3eb;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(11,25,48,.045);
+}
+
+.ca-lab .ca-button-primary {
+    background: #0b1930;
+    color: #fff;
+    border: 1px solid #0b1930;
+    box-shadow: 0 3px 8px rgba(11,25,48,.12);
+}
+
+.ca-lab .ca-button-primary:hover:not(:disabled) {
+    background: #1b3555;
+}
+
+.ca-lab .ca-button-secondary {
+    background: #fff;
+    color: #0b1930;
+    border: 1px solid #ccd5e1;
+}
+
+.ca-lab .ca-computer {
+    position: relative;
+    overflow: hidden;
+    border: 7px solid #20262d;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow:
+        0 0 0 1px #68717a,
+        0 15px 35px rgba(11,25,48,.18);
+}
+
+.ca-lab .ca-computer-top {
+    background: #0b1930;
+    color: #f1f5f9;
+    border-bottom: 2px solid #c5a66b;
+    min-height: 46px;
+}
+
+.ca-lab .ca-computer-content {
+    background: #f5f7fa;
+    padding: clamp(14px, 3vw, 30px);
+}
+
+.ca-lab .ca-window-heading {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #dce3eb;
+    margin-bottom: 20px;
+}
+
+.ca-lab .ca-window-icon {
+    background: #0b1930;
+    color: #c5a66b;
+    border-radius: 10px;
+}
+
+.ca-lab .ca-computer-bottom {
+    background: #20262d;
+    color: #d5dce5;
+    border: none;
+}
+
+.ca-lab .ca-field input,
+.ca-lab .ca-field select,
+.ca-lab .ca-score-row input {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    min-height: 44px;
+    color: #0b1930;
+}
+
+.ca-lab .ca-field input:focus,
+.ca-lab .ca-field select:focus {
+    border-color: #c5a66b;
+    outline: 2px solid rgba(197,166,107,.2);
+}
+
+.ca-lab .ca-bank-card {
+    background:
+        repeating-linear-gradient(
+            120deg,
+            transparent 0 18px,
+            rgba(255,255,255,.025) 18px 19px
+        ),
+        linear-gradient(130deg, #071323, #25466a);
+    border: 1px solid #c5a66b;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(11,25,48,.2);
+}
+
+.ca-lab .ca-bank-card-top {
+    color: #e2c58d;
+}
+
+.ca-lab .ca-bank-card strong {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.035em;
+}
+
+.ca-lab .ca-receipt {
+    background: #fffef9;
+    border: 1px solid #dedbd0;
+    border-radius: 2px;
+    box-shadow: 0 8px 20px rgba(11,25,48,.09);
+    font-family: "Courier New", monospace;
+}
+
+.ca-lab .ca-transaction,
+.ca-lab .ca-score-row {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ca-lab .ca-product {
+    background: #fff;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+}
+
+.ca-lab .ca-option-selected {
+    border-color: #c5a66b;
+    background: #fffcf4;
+}
+
+@container (max-width: 600px) {
+    .ca-lab .ca-computer {
+        border-width: 4px;
+    }
+
+    .ca-lab .ca-computer-content {
+        padding: 13px;
+    }
+
+    .ca-academy-brand strong {
+        font-size: 10px;
+        letter-spacing: .08em;
+    }
+
+    .ca-academy-brand img {
+        width: 44px;
+        height: 44px;
+    }
+}
+

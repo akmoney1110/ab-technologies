@@ -1,3 +1,4 @@
+import Form1OfficialVisualAdapter from './Form1OfficialVisualAdapter';
 /**
  * AB Tech Bridge Academy — universal assessment route adapter.
  * Route: /portal/academy/assessments/:assessmentId
@@ -15,7 +16,7 @@ import {
   renderPracticalExamTask,
 } from './AcademyPracticalExamRegistry';
 
-registerPracticalExamEngine('form1_practical', Form1PracticalLab);
+registerPracticalExamEngine('form1_practical', Form1OfficialVisualAdapter);
 registerPracticalExamEngine('computer_lab', ComputerLabExamAdapter);
 
 export default function StudentAssessmentPageUniversalPractical() {

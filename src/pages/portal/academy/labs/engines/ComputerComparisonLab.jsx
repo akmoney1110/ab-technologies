@@ -2568,6 +2568,7 @@ function DesktopCableConnector({
     selected = false,
     className = "",
 }) {
+    const uid = React.useId().replace(/:/g, "");
     const color =
         DESKTOP_PORT_DETAILS[type]?.color ||
         "#94a3b8";
@@ -2584,10 +2585,15 @@ function DesktopCableConnector({
             className={`cc2-connector ${className}`}
             aria-hidden="true"
         >
+            <defs>
+                <linearGradient id={`${uid}-rubber`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#555b60"/><stop offset=".18" stopColor="#292d31"/><stop offset=".65" stopColor="#111417"/><stop offset="1" stopColor="#353a40"/></linearGradient>
+                <linearGradient id={`${uid}-metal`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#f3f5f6"/><stop offset=".22" stopColor="#a7adb3"/><stop offset=".48" stopColor="#e1e4e7"/><stop offset=".8" stopColor="#747c83"/><stop offset="1" stopColor="#c3c8cc"/></linearGradient>
+                <linearGradient id={`${uid}-cavity`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#030405"/><stop offset="1" stopColor="#24292e"/></linearGradient>
+            </defs>
             {/* Cable wire */}
 
             <path
-                d="M0 35 H35"
+                d="M0 53 C12 53 8 35 35 35"
                 fill="none"
                 stroke="#020617"
                 strokeWidth="12"
@@ -2595,9 +2601,9 @@ function DesktopCableConnector({
             />
 
             <path
-                d="M0 35 H35"
+                d="M0 53 C12 53 8 35 35 35"
                 fill="none"
-                stroke="#475569"
+                stroke="#363b40"
                 strokeWidth="7"
                 strokeLinecap="round"
             />
@@ -2610,7 +2616,7 @@ function DesktopCableConnector({
                 width="17"
                 height="20"
                 rx="4"
-                fill="#1e293b"
+                fill={`url(#${uid}-rubber)`}
                 stroke="#64748b"
             />
 
@@ -2633,7 +2639,7 @@ function DesktopCableConnector({
                         width="39"
                         height="38"
                         rx="6"
-                        fill="#1e293b"
+                        fill={`url(#${uid}-rubber)`}
                         stroke={stroke}
                         strokeWidth="2"
                     />
@@ -2648,7 +2654,7 @@ function DesktopCableConnector({
                             L81 43
                             Z
                         "
-                        fill="#94a3b8"
+                        fill={`url(#${uid}-metal)`}
                         stroke="#e2e8f0"
                         strokeWidth="1.5"
                     />
@@ -2663,17 +2669,17 @@ function DesktopCableConnector({
                             L86 40
                             Z
                         "
-                        fill="#0f172a"
+                        fill={`url(#${uid}-cavity)`}
                     />
 
                     {Array.from({
-                        length: 7,
+                        length: 19,
                     }).map((_, index) => (
                         <rect
                             key={index}
-                            x={88 + index * 2.3}
+                            x={87.5 + index * .9}
                             y="30"
-                            width="1"
+                            width=".45"
                             height="9"
                             fill="#fbbf24"
                         />
@@ -2683,7 +2689,7 @@ function DesktopCableConnector({
                         x="61"
                         y="39"
                         textAnchor="middle"
-                        fill="#cbd5e1"
+                        fill={`url(#${uid}-metal)`}
                         fontSize="9"
                         fontWeight="700"
                     >
@@ -2703,7 +2709,7 @@ function DesktopCableConnector({
                             width="37"
                             height="34"
                             rx="5"
-                            fill="#1e293b"
+                            fill={`url(#${uid}-rubber)`}
                             stroke={stroke}
                             strokeWidth="2"
                         />
@@ -2714,7 +2720,7 @@ function DesktopCableConnector({
                             width="31"
                             height="22"
                             rx="2"
-                            fill="#cbd5e1"
+                            fill={`url(#${uid}-metal)`}
                             stroke="#f1f5f9"
                         />
 
@@ -2724,7 +2730,7 @@ function DesktopCableConnector({
                             width="22"
                             height="14"
                             rx="1"
-                            fill="#0f172a"
+                            fill={`url(#${uid}-cavity)`}
                         />
 
                         <rect
@@ -2754,7 +2760,7 @@ function DesktopCableConnector({
                             x="60"
                             y="39"
                             textAnchor="middle"
-                            fill="#cbd5e1"
+                            fill={`url(#${uid}-metal)`}
                             fontSize="10"
                             fontWeight="700"
                         >
@@ -2777,7 +2783,7 @@ function DesktopCableConnector({
                             H42
                             Z
                         "
-                        fill="#1e293b"
+                        fill={`url(#${uid}-rubber)`}
                         stroke={stroke}
                         strokeWidth="2"
                     />
@@ -2792,7 +2798,7 @@ function DesktopCableConnector({
                             H87
                             Z
                         "
-                        fill="#0f172a"
+                        fill={`url(#${uid}-cavity)`}
                         stroke="#64748b"
                         strokeWidth="2"
                     />
@@ -2803,7 +2809,7 @@ function DesktopCableConnector({
                         width="4"
                         height="8"
                         rx="1"
-                        fill="#020617"
+                        fill={`url(#${uid}-cavity)`}
                         stroke="#94a3b8"
                     />
 
@@ -2813,7 +2819,7 @@ function DesktopCableConnector({
                         width="4"
                         height="8"
                         rx="1"
-                        fill="#020617"
+                        fill={`url(#${uid}-cavity)`}
                         stroke="#94a3b8"
                     />
 
@@ -2823,7 +2829,7 @@ function DesktopCableConnector({
                         width="4"
                         height="8"
                         rx="1"
-                        fill="#020617"
+                        fill={`url(#${uid}-cavity)`}
                         stroke="#94a3b8"
                     />
 
@@ -2831,7 +2837,7 @@ function DesktopCableConnector({
                         x="64"
                         y="39"
                         textAnchor="middle"
-                        fill="#cbd5e1"
+                        fill={`url(#${uid}-metal)`}
                         fontSize="9"
                         fontWeight="700"
                     >
@@ -2861,19 +2867,25 @@ function DesktopPortSocket({
     type,
     connected = false,
 }) {
+    const uid = React.useId().replace(/:/g, "");
     return (
         <svg
             viewBox="0 0 100 65"
             className="cc2-port-socket-svg"
             aria-hidden="true"
         >
+            <defs>
+                <linearGradient id={`${uid}-rubber`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#555b60"/><stop offset=".18" stopColor="#292d31"/><stop offset=".65" stopColor="#111417"/><stop offset="1" stopColor="#353a40"/></linearGradient>
+                <linearGradient id={`${uid}-metal`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#f3f5f6"/><stop offset=".22" stopColor="#a7adb3"/><stop offset=".48" stopColor="#e1e4e7"/><stop offset=".8" stopColor="#747c83"/><stop offset="1" stopColor="#c3c8cc"/></linearGradient>
+                <linearGradient id={`${uid}-cavity`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#030405"/><stop offset="1" stopColor="#24292e"/></linearGradient>
+            </defs>
             <rect
                 x="3"
                 y="3"
                 width="94"
                 height="59"
                 rx="8"
-                fill="#111827"
+                fill={`url(#${uid}-metal)`}
                 stroke={
                     connected
                         ? "#22c55e"
@@ -2894,7 +2906,7 @@ function DesktopPortSocket({
                             L18 41
                             Z
                         "
-                        fill="#020617"
+                        fill={`url(#${uid}-cavity)`}
                         stroke="#94a3b8"
                         strokeWidth="3"
                     />
@@ -2929,7 +2941,7 @@ function DesktopPortSocket({
                             width="64"
                             height="30"
                             rx="3"
-                            fill="#020617"
+                            fill={`url(#${uid}-cavity)`}
                             stroke="#94a3b8"
                             strokeWidth="3"
                         />
@@ -2972,7 +2984,7 @@ function DesktopPortSocket({
                             V24
                             Z
                         "
-                        fill="#020617"
+                        fill={`url(#${uid}-cavity)`}
                         stroke="#94a3b8"
                         strokeWidth="3"
                     />
@@ -2983,7 +2995,7 @@ function DesktopPortSocket({
                         width="6"
                         height="13"
                         rx="1"
-                        fill="#cbd5e1"
+                        fill={`url(#${uid}-metal)`}
                     />
 
                     <rect
@@ -2992,7 +3004,7 @@ function DesktopPortSocket({
                         width="6"
                         height="13"
                         rx="1"
-                        fill="#cbd5e1"
+                        fill={`url(#${uid}-metal)`}
                     />
 
                     <rect
@@ -3001,7 +3013,7 @@ function DesktopPortSocket({
                         width="6"
                         height="13"
                         rx="1"
-                        fill="#cbd5e1"
+                        fill={`url(#${uid}-metal)`}
                     />
                 </>
             )}
@@ -3046,7 +3058,7 @@ function DesktopRearPanel({
             <div className="cc2-rear-header">
                 <div>
                     <span className="cc2-hardware-label">
-                        AB WORKSTATION
+                        FTA WORKSTATION
                     </span>
 
                     <strong>
@@ -6272,6 +6284,7 @@ export default function ComputerComparisonLab({
 
             <header className="cc-hero">
                 <div className="cc-hero-content">
+                    <div className="cc-fta-brand"><img src="/branding/logofirst.JPG" alt="First Tech Academy"/><div><strong>FIRST TECH ACADEMY</strong><small>Education. simplified.</small></div></div>
                     <span className="cc-eyebrow">
                         FORM 1 · TERM 1 · LESSON 4
                     </span>
