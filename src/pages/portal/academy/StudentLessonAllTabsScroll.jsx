@@ -1,3 +1,4 @@
+import ProtectedTextbookCard, { protectedTextbookURL } from "./ProtectedTextbookCard.jsx";
 import { API_BASE_URL } from "../../../config/site.js";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -679,7 +680,7 @@ function UnavailableMedia({ message }) {
 |--------------------------------------------------------------------------
 */
 
-function ResourceCard({ resource }) {
+function OriginalResourceCard({ resource }) {
     const kind = getMediaKind(resource);
     const Icon = getResourceIcon(kind);
 
@@ -3307,4 +3308,17 @@ export default function StudentLessonPage() {
             </div>
         </div>
     );
+}
+
+
+// PROTECTED_TEXTBOOK_RESOURCE_CARD_V1
+function ResourceCard(props) {
+
+    if (protectedTextbookURL(props.resource)) {
+
+        return <ProtectedTextbookCard {...props}/>;
+
+    }
+
+    return <OriginalResourceCard {...props}/>;
 }

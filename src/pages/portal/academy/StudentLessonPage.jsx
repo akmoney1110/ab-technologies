@@ -1,3 +1,4 @@
+import ProtectedTextbookCard, { protectedTextbookURL } from "./ProtectedTextbookCard.jsx";
 import LearningStudio from "./LearningStudio";
 import { API_BASE_URL } from "../../../config/site.js";
 // FTA_LESSON_COMPACT_READER_V8
@@ -65,6 +66,7 @@ const API_URL =
 const API_BASE = `${API_URL.replace(/\/$/, "")}/api/learning`;
 
 const tabs = [
+    { id: "overview", label: "Overview", icon: LayoutDashboard },
     { id: "learn", label: "Learn", icon: BookOpen },
     { id: "video", label: "Video Lessons", icon: Video },
     { id: "resources", label: "Resources", icon: FileText },
@@ -169,6 +171,136 @@ export function normalizeMediaUrl(url) {
     } catch {
         return value;
     }
+}
+
+
+// FTA_FACTORY_STUDENT_WORKSPACE_V1
+// The authorised lesson endpoint issues signed URLs without a file extension.
+// Recognise that route, never request a new Gemini generation.
+function factoryMediaAddress(value) {
+    if (typeof value !== "string" || !value.trim()) return null;
+    try {
+        const parsed = new URL(normalizeMediaUrl(value));
+        if (!["https:", "http:"].includes(parsed.protocol)) return null;
+        const match = parsed.pathname.match(/^\/api\/learning\/factory-media\/(academic|professional)\/\d+\/(section|resource)\/\d+\/$/);
+        return match ? { url: parsed, kind: match[2] } : null;
+    } catch {
+        return null;
+    }
+}
+
+export function lessonMediaUrl(resource) {
+    const candidates = [resource?.file, resource?.file_url, resource?.external_url]
+        .filter(value => typeof value === "string" && value.trim());
+    const secure = candidates.find(value => factoryMediaAddress(value)?.url.searchParams.has("ticket"));
+    return normalizeMediaUrl(secure || candidates.find(value => factoryMediaAddress(value)) || candidates[0]);
+}
+
+function lessonMediaIdentity(value) {
+    const factory = factoryMediaAddress(value);
+    return factory ? factory.url.pathname : normalizeMediaUrl(value);
+}
+
+// Select the official active video publication, then read its matching sections.
+// The previously authored materials remain in the database and legacy renderer.
+export function factoryLessonSections(lesson) {
+    const sections = Array.isArray(lesson?.sections) ? lesson.sections : [];
+    const marker = section => section?.configuration?._fta_factory_publish;
+    const videos = sections.filter(section =>
+        section.is_published !== false &&
+        section.section_type === "VIDEO" &&
+        typeof marker(section) === "string" && /^[a-f0-9]{64}$/.test(marker(section)) &&
+        Boolean(factoryMediaAddress(lessonMediaUrl(section)))
+    );
+    const current = videos.find(section =>
+        lessonMediaIdentity(lessonMediaUrl(section)) === lessonMediaIdentity(lesson?.video_url)
+    ) || (videos.length === 1 ? videos[0] : null);
+    if (!current) return [];
+    return sections.filter(section =>
+        section.is_published !== false && marker(section) === marker(current)
+    ).sort((a, b) => Number(a.order || 0) - Number(b.order || 0) || Number(a.id || 0) - Number(b.id || 0));
+}
+
+export function lessonVideoItems(lesson, sections) {
+    const primary = normalizeMediaUrl(lesson?.video_url);
+    const items = [];
+    if (primary) items.push({ id: "primary", title: lesson.title, url: primary, content: "" });
+    for (const section of sections) {
+        const url = lessonMediaUrl(section);
+        if (!url) continue;
+        const identity = lessonMediaIdentity(url);
+        const previous = items.findIndex(item => lessonMediaIdentity(item.url) === identity);
+        if (previous >= 0) {
+            // Prefer the signed URL on the current registered section.
+            if (factoryMediaAddress(url)?.url.searchParams.has("ticket")) items[previous].url = url;
+            continue;
+        }
+        items.push({ id: section.id, title: section.title, url, content: section.content });
+    }
+    return items;
+}
+
+export function FactoryLearn({ sections }) {
+    const groups = [];
+    for (const section of sections) {
+        if (section.section_type === "VIDEO" || section.is_published === false) continue;
+        if (section.section_type === "IMAGE" && groups.length && groups[groups.length - 1].topic) {
+            groups[groups.length - 1].images.push(section);
+        } else if (section.section_type === "IMAGE") {
+            groups.push({ id: section.id, topic: null, images: [section] });
+        } else {
+            groups.push({ id: section.id, topic: section, images: [] });
+        }
+    }
+    return (
+        <div className="space-y-6">
+            {groups.map(({ id, topic, images }) => (
+                <article key={id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#0b1728]">
+                    {topic && (
+                        <div className="px-5 py-6 sm:px-8">
+                            <div className="mb-4 h-1 w-10 rounded-full bg-[#C4A265]" />
+                            {topic.title && <h2 className="mb-4 text-xl font-bold tracking-tight text-[#10254C] dark:text-[#E4CA98] sm:text-2xl">{topic.title}</h2>}
+                            <SectionContent section={topic} />
+                        </div>
+                    )}
+                    {images.map(image => (
+                        <figure key={image.id} className="mx-4 mb-5 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.035] sm:mx-8 sm:mb-8">
+                            {lessonMediaUrl(image) ? (
+                                <img src={lessonMediaUrl(image)} alt={image.title || "Lesson illustration"} loading="lazy" className="mx-auto block max-h-[680px] w-full object-contain" />
+                            ) : <p className="p-6 text-center text-sm text-slate-500">Illustration unavailable. Reload the lesson to try again.</p>}
+                            {image.content && <figcaption className="border-t border-slate-200 px-4 py-3 text-center text-xs font-medium text-slate-600 dark:border-white/10 dark:text-slate-300">{image.content}</figcaption>}
+                        </figure>
+                    ))}
+                </article>
+            ))}
+        </div>
+    );
+}
+
+function LessonOverviewPanel({ lesson, objectives, hasVideos, onLearn, onVideo }) {
+    return (
+        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0b1728]">
+            <div className="border-b border-[#C4A265]/40 bg-[#10254C] px-5 py-7 text-white sm:px-8">
+                <p className="text-xs font-semibold text-[#E4CA98]">{[lesson.term?.name, lesson.subject?.name, lesson.module?.title].filter(Boolean).join(" · ")}</p>
+                <h2 className="mt-3 text-2xl font-bold">{lesson.title}</h2>
+            </div>
+            <div className="space-y-7 p-5 sm:p-8">
+                {lesson.description && <div><h3 className="mb-3 text-lg font-bold">Overview</h3><p className="whitespace-pre-wrap text-base leading-8 text-slate-700 dark:text-slate-300">{lesson.description}</p></div>}
+                <div>
+                    <h3 className="mb-4 flex items-center gap-2 text-lg font-bold"><Target size={20} className="text-[#98753B]" /> Learning objectives</h3>
+                    {objectives.length ? (
+                        <ul className="space-y-3">
+                            {objectives.map((objective, index) => <li key={objective.id ?? index} className="flex gap-3 rounded-xl border border-slate-200 p-4 dark:border-white/10"><CheckCircle2 className="mt-0.5 shrink-0 text-[#98753B]" size={19} /><div><strong className="text-sm">{objective.title}</strong>{objective.description && <p className="mt-1 whitespace-pre-wrap text-sm leading-7 text-slate-600 dark:text-slate-300">{objective.description}</p>}</div></li>)}
+                        </ul>
+                    ) : <p className="text-sm text-slate-500">Learning objectives have not been published yet.</p>}
+                </div>
+                <div className="flex flex-wrap gap-3 border-t border-slate-200 pt-5 dark:border-white/10">
+                    <button type="button" onClick={onLearn} className="inline-flex items-center gap-2 rounded-xl bg-[#10254C] px-5 py-3 text-sm font-bold text-white hover:bg-[#091831]"><BookOpen size={17} /> Start learning <ArrowRight size={16} /></button>
+                    {hasVideos && <button type="button" onClick={onVideo} className="inline-flex items-center gap-2 rounded-xl border border-[#C4A265] px-5 py-3 text-sm font-bold text-[#10254C] dark:text-[#E4CA98]"><Video size={17} /> Watch video</button>}
+                </div>
+            </div>
+        </section>
+    );
 }
 
 
@@ -306,6 +438,9 @@ export function MediaPlayer({
     const mediaUrl = normalizeMediaUrl(url);
     const embedUrl = getVideoEmbedUrl(mediaUrl);
     const extension = getExtension(mediaUrl);
+    const factoryVideo = factoryMediaAddress(mediaUrl)?.kind === "section";
+    const [playbackError, setPlaybackError] = useState(false);
+    useEffect(() => { setPlaybackError(false); }, [mediaUrl]);
 
     if (!mediaUrl) return null;
 
@@ -325,7 +460,7 @@ export function MediaPlayer({
     }
 
     if (
-        ["mp4", "webm", "ogg", "ogv", "mov", "m4v"].includes(extension)
+        factoryVideo || ["mp4", "webm", "ogg", "ogv", "mov", "m4v"].includes(extension)
     ) {
         return (
             <div className={`overflow-hidden rounded-2xl bg-black ${className}`}>
@@ -335,10 +470,12 @@ export function MediaPlayer({
                     controls
                     playsInline
                     preload="metadata"
+                    onError={() => setPlaybackError(true)}
                     className="aspect-video h-full max-h-[650px] w-full"
                 >
                     Your browser does not support HTML video playback.
                 </video>
+                {playbackError && <p role="alert" className="bg-slate-900 px-4 py-3 text-sm text-white">Video could not be played. Reload the lesson to refresh access, then try again.</p>}
             </div>
         );
     }
@@ -562,10 +699,7 @@ function DiscussionAnswer({ answer, depth = 0 }) {
 export function ResourceViewer({ resource }) {
     const kind = getMediaKind(resource);
 
-    const fileUrl = normalizeMediaUrl(resource?.file);
-    const externalUrl = normalizeMediaUrl(resource?.external_url);
-
-    const url = fileUrl || externalUrl;
+    const url = lessonMediaUrl(resource);
 
     if (!url) {
         return (
@@ -631,7 +765,7 @@ export function SectionContent({ section }) {
     }
 
 
-    const mediaUrl = section.file || section.external_url;
+    const mediaUrl = lessonMediaUrl(section);
 
     if (type === "IMAGE") {
         return (
@@ -722,7 +856,7 @@ function UnavailableMedia({ message }) {
 |--------------------------------------------------------------------------
 */
 
-export function ResourceCard({ resource }) {
+function OriginalResourceCard({ resource }) {
     const kind = getMediaKind(resource);
     const Icon = getResourceIcon(kind);
 
@@ -2491,7 +2625,7 @@ export default function StudentLessonPage() {
         return () => { window.removeEventListener("focus", refreshCurriculum); window.removeEventListener("academy:assessment-completed", refreshCurriculum); };
     }, [refreshCurriculum]);
 
-    const [activeTab, setActiveTab] = useState("learn");
+    const [activeTab, setActiveTab] = useState("overview");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [completing, setCompleting] = useState(false);
@@ -2583,7 +2717,11 @@ export default function StudentLessonPage() {
 
     const objectives = lesson?.objectives || [];
     const sections = lesson?.sections || [];
-    const resources = lesson?.resources || [];
+    const publishedFactorySections = factoryLessonSections(lesson);
+    const isFactoryLesson = publishedFactorySections.length > 0;
+    const resources = [...(lesson?.resources || [])].sort((a, b) =>
+        Number(factoryMediaAddress(lessonMediaUrl(b))?.kind === "resource") -
+        Number(factoryMediaAddress(lessonMediaUrl(a))?.kind === "resource"));
     const exercises = lesson?.lab_exercises || [];
     const assessments = useMemo(() => (
         Array.isArray(lesson?.assessments) ? lesson.assessments : []
@@ -2607,16 +2745,17 @@ export default function StudentLessonPage() {
         );
     }, [completed, progress]);
 
-    const lessonVideo = normalizeMediaUrl(lesson?.video_url);
     const isVideoSection = (section) => {
         const type = String(section.section_type || "").toUpperCase();
-        const url = normalizeMediaUrl(section.file || section.external_url);
+        const url = lessonMediaUrl(section);
         return type === "VIDEO" || Boolean(getVideoEmbedUrl(url)) ||
             (["FILE", "EMBED"].includes(type) && getMediaKind({ ...section, resource_type: section.configuration?.resource_type }) === "video");
     };
-    const videoSections = sections.filter(section => isVideoSection(section) && section.is_published !== false && Boolean(normalizeMediaUrl(section.file || section.external_url)));
-    const readingSections = sections.filter(section => section.is_published !== false && !isVideoSection(section));
-    const videoCount = Number(Boolean(lessonVideo)) + videoSections.length;
+    const selectedSections = isFactoryLesson ? publishedFactorySections : sections;
+    const videoSections = selectedSections.filter(section => isVideoSection(section) && section.is_published !== false && Boolean(lessonMediaUrl(section)));
+    const readingSections = selectedSections.filter(section => section.is_published !== false && !isVideoSection(section));
+    const videos = lessonVideoItems(lesson, videoSections);
+    const videoCount = videos.length;
     const hasVideos = videoCount > 0;
     const visibleTab = activeTab;
     const tabScrollRef = useRef(null);
@@ -2657,7 +2796,7 @@ export default function StudentLessonPage() {
 
         if (String(selectedLesson.id) === String(lessonId)) return;
 
-        setActiveTab("learn");
+        setActiveTab("overview");
 
         navigate(withContext(`/portal/academy/lessons/${selectedLesson.id}`));
     };
@@ -2974,10 +3113,19 @@ export default function StudentLessonPage() {
                             <button type="button" disabled={!security} onClick={lockWorkspace} className="fta-nav-action" aria-label="Lock workspace"><Lock size={16} /> Lock</button>
                             <button type="button" disabled={isRevision || completed || completing} onClick={markComplete} className="fta-nav-action fta-nav-primary"><CheckCircle2 size={16} />{completed ? "Completed" : completing ? "Saving…" : "Mark complete"}</button>
                         </div>
+                        {/* OVERVIEW */}
+                        {visibleTab === "overview" && (
+                            <LessonOverviewPanel lesson={lesson} objectives={objectives} hasVideos={hasVideos} onLearn={() => setActiveTab("learn")} onVideo={() => setActiveTab("video")} />
+                        )}
+
                         {/* LEARN */}
                         {visibleTab === "learn" && (
                             <div className="space-y-6">
-                                <LearningStudio key={lessonId} lesson={lesson} objectives={objectives} sections={readingSections} renderSection={section => <SectionContent section={section} />} normalizeMediaUrl={normalizeMediaUrl} />
+                                {isFactoryLesson ? (
+                                    <FactoryLearn key={lessonId} sections={readingSections} />
+                                ) : (
+                                    <LearningStudio key={lessonId} lesson={lesson} objectives={objectives} sections={readingSections} renderSection={section => <SectionContent section={section} />} normalizeMediaUrl={normalizeMediaUrl} />
+                                )}
                             </div>
                         )}
 
@@ -3002,15 +3150,11 @@ export default function StudentLessonPage() {
                                     </div>
                                 </div>
                                 <div className="space-y-7 p-4 sm:p-7">
-                                    {lessonVideo && <article className="space-y-3">
-                                        <h3 className="text-base font-bold">{lesson.title}</h3>
-                                        <MediaPlayer url={lessonVideo} title={lesson.title} />
-                                    </article>}
-                                    {videoSections.map((section, index) => (
-                                        <article key={section.id ?? index} className="space-y-3">
-                                            <h3 className="text-base font-bold">{section.title || `Video ${index + 1}`}</h3>
-                                            {section.file || section.external_url ? <MediaPlayer url={section.file || section.external_url} title={section.title || "Lesson video"} /> : <UnavailableMedia message="This video is not currently available." />}
-                                            {section.content && <p className="whitespace-pre-wrap text-sm leading-7 text-slate-600 dark:text-slate-300">{section.content}</p>}
+                                    {videos.map((item, index) => (
+                                        <article key={item.id ?? index} className="space-y-3">
+                                            <h3 className="text-base font-bold">{item.title || `Video ${index + 1}`}</h3>
+                                            <MediaPlayer url={item.url} title={item.title || "Lesson video"} />
+                                            {item.content && <p className="whitespace-pre-wrap text-sm leading-7 text-slate-600 dark:text-slate-300">{item.content}</p>}
                                         </article>
                                     ))}
                                     <div className="flex justify-end border-t border-slate-100 pt-4 dark:border-white/10">
@@ -3480,4 +3624,19 @@ export default function StudentLessonPage() {
             </div>
         </div>
     );
+}
+
+// PROTECTED_TEXTBOOK_RESOURCE_CARD_V1
+export function ResourceCard(props) {
+    if (factoryMediaAddress(lessonMediaUrl(props.resource))?.kind === "resource") {
+        return <OriginalResourceCard {...props} />;
+    }
+
+    if (protectedTextbookURL(props.resource)) {
+
+        return <ProtectedTextbookCard {...props}/>;
+
+    }
+
+    return <OriginalResourceCard {...props}/>;
 }

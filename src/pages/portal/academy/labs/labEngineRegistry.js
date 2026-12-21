@@ -1,3 +1,13 @@
+import {fta6aDefinitions} from "./form6a/Workspace";
+import {fta5ct3Definitions} from "./form5c/term3/Workspace";
+import {fta5ct2Definitions} from "./form5c/term2/Workspace";
+import {fta5ct1Definitions} from "./form5c/term1/Workspace";
+import {fta5bt3Definitions} from "./form5b/term3/Workspace";
+import {fta5bt2Definitions} from "./form5b/term2/Workspace";
+import {fta5bt1Definitions} from "./form5b/term1/Workspace";
+import {fta5at3Definitions} from "./form5a/term3/Workspace";
+import {fta5at2Definitions} from "./form5a/term2/Workspace";
+import {fta5at1Definitions} from "./form5a/term1/Workspace";
 import {fta4ct3Definitions} from "./form4c/term3/Workspace";
 import {fta4ct2Definitions} from "./form4c/term2/Workspace";
 import {fta4ct1Definitions} from "./form4c/term1/Workspace";
@@ -1185,6 +1195,16 @@ MOBILE AND TABLET COMPUTERS
 
     ...createTerm2Definitions(defineLabEngine),
     ...createTerm3Definitions(defineLabEngine),
+    ...fta6aDefinitions(defineLabEngine),
+    ...fta5ct3Definitions(defineLabEngine),
+    ...fta5ct2Definitions(defineLabEngine),
+    ...fta5ct1Definitions(defineLabEngine),
+    ...fta5bt3Definitions(defineLabEngine),
+    ...fta5bt2Definitions(defineLabEngine),
+    ...fta5bt1Definitions(defineLabEngine),
+    ...fta5at3Definitions(defineLabEngine),
+    ...fta5at2Definitions(defineLabEngine),
+    ...fta5at1Definitions(defineLabEngine),
     ...fta4ct3Definitions(defineLabEngine),
     ...fta4ct2Definitions(defineLabEngine),
     ...fta4ct1Definitions(defineLabEngine),

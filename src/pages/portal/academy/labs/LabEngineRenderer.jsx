@@ -1,3 +1,13 @@
+import {FTA6A_COMPONENTS} from "./form6a/Workspace";
+import {FTA5CT3_COMPONENTS} from "./form5c/term3/Workspace";
+import {FTA5CT2_COMPONENTS} from "./form5c/term2/Workspace";
+import {FTA5CT1_COMPONENTS} from "./form5c/term1/Workspace";
+import {FTA5BT3_COMPONENTS} from "./form5b/term3/Workspace";
+import {FTA5BT2_COMPONENTS} from "./form5b/term2/Workspace";
+import {FTA5BT1_COMPONENTS} from "./form5b/term1/Workspace";
+import {FTA5AT3_COMPONENTS} from "./form5a/term3/Workspace";
+import {FTA5AT2_COMPONENTS} from "./form5a/term2/Workspace";
+import {FTA5AT1_COMPONENTS} from "./form5a/term1/Workspace";
 import {FTA4CT3_COMPONENTS} from "./form4c/term3/Workspace";
 import {FTA4CT2_COMPONENTS} from "./form4c/term2/Workspace";
 import {FTA4CT1_COMPONENTS} from "./form4c/term1/Workspace";
@@ -171,6 +181,16 @@ const ENGINE_COMPONENTS = Object.freeze({
     peripherals: PeripheralsLab,
     ...TERM2_COMPONENTS,
     ...TERM3_COMPONENTS,
+    ...FTA6A_COMPONENTS,
+    ...FTA5CT3_COMPONENTS,
+    ...FTA5CT2_COMPONENTS,
+    ...FTA5CT1_COMPONENTS,
+    ...FTA5BT3_COMPONENTS,
+    ...FTA5BT2_COMPONENTS,
+    ...FTA5BT1_COMPONENTS,
+    ...FTA5AT3_COMPONENTS,
+    ...FTA5AT2_COMPONENTS,
+    ...FTA5AT1_COMPONENTS,
     ...FTA4CT3_COMPONENTS,
     ...FTA4CT2_COMPONENTS,
     ...FTA4CT1_COMPONENTS,

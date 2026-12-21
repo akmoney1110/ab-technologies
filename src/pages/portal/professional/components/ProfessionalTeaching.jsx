@@ -2,6 +2,9 @@ import {
     SectionContent,
     ResourceCard,
     MediaPlayer,
+    FactoryLearn,
+    factoryLessonSections,
+    lessonVideoItems,
 } from '../../academy/StudentLessonPage.jsx';
 
 const teachingTypes = [
@@ -73,7 +76,10 @@ export function ProfessionalObjectives({ lesson }) {
     );
 }
 
+// FTA_FACTORY_STUDENT_WORKSPACE_V1
 export function ProfessionalStudyMaterials({ lesson }) {
+    const published = factoryLessonSections(lesson);
+    if (published.length) return <FactoryLearn sections={published} />;
     const sections = (lesson?.sections || []).filter(
         section => section.section_type !== 'VIDEO'
     );
@@ -120,11 +126,13 @@ export function ProfessionalStudyMaterials({ lesson }) {
 }
 
 export function ProfessionalVideos({ lesson }) {
-    const videos = (lesson?.sections || []).filter(
+    const published = factoryLessonSections(lesson);
+    const sections = (published.length ? published : lesson?.sections || []).filter(
         section => section.section_type === 'VIDEO'
     );
+    const videos = lessonVideoItems(lesson, sections);
 
-    if (!lesson?.video_url && !videos.length) {
+    if (!videos.length) {
         return <p className="fp-muted">
             Video lessons have not been published yet.
         </p>;
@@ -132,17 +140,11 @@ export function ProfessionalVideos({ lesson }) {
 
     return (
         <div className="space-y-8">
-            {lesson.video_url && (
-                <MediaPlayer
-                    url={lesson.video_url}
-                    title={lesson.title}
-                />
-            )}
-
-            {videos.map(section => (
-                <section key={section.id} className="space-y-4">
-                    <h3 className="font-bold">{section.title}</h3>
-                    <SectionContent section={section} />
+            {videos.map((item, index) => (
+                <section key={item.id ?? index} className="space-y-4">
+                    <h3 className="font-bold">{item.title || "Lesson video"}</h3>
+                    <MediaPlayer url={item.url} title={item.title} />
+                    {item.content && <p className="whitespace-pre-wrap text-sm leading-7">{item.content}</p>}
                 </section>
             ))}
         </div>

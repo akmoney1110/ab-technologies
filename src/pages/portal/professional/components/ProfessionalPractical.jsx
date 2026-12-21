@@ -1,3 +1,12 @@
+import SecurityStudio, { isSecurityEngine } from "./SecurityStudio";
+import QualityStudio, { isQualityEngine } from "./QualityStudio";
+import FrontendStudio, { isFrontendEngine } from "./FrontendStudio";
+import DataStudio, { isDataEngine } from "./DataStudio";
+import ArchitectureStudio, { isArchitectureEngine } from "./ArchitectureStudio";
+import WorkflowStudio, { isWorkflowEngine } from "./WorkflowStudio";
+import AlgorithmStudio, { isAlgorithmEngine } from "./AlgorithmStudio";
+import ProgrammingStudio, { isProgrammingEngine } from "./ProgrammingStudio";
+import RequirementsStudio, { isRequirementsEngine } from "./RequirementsStudio";
 import {
     useEffect,
     useState,
@@ -156,14 +165,14 @@ function Workspace({ exercise, lessonId, onBack }) {
                 </p>
             )}
 
-            <LabEngineRenderer
+            {isSecurityEngine(exercise.engine) ? <SecurityStudio engine={exercise.engine} state={state} disabled={completed} onChange={change}/> : isQualityEngine(exercise.engine) ? <QualityStudio engine={exercise.engine} state={state} disabled={completed} onChange={change}/> : isFrontendEngine(exercise.engine) ? <FrontendStudio engine={exercise.engine} state={state} disabled={completed} onChange={change}/> : isDataEngine(exercise.engine) ? <DataStudio engine={exercise.engine} state={state} disabled={completed} onChange={change}/> : isArchitectureEngine(exercise.engine) ? <ArchitectureStudio engine={exercise.engine} state={state} disabled={completed} onChange={change}/> : isWorkflowEngine(exercise.engine) ? <WorkflowStudio engine={exercise.engine} state={state} disabled={completed} onChange={change}/> : isAlgorithmEngine(exercise.engine) ? <AlgorithmStudio engine={exercise.engine} state={state} disabled={completed} onChange={change}/> : isProgrammingEngine(exercise.engine) ? <ProgrammingStudio engine={exercise.engine} state={state} disabled={completed} onChange={change}/> : isRequirementsEngine(exercise.engine) ? <RequirementsStudio engine={exercise.engine} state={state} configuration={exercise.configuration} disabled={completed} onChange={change}/> : <LabEngineRenderer
                 engine={exercise.engine}
                 state={state}
                 configuration={exercise.configuration}
                 disabled={completed}
                 onChange={change}
                 allowBrowserFullscreen={true}
-            />
+            />}
 
             <footer className="fpa-toolbar">
                 <span>
@@ -179,14 +188,7 @@ function Workspace({ exercise, lessonId, onBack }) {
                         Save workspace
                     </button>
 
-                    <button
-                        className="fpa-primary"
-                        type="button"
-                        disabled={saving}
-                        onClick={finish}
-                    >
-                        Complete practical
-                    </button>
+                    {!isProgrammingEngine(exercise.engine) && !isRequirementsEngine(exercise.engine) && <button className="fpa-primary" type="button" disabled={saving} onClick={finish}>Complete practical</button>}
                 </>}
             </footer>
         </section>
@@ -284,14 +286,14 @@ export default function ProfessionalPractical({ lessonId }) {
 
                     <button
                         className="fpa-primary"
-                        disabled={!hasRenderedLabEngine(lab.engine)}
+                        disabled={!isSecurityEngine(lab.engine) && !isQualityEngine(lab.engine) && !isFrontendEngine(lab.engine) && !isDataEngine(lab.engine) && !isArchitectureEngine(lab.engine) && !isWorkflowEngine(lab.engine) && !isAlgorithmEngine(lab.engine) && !isProgrammingEngine(lab.engine) && !isRequirementsEngine(lab.engine) && !hasRenderedLabEngine(lab.engine)}
                         onClick={() => setActive(lab)}
                     >
                         {lab.completed
                             ? <CheckCircle2 size={16}/>
                             : <Play size={16}/>}
 
-                        {!hasRenderedLabEngine(lab.engine)
+                        {!isSecurityEngine(lab.engine) && !isQualityEngine(lab.engine) && !isFrontendEngine(lab.engine) && !isDataEngine(lab.engine) && !isArchitectureEngine(lab.engine) && !isWorkflowEngine(lab.engine) && !isAlgorithmEngine(lab.engine) && !isProgrammingEngine(lab.engine) && !isRequirementsEngine(lab.engine) && !hasRenderedLabEngine(lab.engine)
                             ? "Engine unavailable"
                             : lab.completed
                             ? "Review"
